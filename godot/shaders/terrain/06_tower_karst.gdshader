@@ -16,7 +16,8 @@ const vec3 CLOSE = vec3(-48, 8.71, 169), CLOOK = vec3(-11, 13.62, 88);
 const vec3 REVERSE = vec3(32, 61.04, -130), RLOOK = vec3(-24, 11.52, 70);
 const vec3 SUN = vec3(-.76, .34, -.55);
 
-float height(vec2 p) {
+#ifdef BAKE_TERRAIN
+float proceduralHeight(vec2 p) {
   vec2 a = p / 143.;
   vec2 warp =
       .105 * vec2(sin(p.y * .033) + .42 * sin(p.x * .071), sin(p.x * .039) + .4 * sin(p.y * .087));
@@ -41,6 +42,9 @@ float height(vec2 p) {
   return tower + crest * (8.4 * ribs + 4.4 * fb(p * .059)) + litter + 2.3 * fb(p * .041) -
          2.1 * band(.47, .67, n(p * .019));
 }
+#endif
+
+#include "heightfield.gdshaderinc"
 
 void twig(vec3 ro, vec3 rd, vec3 a, vec3 b, float radius, inout float best, inout vec3 norm) {
   vec3 e = b - a, o = ro - a;
@@ -229,7 +233,7 @@ void fragment() {
   float above = eye.y - grade * eye.z - ceiling;
   if (above > 0.)
     t = rise < 0. ? above / -rise : FAR + 1.;
-  for (int i = 0; i < 2200; i++) {
+  for (int i = 0; i < (uReference ? REFERENCE_STEPS : TERRAIN_STEPS); i++) {
     steps = i;
     if (t > FAR)
       break;
@@ -244,12 +248,7 @@ void fragment() {
       break;
     }
     lo = t;
-    t += max((uReference ? .45 : 1.) *
-                 max(UNIT * .0015, t * (i < (uReference ? 920 : 460) ? .0015 : .005)),
-             min(gap / (.18 + max(0., -v.y) + (uReference ? SLOPE * 1.85 : SLOPE) * length(v.xz)),
-                 FAR * .012));
-    if (!uReference && i == 1499)
-      break;
+    t += terrainStride(t, gap, v);
   }
 
   vec3 sunCol = uLight == 1 ? vec3(1.55, 1.50, 1.38) : vec3(2.25, 1.68, 1.12);
@@ -257,7 +256,7 @@ void fragment() {
   vec3 bounceCol = vec3(.14, .16, .09);
   vec3 hazeBase = mix(vec3(.56, .66, .74), sky(vec3(v.x, .04, v.z), sun) * .88, .55);
 
-  vec3 color = sky(v, sun);
+  vec3 color = vec3(0.);
   if (hit) {
     for (int i = 0; i < 7; i++) {
       float m = (t + lo) * .5;
@@ -287,16 +286,7 @@ void fragment() {
         .88 + .20 * grain + .12 * (n(b * 6.) - .5) * (1. - band(.03, .18, footprint / bumpScale));
     albedo *= 1. + .38 * band(.42, .89, normal.y) * clasts(q, .34, footprint);
 
-    float vis = 1.;
-    float reach = UNIT * .015;
-    for (int i = 0; i < 64; i++) {
-      vec3 a = p + sun * reach;
-      float g = a.y - height(a.xz);
-      vis = min(vis, sat(.5 + g / (UNIT * .003 + reach * .055)));
-      if (vis < .001)
-        break;
-      reach += clamp(g * .57, reach * .095 + UNIT * .004, reach * .25 + UNIT * .032);
-    }
+    float vis = terrainShadow(p, sun);
     if (p.y < 9.) {
       float distanceToSun = 32., bark;
       vec3 leafNormal;
@@ -319,9 +309,10 @@ void fragment() {
     if (uDebug == 1)
       color = normal * .5 + .5;
     if (uDebug == 2)
-      color = vec3(float(steps) / (uReference ? 2200. : 1500.), 0., t / FAR);
-  } else if (uDebug == 2)
-    color = t < FAR ? vec3(1, 0, 1) : vec3(0);
+      color = vec3(float(steps) / float(uReference ? REFERENCE_STEPS : TERRAIN_STEPS), 0., t / FAR);
+  } else {
+    color = uDebug == 2 ? (t < FAR ? vec3(1, 0, 1) : vec3(0)) : sky(v, sun);
+  }
 
   vec3 leafNormal;
   float wood, treeT = hit ? t : FAR;

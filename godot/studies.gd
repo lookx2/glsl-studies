@@ -64,8 +64,12 @@ enum Menu { STUDIES, VIEWS, RESOLUTION }
 @onready var view: Button = %View
 @onready var reset: Button = %Reset
 @onready var quality: Button = %Quality
+@onready var fps_toggle: Button = %FpsToggle
+@onready var fps_label: Label = %FpsLabel
+@onready var fps_timer: Timer = %FpsTimer
 @onready var picker = $Picker
 
+var settings := ConfigFile.new()
 var study_material := ShaderMaterial.new()
 var selected_study: String
 var view_index := 0
@@ -91,19 +95,39 @@ func _ready() -> void:
 	preview.gui_input.connect(_on_preview_input)
 	preview.resized.connect(_resize_preview)
 	get_window().size_changed.connect(_resize_preview.call_deferred)
-	var settings := ConfigFile.new()
+	fps_timer.timeout.connect(_update_fps)
 	if settings.load(SETTINGS_PATH) == OK:
 		var saved = settings.get_value("display", "resolution", selected_resolution)
 		if saved in RESOLUTIONS:
 			selected_resolution = saved
+	fps_toggle.button_pressed = settings.get_value("display", "show_fps", false) == true
+	_set_fps_visible(fps_toggle.button_pressed)
+	fps_toggle.toggled.connect(_toggle_fps)
 	quality.text = selected_resolution.get_slice(" · ", 0) + " res  ▾"
 	_select_study(SCULPT.keys()[0])
+
+func _toggle_fps(enabled: bool) -> void:
+	settings.set_value("display", "show_fps", enabled)
+	settings.save(SETTINGS_PATH)
+	_set_fps_visible(enabled)
+
+func _set_fps_visible(enabled: bool) -> void:
+	fps_label.visible = enabled
+	if enabled:
+		_update_fps()
+		fps_timer.start()
+	else:
+		fps_timer.stop()
+
+func _update_fps() -> void:
+	fps_label.text = "%d FPS" % Engine.get_frames_per_second()
 
 func _open_picker(which: Menu) -> void:
 	active_finger = -1
 	mouse_dragging = false
 	menu = which
 	viewer.hide()
+	render_target.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if menu == Menu.VIEWS:
 		picker.open("Camera view", {"": view_names}, view_names[view_index], false)
 	elif menu == Menu.RESOLUTION:
@@ -117,6 +141,8 @@ func _open_picker(which: Menu) -> void:
 func _close_picker() -> void:
 	picker.hide()
 	viewer.show()
+	if wind.visible and wind.button_pressed:
+		render_target.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	if menu == Menu.VIEWS:
 		view.grab_focus()
 	elif menu == Menu.RESOLUTION:
@@ -132,7 +158,6 @@ func _choose(label: String) -> void:
 	elif menu == Menu.RESOLUTION:
 		selected_resolution = label
 		quality.text = label.get_slice(" · ", 0) + " res  ▾"
-		var settings := ConfigFile.new()
 		settings.set_value("display", "resolution", label)
 		settings.save(SETTINGS_PATH)
 		_resize_preview()
@@ -155,6 +180,12 @@ func _select_study(label: String) -> void:
 	study.text = "%s  ▾" % label
 	study_material.shader = load(path)
 	var is_terrain := path.begins_with("res://shaders/terrain/")
+	if is_terrain:
+		var field_path := path.get_base_dir().path_join("maps").path_join(path.get_file().get_basename() + ".res")
+		var elevations: Image = load(field_path)
+		study_material.set_shader_parameter("height_field", ImageTexture.create_from_image(elevations))
+	else:
+		study_material.set_shader_parameter("height_field", null)
 	var next_views := TERRAIN_VIEWS if is_terrain else TOOL_VIEWS
 	if next_views != view_names:
 		view_index = 0

@@ -45,6 +45,7 @@ func _populate(query: String) -> void:
 				first = false
 			var row := Button.new()
 			row.text = label
+			row.mouse_filter = Control.MOUSE_FILTER_PASS
 			row.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			row.custom_minimum_size.y = 52
 			row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

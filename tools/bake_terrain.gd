@@ -1,0 +1,71 @@
+# Regenerate Terrain Series I height and sunlight textures with Godot's GLES renderer.
+# godot --path godot --rendering-driver opengl3_es --script ../tools/bake_terrain.gd
+extends SceneTree
+
+const TERRAIN := "res://shaders/terrain/"
+const MAP_SIZE := Vector2i(1024, 1024)
+const FIELD_INCLUDE := '#include "heightfield.gdshaderinc"'
+const HEIGHT_PASS := """
+void fragment() {
+  float h = proceduralHeight(fieldPosition(UV));
+  uint bits = packHalf2x16(vec2(h, 0.));
+  COLOR = vec4(float(bits & 255u), float((bits >> 8u) & 255u), 0., 255.) / 255.;
+}
+"""
+const SUN_PASS := """
+void fragment() {
+  vec2 p = fieldPosition(UV);
+  float visibility = traceShadow(vec3(p.x, height(p), p.y), normalize(SUN));
+  COLOR = vec4(vec3(visibility), 1.);
+}
+"""
+
+func _initialize() -> void:
+	call_deferred("bake")
+
+func draw_map(viewport: SubViewport, material: ShaderMaterial, code: String) -> Image:
+	var shader := Shader.new()
+	shader.code = code
+	material.shader = shader
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await process_frame
+	await RenderingServer.frame_post_draw
+	return viewport.get_texture().get_image()
+
+func bake() -> void:
+	var viewport := SubViewport.new()
+	viewport.disable_3d = true
+	viewport.size = MAP_SIZE
+	root.add_child(viewport)
+	var canvas := ColorRect.new()
+	canvas.size = MAP_SIZE
+	var material := ShaderMaterial.new()
+	canvas.material = material
+	viewport.add_child(canvas)
+	var paths := DirAccess.get_files_at(TERRAIN)
+	for file in paths:
+		if not file.ends_with(".gdshader"):
+			continue
+		var code := FileAccess.get_file_as_string(TERRAIN + file)
+		code = code.left(code.find(FIELD_INCLUDE) + FIELD_INCLUDE.length())
+		code = code.replace("render_mode unshaded;", "render_mode unshaded;\n#define BAKE_TERRAIN")
+		code = code.replace('#include "', '#include "' + TERRAIN)
+		var elevations := await draw_map(viewport, material, code + HEIGHT_PASS)
+		# GLES renders to RGBA8. Reinterpret the packed half-float bits so the GPU
+		# can interpolate signed elevations directly, including across byte boundaries.
+		elevations.convert(Image.FORMAT_RG8)
+		var heights := Image.create_from_data(MAP_SIZE.x, MAP_SIZE.y, false, Image.FORMAT_RH, elevations.get_data())
+		var field := ImageTexture.create_from_image(heights)
+		material.set_shader_parameter("height_field", field)
+		var shadows := await draw_map(viewport, material, code + SUN_PASS)
+		var result := Image.create_empty(MAP_SIZE.x, MAP_SIZE.y, false, Image.FORMAT_RGH)
+		for y in MAP_SIZE.y:
+			for x in MAP_SIZE.x:
+				result.set_pixel(x, y, Color(heights.get_pixel(x, y).r, shadows.get_pixel(x, y).r, 0.))
+		var path := TERRAIN + "maps/" + file.get_basename() + ".res"
+		if heights.get_pixel(256, 512) == heights.get_pixel(768, 512) or ResourceSaver.save(result, path, ResourceSaver.FLAG_COMPRESS) != OK:
+			push_error("Heightfield bake failed for " + file)
+			quit(1)
+			return
+		print("Baked ", file)
+	quit()

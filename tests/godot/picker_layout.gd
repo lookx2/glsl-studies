@@ -30,6 +30,39 @@ func tap(control: Control) -> void:
 		await process_frame
 	await settle()
 
+func swipe(from: Vector2, to: Vector2) -> void:
+	var scale_to_screen := Vector2(root.size) / ui.size
+	var start := InputEventScreenTouch.new()
+	start.position = from * scale_to_screen
+	start.pressed = true
+	Input.parse_input_event(start)
+	for i in range(1, 7):
+		var drag := InputEventScreenDrag.new()
+		drag.position = from.lerp(to, i / 6.0) * scale_to_screen
+		drag.relative = (to - from) * scale_to_screen / 6.0
+		Input.parse_input_event(drag)
+		Input.flush_buffered_events()
+		await process_frame
+	var end := InputEventScreenTouch.new()
+	end.position = to * scale_to_screen
+	Input.parse_input_event(end)
+	Input.flush_buffered_events()
+	await settle()
+
+func verify_scroll() -> void:
+	var selected: String = ui.selected_study
+	await tap(ui.study)
+	var scroll: ScrollContainer = ui.picker.scroll
+	var row: Button = ui.picker.rows.get_child(3)
+	scroll.ensure_control_visible(row)
+	await settle()
+	var start := row.get_global_rect().get_center()
+	var initial := scroll.scroll_vertical
+	await swipe(start, start - Vector2(0, 88))
+	check(scroll.scroll_vertical > initial + 40, "Dragging a study row did not scroll")
+	check(ui.picker.visible and ui.selected_study == selected, "Dragging selected a study")
+	await tap(ui.picker.get_node("%Close"))
+
 func verify_menu(opener: Button, choice: String, expected_count: int) -> bool:
 	await tap(opener)
 	var picker: Control = ui.picker
@@ -55,11 +88,16 @@ func verify_menu(opener: Button, choice: String, expected_count: int) -> bool:
 	return check(false, "Missing choice: " + choice)
 
 func run() -> void:
+	Input.emulate_touch_from_mouse = true
 	root.size = Vector2i(945, 2048)
 	change_scene_to_file("res://studies.tscn")
 	await scene_changed
 	ui = current_scene
 	await settle()
+	if ui.fps_toggle.button_pressed:
+		await tap(ui.fps_toggle)
+	await tap(ui.fps_toggle)
+	check(ui.fps_label.is_visible_in_tree() and ui.fps_label.text.ends_with(" FPS"), "FPS counter is hidden")
 	var study_count := 0
 	for collection in ui.COLLECTIONS.values():
 		study_count += collection.size()
@@ -69,6 +107,7 @@ func run() -> void:
 		if not await verify_menu(ui.quality, "Low · Quarter resolution", 3):
 			break
 		check(ui.selected_resolution == "Low · Quarter resolution", "Wrong resolution after tap")
+		await verify_scroll()
 		if not await verify_menu(ui.study, "02 · Wind-shaped dune sea", study_count):
 			break
 		check(ui.selected_study == "02 · Wind-shaped dune sea", "Wrong study after tap")
@@ -76,4 +115,12 @@ func run() -> void:
 			break
 		check(ui.view_index == 2, "Wrong camera after tap")
 		print("PASS study, resolution, and camera pickers at ", window_size)
+	reload_current_scene()
+	await scene_changed
+	ui = current_scene
+	await settle()
+	check(ui.fps_toggle.button_pressed and ui.fps_label.visible, "FPS preference lost after reload")
+	check(ui.selected_resolution == "Low · Quarter resolution", "FPS setting overwrote resolution")
+	await tap(ui.fps_toggle)
+	check(not ui.fps_label.visible and ui.fps_timer.is_stopped(), "FPS counter did not stop")
 	quit(1 if failures else 0)

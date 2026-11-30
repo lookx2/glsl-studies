@@ -39,11 +39,15 @@ float creek(vec2 p) {
   }
   return d;
 }
-float height(vec2 p) {
+#ifdef BAKE_TERRAIN
+float proceduralHeight(vec2 p) {
   float d = creek(p);
   return -.86 + 1.65 * band(0., 1.85, d) + .22 * band(1., 3., d) * fb(p * .87) +
          .13 * fb(p * .19) + band(1.1, 2.2, d) * .17 * ridge(p * vec2(3.4, 1.9));
 }
+#endif
+
+#include "heightfield.gdshaderinc"
 float water(vec2 p) { return .08 + .64 * clamp(uTide, -1., 1.); }
 
 vec3 material(vec3 p, vec3 N, float px) {
@@ -118,7 +122,7 @@ void fragment() {
   float above = eye.y - grade * eye.z - ceiling;
   if (above > 0.)
     t = rise < 0. ? above / -rise : FAR + 1.;
-  for (int i = 0; i < 2200; i++) {
+  for (int i = 0; i < (uReference ? REFERENCE_STEPS : TERRAIN_STEPS); i++) {
     steps = i;
     if (t > FAR)
       break;
@@ -133,17 +137,12 @@ void fragment() {
       break;
     }
     lo = t;
-    t += max((uReference ? .45 : 1.) *
-                 max(UNIT * .0015, t * (i < (uReference ? 920 : 460) ? .0015 : .005)),
-             min(gap / (.18 + max(0., -v.y) + (uReference ? SLOPE * 1.85 : SLOPE) * length(v.xz)),
-                 FAR * .012));
-    if (!uReference && i == 899)
-      break;
+    t += terrainStride(t, gap, v);
   }
 
   vec3 sunCol = uLight == 1 ? vec3(1.55, 1.50, 1.38) : vec3(2.35, 1.58, .92);
   vec3 skyAmb = vec3(.22, .32, .46);
-  vec3 color = sky(v, sun);
+  vec3 color = vec3(0.);
 
   if (hit) {
     for (int i = 0; i < 7; i++) {
@@ -174,16 +173,7 @@ void fragment() {
         .88 + .19 * grain + .12 * (n(b * 6.) - .5) * (1. - band(.03, .18, footprint / bumpScale));
     albedo *= 1. + .8 * blades(q, footprint) * band(.55, .82, p.y);
 
-    float vis = 1.;
-    float reach = UNIT * .015;
-    for (int i = 0; i < 64; i++) {
-      vec3 a = p + sun * reach;
-      float g = a.y - height(a.xz);
-      vis = min(vis, sat(.5 + g / (UNIT * .003 + reach * .055)));
-      if (vis < .001)
-        break;
-      reach += clamp(g * .57, reach * .095 + UNIT * .004, reach * .25 + UNIT * .032);
-    }
+    float vis = terrainShadow(p, sun);
     float nd = max(dot(normal, sun), 0.);
     vec3 illum = skyAmb * (.45 + .55 * normal.y) + sunCol * nd * vis;
     color = albedo * illum;
@@ -214,9 +204,10 @@ void fragment() {
     if (uDebug == 1)
       color = normal * .5 + .5;
     if (uDebug == 2)
-      color = vec3(float(steps) / (uReference ? 2200. : 900.), sat(depth / WDEPTH), t / FAR);
-  } else if (uDebug == 2)
-    color = t < FAR ? vec3(1, 0, 1) : vec3(0);
+      color = vec3(float(steps) / float(uReference ? REFERENCE_STEPS : TERRAIN_STEPS), sat(depth / WDEPTH), t / FAR);
+  } else {
+    color = uDebug == 2 ? (t < FAR ? vec3(1, 0, 1) : vec3(0)) : sky(v, sun);
+  }
   if (uDebug == 0)
     color = aces(color * 1.05);
   COLOR = vec4(pow(max(color, 0.), vec3(1. / 2.2)), 1.);
