@@ -115,8 +115,249 @@ const COLLECTIONS := {
 		"39 · Zodiacal dust disk": "res://shaders/volumes/39_zodiacal_dust_disk.gdshader",
 		"40 · Night limb airglow": "res://shaders/volumes/40_night_limb_airglow.gdshader",
 	},
-	"Mechanical": {"Interleaved hinge": "res://shaders/hinge.gdshader"},
-	"Leaves": {"Ginkgo leaf": GINKGO},
+	"Materials": {
+		"01 · Jay feather": "res://shaders/gallery/materials/01_feather.gdshader",
+		"02 · Silk brocade": "res://shaders/gallery/materials/02_brocade.gdshader",
+		"04 · Gelatin mould": "res://shaders/gallery/materials/04_jelly.gdshader",
+		"05 · Ruby grapefruit": "res://shaders/gallery/materials/05_citrus.gdshader",
+		"06 · Soap film": "res://shaders/gallery/materials/06_thinfilm.gdshader",
+		"07 · Wood end grain": "res://shaders/gallery/materials/07_endgrain.gdshader",
+		"08 · Ferrofluid": "res://shaders/gallery/materials/08_ferrofluid.gdshader",
+		"09 · Frost dendrite": "res://shaders/gallery/materials/09_frost.gdshader",
+		"10 · Opal": "res://shaders/gallery/materials/10_opal.gdshader",
+		"11 · Paper honeycomb": "res://shaders/gallery/materials/11_honeycomb.gdshader",
+		"12 · Kelp ribbon": "res://shaders/gallery/materials/12_kelp.gdshader",
+		"13 · Staghorn coral": "res://shaders/gallery/materials/13_coral.gdshader",
+		"14 · Candle wax": "res://shaders/gallery/materials/14_wax.gdshader",
+		"15 · Tooled leather": "res://shaders/gallery/materials/15_leather.gdshader",
+		"16 · Succulent rosette": "res://shaders/gallery/materials/16_rosette.gdshader",
+		"17 · Amber syrup coil": "res://shaders/gallery/materials/17_coiling.gdshader",
+		"18 · Dew on lotus": "res://shaders/gallery/materials/18_dew.gdshader",
+		"19 · Damascus steel": "res://shaders/gallery/materials/19_damascus.gdshader",
+		"20 · Mushroom gills": "res://shaders/gallery/materials/20_gills.gdshader",
+	},
+	"Fur": {
+		"01 · Zebra flank": "res://shaders/gallery/fur/01_zebra_flank.gdshader",
+		"02 · Rex rabbit flank": "res://shaders/gallery/fur/02_rex_rabbit_flank.gdshader",
+		"03 · Merino sheep fleece": "res://shaders/gallery/fur/03_merino_sheep_fleece.gdshader",
+		"04 · Red fox brush": "res://shaders/gallery/fur/04_red_fox_brush.gdshader",
+		"05 · Lion mane": "res://shaders/gallery/fur/05_lion_mane.gdshader",
+		"06 · Musk ox skirt": "res://shaders/gallery/fur/06_musk_ox_skirt.gdshader",
+		"07 · Wild boar shoulder": "res://shaders/gallery/fur/07_wild_boar_shoulder.gdshader",
+		"08 · Sea otter coat": "res://shaders/gallery/fur/08_sea_otter_coat.gdshader",
+		"09 · Polar bear coat": "res://shaders/gallery/fur/09_polar_bear_coat.gdshader",
+		"10 · North American porcupine": "res://shaders/gallery/fur/10_porcupine_quills_fur.gdshader",
+	},
+	"Fibres": {
+		"01 · Milkweed seed tuft": "res://shaders/gallery/fibres/01_milkweed_seed.gdshader",
+		"02 · Dew on spider web": "res://shaders/gallery/fibres/02_spider_web_dew.gdshader",
+		"03 · Translucent silk membrane": "res://shaders/gallery/fibres/03_silk_membrane.gdshader",
+		"04 · Torn paper edge": "res://shaders/gallery/fibres/04_torn_paper_edge.gdshader",
+		"05 · Bent glass-fibre bundle": "res://shaders/gallery/fibres/05_glass_fibre_bundle.gdshader",
+		"06 · Copper wire wool": "res://shaders/gallery/fibres/06_copper_wire_wool.gdshader",
+		"07 · Splayed carbon-fibre tow": "res://shaders/gallery/fibres/07_carbon_fibre_tow.gdshader",
+		"08 · Dry grass awns": "res://shaders/gallery/fibres/08_dry_grass_awns.gdshader",
+		"09 · Frayed hemp rope end": "res://shaders/gallery/fibres/09_hemp_rope_end.gdshader",
+		"10 · Hyphal mat": "res://shaders/gallery/fibres/10_hyphal_mat.gdshader",
+	},
+	"Leaves": {
+		"Ginkgo leaf": "res://shaders/ginkgo.gdshader",
+		"02 · Japanese maple": "res://shaders/gallery/leaves/02_japanese_maple.gdshader",
+		"03 · English oak": "res://shaders/gallery/leaves/03_english_oak.gdshader",
+		"04 · Mature Monstera": "res://shaders/gallery/leaves/04_monstera.gdshader",
+		"05 · Lotus": "res://shaders/gallery/leaves/05_lotus.gdshader",
+		"06 · Southern magnolia": "res://shaders/gallery/leaves/06_southern_magnolia.gdshader",
+		"07 · Fern frond": "res://shaders/gallery/leaves/07_fern_frond.gdshader",
+		"08 · Olive": "res://shaders/gallery/leaves/08_olive.gdshader",
+		"09 · Pine needle fascicle": "res://shaders/gallery/leaves/09_pine_fascicle.gdshader",
+		"10 · Grass blade": "res://shaders/gallery/leaves/10_grass_blade.gdshader",
+	},
+	"Glass and liquid interfaces": {
+		"01 · Half filled tumbler": "res://shaders/gallery/interfaces/01_half_filled_tumbler.gdshader",
+		"02 · Oil over water": "res://shaders/gallery/interfaces/02_oil_over_water.gdshader",
+		"03 · Entrained bubbles": "res://shaders/gallery/interfaces/03_entrained_bubbles.gdshader",
+		"04 · Fluted crystal": "res://shaders/gallery/interfaces/04_fluted_crystal.gdshader",
+		"05 · Submerged lens": "res://shaders/gallery/interfaces/05_submerged_lens.gdshader",
+		"06 · Inverted air bell": "res://shaders/gallery/interfaces/06_inverted_air_bell.gdshader",
+		"07 · Dye cuvette": "res://shaders/gallery/interfaces/07_dye_cuvette.gdshader",
+		"08 · Ripple dish": "res://shaders/gallery/interfaces/08_ripple_dish.gdshader",
+		"09 · Pendant drop": "res://shaders/gallery/interfaces/09_pendant_drop.gdshader",
+		"10 · Dispersive prism": "res://shaders/gallery/interfaces/10_dispersive_prism.gdshader",
+	},
+	"Mechanical": {
+		"Interleaved hinge": "res://shaders/hinge.gdshader",
+		"02 · Involute gear pair": "res://shaders/gallery/mechanical/02_involute_gear_pair.gdshader",
+		"03 · Ratchet and pawl": "res://shaders/gallery/mechanical/03_ratchet_and_pawl.gdshader",
+		"04 · Roller-chain links": "res://shaders/gallery/mechanical/04_roller_chain_links.gdshader",
+		"05 · Toothed timing belt": "res://shaders/gallery/mechanical/05_toothed_timing_belt.gdshader",
+		"06 · Closed-end compression spring": "res://shaders/gallery/mechanical/06_closed_end_compression_spring.gdshader",
+		"07 · Caged ball bearing": "res://shaders/gallery/mechanical/07_caged_ball_bearing.gdshader",
+		"08 · Universal joint": "res://shaders/gallery/mechanical/08_universal_joint.gdshader",
+		"09 · Telescoping tube with collar": "res://shaders/gallery/mechanical/09_telescoping_tube_with_collar.gdshader",
+		"10 · Cam and follower": "res://shaders/gallery/mechanical/10_cam_and_follower.gdshader",
+		"11 · Interleaved hinge knuckles": "res://shaders/gallery/mechanical/11_interleaved_hinge_knuckles.gdshader",
+	},
+	"Construction": {
+		"01 · Dovetail joint": "res://shaders/gallery/construction/01_dovetail_joint.gdshader",
+		"02 · Mortise and tenon": "res://shaders/gallery/construction/02_mortise_and_tenon.gdshader",
+		"03 · Scarf joint": "res://shaders/gallery/construction/03_scarf_joint.gdshader",
+		"04 · Tongue-and-groove boards": "res://shaders/gallery/construction/04_tongue_and_groove_boards.gdshader",
+		"05 · Exposed plywood plies": "res://shaders/gallery/construction/05_exposed_plywood_plies.gdshader",
+		"06 · Lapped corrugated sheet": "res://shaders/gallery/construction/06_lapped_corrugated_sheet.gdshader",
+		"07 · Standing-seam metal fold": "res://shaders/gallery/construction/07_standing_seam_metal_fold.gdshader",
+		"08 · Brick bond with recessed mortar, including Flemish bond": "res://shaders/gallery/construction/08_flemish_brick_bond.gdshader",
+		"09 · Wedge-shaped arch stones": "res://shaders/gallery/construction/09_wedge_shaped_arch_stones.gdshader",
+		"10 · Overlapping slate shingles": "res://shaders/gallery/construction/10_overlapping_slate_shingles.gdshader",
+		"11 · Lead strips joining stained glass": "res://shaders/gallery/construction/11_lead_strips_joining_stained_glass.gdshader",
+		"12 · Dry-stone wall": "res://shaders/gallery/construction/12_dry_stone_wall.gdshader",
+		"13 · Clay roof tiles": "res://shaders/gallery/construction/13_clay_roof_tiles.gdshader",
+		"14 · Cobblestones": "res://shaders/gallery/construction/14_cobblestones.gdshader",
+		"15 · Glass curtain wall": "res://shaders/gallery/construction/15_glass_curtain_wall.gdshader",
+	},
+	"Textiles": {
+		"01 · Stockinette knit loops": "res://shaders/gallery/textiles/01_stockinette_knit_loops.gdshader",
+		"02 · Cable-knit crossings": "res://shaders/gallery/textiles/02_cable_knit_crossings.gdshader",
+		"03 · Crochet chain": "res://shaders/gallery/textiles/03_crochet_chain.gdshader",
+		"04 · Bobbin-lace junctions": "res://shaders/gallery/textiles/04_bobbin_lace_junctions.gdshader",
+		"05 · Terry-cloth loop pile": "res://shaders/gallery/textiles/05_terry_cloth_loop_pile.gdshader",
+		"06 · Satin-stitch embroidery following a contour": "res://shaders/gallery/textiles/06_satin_stitch_embroidery_following_a_contour.gdshader",
+		"07 · Zipper teeth and slider": "res://shaders/gallery/textiles/07_zipper_teeth_and_slider.gdshader",
+		"08 · Two-thread lockstitch seam": "res://shaders/gallery/textiles/08_two_thread_lockstitch_seam.gdshader",
+		"09 · Quilted batting between stitches": "res://shaders/gallery/textiles/09_quilted_batting_between_stitches.gdshader",
+		"10 · Woven selvedge": "res://shaders/gallery/textiles/10_woven_selvedge.gdshader",
+		"11 · Unraveling knit with a dropped stitch": "res://shaders/gallery/textiles/11_unraveling_knit_with_a_dropped_stitch.gdshader",
+		"12 · Velvet": "res://shaders/gallery/textiles/12_velvet.gdshader",
+		"13 · Corduroy": "res://shaders/gallery/textiles/13_corduroy.gdshader",
+		"14 · Chainmail": "res://shaders/gallery/textiles/14_chainmail.gdshader",
+		"15 · Sequins": "res://shaders/gallery/textiles/15_sequins.gdshader",
+	},
+	"Wear": {
+		"01 · Directional scuff scratches": "res://shaders/gallery/wear/01_directional_scuff_scratches.gdshader",
+		"02 · Contact wear on handled high spots": "res://shaders/gallery/wear/02_contact_wear_on_handled_high_spots.gdshader",
+		"03 · Fretting marks around a joint": "res://shaders/gallery/wear/03_fretting_marks_around_a_joint.gdshader",
+		"04 · Pitting corrosion": "res://shaders/gallery/wear/04_pitting_corrosion.gdshader",
+		"05 · Copper verdigris runoff": "res://shaders/gallery/wear/05_copper_verdigris_runoff.gdshader",
+		"06 · Salt efflorescence on masonry": "res://shaders/gallery/wear/06_salt_efflorescence_on_masonry.gdshader",
+		"07 · Hard-water rings": "res://shaders/gallery/wear/07_hard_water_rings.gdshader",
+		"08 · Greasy fingerprint ridges": "res://shaders/gallery/wear/08_greasy_fingerprint_ridges.gdshader",
+		"09 · Rain-cleaned tracks through dust": "res://shaders/gallery/wear/09_rain_cleaned_tracks_through_dust.gdshader",
+		"10 · Soot spreading above a vent": "res://shaders/gallery/wear/10_soot_spreading_above_a_vent.gdshader",
+		"11 · Lint trapped along a seam": "res://shaders/gallery/wear/11_lint_trapped_along_a_seam.gdshader",
+		"12 · Rust spread": "res://shaders/gallery/wear/12_rust_spread.gdshader",
+		"13 · Lichen growth": "res://shaders/gallery/wear/13_lichen_growth.gdshader",
+		"14 · Melting": "res://shaders/gallery/wear/14_melting.gdshader",
+		"15 · Charring front": "res://shaders/gallery/wear/15_charring_front.gdshader",
+		"16 · Water staining": "res://shaders/gallery/wear/16_water_staining.gdshader",
+	},
+	"Liquids": {
+		"01 · Impact splash crown": "res://shaders/gallery/liquids/01_impact_splash_crown.gdshader",
+		"02 · Expanding capillary-wave packet": "res://shaders/gallery/liquids/02_expanding_capillary_wave_packet.gdshader",
+		"03 · Coalescing droplet neck": "res://shaders/gallery/liquids/03_coalescing_droplet_neck.gdshader",
+		"04 · Rivulet splitting around an obstacle": "res://shaders/gallery/liquids/04_rivulet_splitting_around_an_obstacle.gdshader",
+		"05 · Pinned drop slipping down a surface": "res://shaders/gallery/liquids/05_pinned_drop_slipping_down_a_surface.gdshader",
+		"06 · Capillary bridge between solids": "res://shaders/gallery/liquids/06_capillary_bridge_between_solids.gdshader",
+		"07 · Kelvin ship wake behind a moving point": "res://shaders/gallery/liquids/07_kelvin_ship_wake_behind_a_moving_point.gdshader",
+		"08 · Shoreline swash and retreat": "res://shaders/gallery/liquids/08_shoreline_swash_and_retreat.gdshader",
+		"09 · Circular hydraulic jump": "res://shaders/gallery/liquids/09_circular_hydraulic_jump.gdshader",
+		"10 · Liquid sheet breaking into ligaments": "res://shaders/gallery/liquids/10_liquid_sheet_breaking_into_ligaments.gdshader",
+		"11 · Draining vortex funnel": "res://shaders/gallery/liquids/11_draining_vortex_funnel.gdshader",
+		"12 · Deep-water swell": "res://shaders/gallery/liquids/12_deep_water_swell.gdshader",
+		"13 · Shore break": "res://shaders/gallery/liquids/13_shore_break.gdshader",
+		"14 · Rain rings on a pond": "res://shaders/gallery/liquids/14_rain_rings_on_a_pond.gdshader",
+		"15 · River riffle over cobbles": "res://shaders/gallery/liquids/15_river_riffle_over_cobbles.gdshader",
+	},
+	"Snow and ice": {
+		"01 · Ribbed icicle growth": "res://shaders/gallery/ice/01_ribbed_icicle_growth.gdshader",
+		"02 · Windward rime accretion": "res://shaders/gallery/ice/02_windward_rime_accretion.gdshader",
+		"03 · Clear glaze around a wire": "res://shaders/gallery/ice/03_clear_glaze_around_a_wire.gdshader",
+		"04 · Needle ice lifting soil": "res://shaders/gallery/ice/04_needle_ice_lifting_soil.gdshader",
+		"05 · Buried ice lenses": "res://shaders/gallery/ice/05_buried_ice_lenses.gdshader",
+		"06 · Pancake ice with raised rims": "res://shaders/gallery/ice/06_pancake_ice_with_raised_rims.gdshader",
+		"07 · Snowmelt sun cups": "res://shaders/gallery/ice/07_snowmelt_sun_cups.gdshader",
+		"08 · Penitente spikes": "res://shaders/gallery/ice/08_penitente_spikes.gdshader",
+		"09 · Refrozen granular crust": "res://shaders/gallery/ice/09_refrozen_granular_crust.gdshader",
+		"10 · Compressed footprint with displaced snow": "res://shaders/gallery/ice/10_compressed_footprint_with_displaced_snow.gdshader",
+		"11 · Meltwater channels incised into ice": "res://shaders/gallery/ice/11_meltwater_channels_incised_into_ice.gdshader",
+	},
+	"Plants": {
+		"01 · Bark lenticels": "res://shaders/gallery/plants/01_bark_lenticels.gdshader",
+		"02 · Overlapping bud scales": "res://shaders/gallery/plants/02_overlapping_bud_scales.gdshader",
+		"03 · Pine cone opening with scale angle": "res://shaders/gallery/plants/03_pine_cone_opening_with_scale_angle.gdshader",
+		"04 · Tendril coiling around a support": "res://shaders/gallery/plants/04_tendril_coiling_around_a_support.gdshader",
+		"05 · Buttress-root flare": "res://shaders/gallery/plants/05_buttress_root_flare.gdshader",
+		"06 · Hanging aerial roots": "res://shaders/gallery/plants/06_hanging_aerial_roots.gdshader",
+		"07 · Recurved stem prickles": "res://shaders/gallery/plants/07_recurved_stem_prickles.gdshader",
+		"08 · Winged samara seed": "res://shaders/gallery/plants/08_winged_samara_seed.gdshader",
+		"09 · Packed pomegranate arils": "res://shaders/gallery/plants/09_packed_pomegranate_arils.gdshader",
+		"10 · Seed pod splitting along a seam": "res://shaders/gallery/plants/10_seed_pod_splitting_along_a_seam.gdshader",
+		"11 · Sunflower seed-head packing": "res://shaders/gallery/plants/11_sunflower_seed_head_packing.gdshader",
+		"12 · Birch bark": "res://shaders/gallery/plants/12_birch_bark.gdshader",
+		"13 · Pine bark plates": "res://shaders/gallery/plants/13_pine_bark_plates.gdshader",
+		"14 · Rose petals": "res://shaders/gallery/plants/14_rose_petals.gdshader",
+		"15 · Strawberry": "res://shaders/gallery/plants/15_strawberry.gdshader",
+	},
+	"Animal surfaces": {
+		"01 · Human iris fibres responding to pupil dilation": "res://shaders/gallery/animal/01_human_iris_fibres_responding_to_pupil_dilation.gdshader",
+		"02 · Compound-eye facets": "res://shaders/gallery/animal/02_compound_eye_facets.gdshader",
+		"03 · Gecko toe-pad lamellae": "res://shaders/gallery/animal/03_gecko_toe_pad_lamellae.gdshader",
+		"04 · Ridged butterfly wing scales": "res://shaders/gallery/animal/04_ridged_butterfly_wing_scales.gdshader",
+		"05 · Radial limpet-shell ribs": "res://shaders/gallery/animal/05_radial_limpet_shell_ribs.gdshader",
+		"06 · Chambered nautilus spiral": "res://shaders/gallery/animal/06_chambered_nautilus_spiral.gdshader",
+		"07 · Hinged bivalve shell with growth lines": "res://shaders/gallery/animal/07_hinged_bivalve_shell_with_growth_lines.gdshader",
+		"08 · Sea-urchin spine sockets": "res://shaders/gallery/animal/08_sea_urchin_spine_sockets.gdshader",
+		"09 · Beetle wing cases opening along a seam": "res://shaders/gallery/animal/09_beetle_wing_cases_opening_along_a_seam.gdshader",
+		"10 · Suction cup with a deformable sealing rim": "res://shaders/gallery/animal/10_suction_cup_with_a_deformable_sealing_rim.gdshader",
+		"11 · Jointed insect antenna": "res://shaders/gallery/animal/11_jointed_insect_antenna.gdshader",
+		"12 · Snake scales": "res://shaders/gallery/animal/12_snake_scales.gdshader",
+		"13 · Fish scales": "res://shaders/gallery/animal/13_fish_scales.gdshader",
+	},
+	"Minerals": {
+		"01 · Agate slice with bands growing inward from a cavity": "res://shaders/gallery/minerals/01_agate_slice_with_bands_growing_inward_from_a_cavity.gdshader",
+		"02 · Quartz points lining a geode": "res://shaders/gallery/minerals/02_quartz_points_lining_a_geode.gdshader",
+		"03 · Splitting mica sheets": "res://shaders/gallery/minerals/03_splitting_mica_sheets.gdshader",
+		"04 · Intergrown pyrite cubes": "res://shaders/gallery/minerals/04_intergrown_pyrite_cubes.gdshader",
+		"05 · Porous travertine": "res://shaders/gallery/minerals/05_porous_travertine.gdshader",
+		"06 · Interlocking granite grains": "res://shaders/gallery/minerals/06_interlocking_granite_grains.gdshader",
+		"07 · Garnet crystals embedded in schist": "res://shaders/gallery/minerals/07_garnet_crystals_embedded_in_schist.gdshader",
+		"08 · Fossil fragments in a limestone cut": "res://shaders/gallery/minerals/08_fossil_fragments_in_a_limestone_cut.gdshader",
+		"09 · Crossed metal bands in an etched meteorite": "res://shaders/gallery/minerals/09_crossed_metal_bands_in_an_etched_meteorite.gdshader",
+		"10 · Branching manganese stains": "res://shaders/gallery/minerals/10_branching_manganese_stains.gdshader",
+		"11 · Oriented inclusions producing a star sapphire": "res://shaders/gallery/minerals/11_oriented_inclusions_producing_a_star_sapphire.gdshader",
+		"12 · Quartz cluster": "res://shaders/gallery/minerals/12_quartz_cluster.gdshader",
+		"13 · Bismuth hopper crystal": "res://shaders/gallery/minerals/13_bismuth_hopper_crystal.gdshader",
+		"14 · Labradorite": "res://shaders/gallery/minerals/14_labradorite.gdshader",
+	},
+	"Paper and print": {
+		"01 · Folded paper crease with sheet thickness": "res://shaders/gallery/print/01_folded_paper_crease_with_sheet_thickness.gdshader",
+		"02 · Corrugated cardboard cutaway": "res://shaders/gallery/print/02_corrugated_cardboard_cutaway.gdshader",
+		"03 · Translucent watermark": "res://shaders/gallery/print/03_translucent_watermark.gdshader",
+		"04 · Letterpress impression with ink squeeze": "res://shaders/gallery/print/04_letterpress_impression_with_ink_squeeze.gdshader",
+		"05 · Offset halftone rosette": "res://shaders/gallery/print/05_offset_halftone_rosette.gdshader",
+		"06 · Misregistered colour separations": "res://shaders/gallery/print/06_misregistered_colour_separations.gdshader",
+		"07 · Watercolor pigment gathering at a drying edge": "res://shaders/gallery/print/07_watercolor_pigment_gathering_at_a_drying_edge.gdshader",
+		"08 · Watercolor backrun bloom": "res://shaders/gallery/print/08_watercolor_backrun_bloom.gdshader",
+		"09 · Graphite catching on paper tooth": "res://shaders/gallery/print/09_graphite_catching_on_paper_tooth.gdshader",
+		"10 · Dry-brush bristle skips": "res://shaders/gallery/print/10_dry_brush_bristle_skips.gdshader",
+		"11 · Combed marbling bands": "res://shaders/gallery/print/11_combed_marbling_bands.gdshader",
+	},
+	"Optics": {
+		"01 · Fresnel lens grooves": "res://shaders/gallery/optics/01_fresnel_lens_grooves.gdshader",
+		"02 · Lenticular view-selector sheet": "res://shaders/gallery/optics/02_lenticular_view_selector_sheet.gdshader",
+		"03 · Ruled diffraction grating": "res://shaders/gallery/optics/03_ruled_diffraction_grating.gdshader",
+		"04 · Corner-cube retroreflector": "res://shaders/gallery/optics/04_corner_cube_retroreflector.gdshader",
+		"05 · Frosted transmissive diffuser": "res://shaders/gallery/optics/05_frosted_transmissive_diffuser.gdshader",
+		"06 · Stress fringes between crossed polarizers": "res://shaders/gallery/optics/06_stress_fringes_between_crossed_polarizers.gdshader",
+		"07 · Calcite double imaging": "res://shaders/gallery/optics/07_calcite_double_imaging.gdshader",
+		"08 · Graded-index rod lens": "res://shaders/gallery/optics/08_graded_index_rod_lens.gdshader",
+		"09 · Privacy microlouver film": "res://shaders/gallery/optics/09_privacy_microlouver_film.gdshader",
+		"10 · Cylindrical anamorphic lens": "res://shaders/gallery/optics/10_cylindrical_anamorphic_lens.gdshader",
+		"11 · Overlapping blades of a variable iris": "res://shaders/gallery/optics/11_overlapping_blades_of_a_variable_iris.gdshader",
+	},
+	"Local deformation": {
+		"01 · Hose kink with a collapsing bore": "res://shaders/gallery/deformation/01_hose_kink_with_a_collapsing_bore.gdshader",
+		"02 · Folding bellows": "res://shaders/gallery/deformation/02_folding_bellows.gdshader",
+		"03 · Soft contact flattening": "res://shaders/gallery/deformation/03_soft_contact_flattening.gdshader",
+	},
 }
 const TOOL_VIEWS := ["Gallery", "Grazing", "Cutaway", "Close-up"]
 const TERRAIN_VIEWS := ["Gallery", "Close-up", "Reverse"]
@@ -148,6 +389,17 @@ var selected_study: String
 var view_index := 0
 var view_names := TOOL_VIEWS
 var selected_resolution := "High · Full resolution"
+const GALLERY_OPTIONS := {
+	"uOpen": ["Default", "Alternate"],
+	"uDilation": ["Resting pupil", "Dilated pupil"],
+	"uPressure": ["Resting", "Under pressure"],
+	"uLightMode": ["Studio", "Neutral", "Grazing", "Backlit"],
+	"uLightPreset": ["Studio", "Front light", "Grazing", "Backlit"],
+}
+var gallery_option := ""
+const FIBRE_BACKLIGHT := [1.45, 1.10, 1.50, 1.35, 1.80, 1.00, 0.90, 1.15, 1.00, 1.60]
+var fibre_backlight := 0.0
+var fibre_internal := 0.0
 var component_view := false
 var plane_view := false
 var timed_animation := false
@@ -206,7 +458,7 @@ func _open_picker(which: Menu) -> void:
 	viewer.hide()
 	render_target.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if menu == Menu.VIEWS:
-		picker.open("Light component" if component_view else "Camera view", {"": view_names}, view_names[view_index], false)
+		picker.open("Study setting" if gallery_option else ("Light component" if component_view else "Camera view"), {"": view_names}, view_names[view_index], false)
 	elif menu == Menu.RESOLUTION:
 		picker.open("Render resolution", {"": RESOLUTIONS.keys()}, selected_resolution, false)
 	else:
@@ -243,7 +495,17 @@ func _choose(label: String) -> void:
 
 func _set_view(index: int) -> void:
 	view_index = index
-	if component_view:
+	if not gallery_option.is_empty():
+		view.text = "%s  ▾" % view_names[index]
+		view.tooltip_text = "Study setting"
+		if gallery_option in ["uLightMode", "uLightPreset"]:
+			study_material.set_shader_parameter(gallery_option, index)
+			if fibre_internal > 0.0:
+				study_material.set_shader_parameter("uInternalLight", [fibre_internal, 0.0, 0.0, fibre_backlight][index])
+		else:
+			study_material.set_shader_parameter(gallery_option, float(index))
+		_redraw()
+	elif component_view:
 		view.text = "Layers  ▾"
 		view.tooltip_text = view_names[index]
 		study_material.set_shader_parameter("uComponent", COMPONENT_IDS[view_names[index]])
@@ -291,20 +553,41 @@ func _select_study(label: String) -> void:
 	else:
 		study_material.set_shader_parameter("phaseTable", null)
 	volume_lighting.configure(study_material, "lightField" in uniform_names, "bounceField" in uniform_names)
+	var is_gallery := path.begins_with("res://shaders/gallery/")
+	if "uReceiver" in uniform_names:
+		var receiver_path := path.get_base_dir().path_join("receivers").path_join(path.get_file().get_basename() + ".res")
+		study_material.set_shader_parameter("uReceiver", ImageTexture.create_from_image(load(receiver_path)))
+		study_material.set_shader_parameter("uHasReceiver", true)
+		if "uTime" in uniform_names:
+			study_material.set_shader_parameter("uTime", 0.0)
+	else:
+		study_material.set_shader_parameter("uReceiver", null)
+	gallery_option = ""
+	fibre_internal = 0.0
+	if is_gallery:
+		for option in GALLERY_OPTIONS:
+			if option in uniform_names:
+				gallery_option = option
+				break
+		if path.get_base_dir().ends_with("/fibres") and "uInternalLight" in uniform_names:
+			fibre_backlight = FIBRE_BACKLIGHT[int(path.get_file().left(2)) - 1]
+			fibre_internal = RenderingServer.shader_get_parameter_default(study_material.shader.get_rid(), "uInternalLight")
 	component_view = "uComponent" in uniform_names
 	var next_views := TERRAIN_VIEWS if is_terrain else TOOL_VIEWS
-	if component_view:
+	if not gallery_option.is_empty():
+		next_views = GALLERY_OPTIONS[gallery_option]
+	elif component_view:
 		next_views = volume_components(volume_number)
-	if component_view or next_views != view_names:
+	if not gallery_option.is_empty() or component_view or next_views != view_names:
 		view_index = 0
 	view_names = next_views
-	view.visible = component_view or "uView" in uniform_names
+	view.visible = not gallery_option.is_empty() or component_view or "uView" in uniform_names
 	if view.visible:
 		_set_view(view_index)
-	timed_animation = (is_terrain or is_volume) and "uTime" in uniform_names
+	timed_animation = (is_terrain or is_volume or is_gallery) and "uTime" in uniform_names and not "uReceiver" in uniform_names
 	has_wind = "uWindStrength" in uniform_names
 	wind.visible = has_wind or timed_animation
-	wind.text = "Play" if is_volume else ("Wind" if has_wind else "Water")
+	wind.text = "Wind" if has_wind else ("Play" if is_volume or is_gallery else "Water")
 	wind.set_pressed_no_signal(false)
 	animation_time = 1.4 if is_volume else 0.0
 	_set_orbit(Vector2.ZERO)

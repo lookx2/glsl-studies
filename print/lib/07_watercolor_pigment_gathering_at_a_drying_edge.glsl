@@ -94,11 +94,11 @@ void main(){
     float wet=inside(max(-edge,shoulder));
     float bead=exp(-abs(edge-.004)/(.004+.013*flow))*(1.05+1.15*flow);
     float terrace=exp(-abs(edge-.043-.025*(cloud(s*16.)-.5))/.009)*smoothstep(.32,.66,flow);
-    float packed=(1.-smoothstep(.28,.56,tooth))*(.26+.99*smoothstep(.36,.67,flow));
+    float packedPigment=(1.-smoothstep(.28,.56,tooth))*(.26+.99*smoothstep(.36,.67,flow));
     float diffusion=.10+.65*flow+.57*smoothstep(-.04,.44,s.y);
     vec3 c=stock(w,vec3(.947,.92,.847),1.27);
     vec3 pigment=vec3(2.18,.79,.43)*(.46*diffusion+bead+.40*terrace)
-                +vec3(1.28,.95,.60)*packed;
+                +vec3(1.28,.95,.60)*packedPigment;
     c*=exp(-wet*pigment);
     // Older, dilute deposits survive below the present waterline.
     float old=edge+.081+.052*(cloud(s*7.+9.)-.52);
