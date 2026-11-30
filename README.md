@@ -27,6 +27,18 @@
 
 ## Running a study
 
+**Godot and Android.** Open the [Godot project](godot/project.godot) in Godot 4.7.2 and run the main scene (F6 with the scene open, or F5 from the project). The viewer opens on Terraced terrain and includes all 28 Sculpt studies, Interleaved hinge, and Ginkgo leaf. Choose a study from the menu. Sculpt 21–28 also offer gallery, grazing, cutaway, and close-up views. Select Ginkgo and enable **Wind** to animate it. The viewer supports portrait and landscape layouts and caps the shader render target at 480 pixels on its longest edge.
+
+From the repository root, run `godot --path godot` to launch the viewer. For Android, install the matching Godot export templates, configure the Android SDK and Java paths in Godot's editor settings, then build the ARM64 debug APK with the included Android preset.
+
+```sh
+mkdir -p godot/build
+godot --headless --path godot --import
+godot --headless --path godot --export-debug Android build/glsl-studies-debug.apk
+```
+
+**Reusing the Sculpt operators in Godot.** The [Godot shader directory](godot/shaders/sculpt) contains one runnable canvas shader per numbered study. Studies 01–20 use Godot-specific specimens for the original function modules. Studies 21–28 share the port of the repository's gallery renderer. To use an operator in your own shader, copy the `lib` includes for that study and follow the include order in its numbered `.gdshader`. For example, Terraced terrain includes `00_common.gdshaderinc` and `01_terrace.gdshaderinc`, then calls `terrace(height, position, terraceSpec())`. The viewer sets the `uResolution` uniform to the render target size.
+
 **Standalone shaders.** Draw a full-screen triangle with a WebGL2 vertex shader and use the selected file as the fragment shader. Set `uResolution` to the drawing buffer width and height in pixels. The mechanical, construction, textile, wear, liquid, ice, plant, animal, mineral, print, optics and deformation collections render a complete frame with this uniform alone. For studies with an optional `uTime`, supply elapsed seconds to animate the scene. In the new studies that declare `uOpen`, compare 0 and 1 to see the alternate state or view. See the shader header for study-specific controls. For a first render, choose a leaf or terrain with its default camera. Fibres need `uLightMask = 7` for all lights. Use the [fibre camera table](fibres/README.md#using-the-shaders), [fur controls](fur/FUR_REPORT.md), or [terrain guide](terrain/README.md) for collection-specific setup.
 
 **Function modules.** Start with `#version 300 es` and high-precision float and int declarations. Append the collection’s `00_common.glsl`, then `00_fibre.glsl` for strand functions, then the numbered module. For sculpt 13 and 18, insert `12_facetnoise.glsl` before the selected module. Supply the fragment output and `main()`. For example, after appending sculpt’s common layer and `01_terrace.glsl`, this fragment entry point displays the terrace height field.

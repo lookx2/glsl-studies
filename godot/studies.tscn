@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://studies.gd" id="1"]
+
+[node name="Studies" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+script = ExtResource("1")
+
+[node name="Preview" type="TextureRect" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Viewport" type="SubViewport" parent="Preview"]
+disable_3d = true
+render_target_update_mode = 0
+
+[node name="Surface" type="ColorRect" parent="Preview/Viewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="Controls" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Study" type="OptionButton" parent="Panel/Controls"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 48)
+fit_to_longest_item = false
+text_overrun_behavior = 3
+
+[node name="View" type="OptionButton" parent="Panel/Controls"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+
+[node name="Wind" type="CheckButton" parent="Panel/Controls"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Wind"
