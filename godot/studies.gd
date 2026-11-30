@@ -277,6 +277,11 @@ func _select_study(label: String) -> void:
 	var uniform_names := []
 	for uniform_info in study_material.shader.get_shader_uniform_list():
 		uniform_names.append(String(uniform_info.name))
+	if "plant_roots" in uniform_names:
+		var root_path := path.get_base_dir().path_join("maps").path_join(path.get_file().get_basename() + "_roots.res")
+		study_material.set_shader_parameter("plant_roots", ImageTexture.create_from_image(load(root_path)))
+	else:
+		study_material.set_shader_parameter("plant_roots", null)
 	if "phaseTable" in uniform_names:
 		var table: Image = load("res://shaders/volumes/phase_table.res")
 		study_material.set_shader_parameter("phaseTable", ImageTexture.create_from_image(table))

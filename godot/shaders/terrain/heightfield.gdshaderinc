@@ -6,6 +6,12 @@ void fieldBounds(out vec2 center, out vec2 scale, out vec2 warp) {
   vec2 radius = (max_eye - min_eye) * .5;
   center = (min_eye + max_eye) * .5;
   scale = radius + 2. * UNIT;
+#ifdef CLOSE_FIELD_SCALE
+  // Allocate more texels near the low camera, keeping every camera's far plane inside the map.
+  center = CLOSE.xz;
+  radius = max(max_eye - center, center - min_eye);
+  scale = vec2(CLOSE_FIELD_SCALE);
+#endif
   warp = 1. + scale / (radius + FAR * 1.25);
 }
 

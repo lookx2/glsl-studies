@@ -1,0 +1,391 @@
+number,study,angle,preset_index,yaw_degrees,pitch_degrees,width,height,1.4.0_mean_rgb_error,1.4.0_p95_channel_error,1.4.0_max_32px_patch_mean,1.4.0_patch_x,1.4.0_patch_y,1.4.1_mean_rgb_error,1.4.1_p95_channel_error,1.4.1_max_32px_patch_mean,1.4.1_patch_x,1.4.1_patch_y
+01,Glaciated alpine valley,gallery,0,0,0,320,180,0.934,3.0,4.493,217,11,0.934,3.0,4.493,217,11
+01,Glaciated alpine valley,gallery,0,0,0,180,320,1.126,4.0,6.198,102,21,1.126,4.0,6.198,102,21
+01,Glaciated alpine valley,close,1,0,0,320,180,1.016,4.0,2.848,4,73,1.016,4.0,2.848,4,73
+01,Glaciated alpine valley,close,1,0,0,180,320,1.174,4.0,4.513,76,0,1.174,4.0,4.513,76,0
+01,Glaciated alpine valley,reverse,2,0,0,320,180,1.976,9.0,10.84,288,90,1.976,9.0,10.84,288,90
+01,Glaciated alpine valley,reverse,2,0,0,180,320,1.026,5.0,5.06,148,152,1.026,5.0,5.06,148,152
+01,Glaciated alpine valley,gallery-right,0,45,-12,320,180,0.839,3.0,2.741,214,88,0.839,3.0,2.741,214,88
+01,Glaciated alpine valley,gallery-right,0,45,-12,180,320,1.075,4.0,3.332,135,150,1.075,4.0,3.332,135,150
+01,Glaciated alpine valley,gallery-left,0,-55,5,320,180,1.509,5.0,4.778,74,0,1.509,5.0,4.778,74,0
+01,Glaciated alpine valley,gallery-left,0,-55,5,180,320,2.641,10.0,7.794,119,0,2.641,10.0,7.794,119,0
+01,Glaciated alpine valley,close-side,1,100,-16,320,180,1.031,4.0,2.618,186,33,1.031,4.0,2.618,186,33
+01,Glaciated alpine valley,close-side,1,100,-16,180,320,1.393,6.0,3.859,143,66,1.393,6.0,3.859,143,66
+01,Glaciated alpine valley,gallery-left,0,-55,5,480,854,3.958,16.0,22.04,327,2,3.958,16.0,22.04,327,2
+02,Wind-shaped dune sea,gallery,0,0,0,320,180,1.877,9.0,12.906,277,60,1.877,9.0,12.906,277,60
+02,Wind-shaped dune sea,gallery,0,0,0,180,320,1.509,6.0,13.812,64,106,1.509,6.0,13.812,64,106
+02,Wind-shaped dune sea,close,1,0,0,320,180,0.255,1.0,1.4,173,115,0.255,1.0,1.4,173,115
+02,Wind-shaped dune sea,close,1,0,0,180,320,0.319,1.0,3.603,112,203,0.319,1.0,3.603,112,203
+02,Wind-shaped dune sea,reverse,2,0,0,320,180,0.489,1.0,6.443,13,129,0.489,1.0,6.443,13,129
+02,Wind-shaped dune sea,reverse,2,0,0,180,320,0.242,1.0,2.285,0,128,0.242,1.0,2.285,0,128
+02,Wind-shaped dune sea,gallery-right,0,45,-12,320,180,2.249,13.0,14.917,284,18,2.249,13.0,14.917,284,18
+02,Wind-shaped dune sea,gallery-right,0,45,-12,180,320,2.214,13.0,19.078,38,33,2.214,13.0,19.078,38,33
+02,Wind-shaped dune sea,gallery-left,0,-55,5,320,180,1.413,7.0,9.378,217,76,1.413,7.0,9.378,217,76
+02,Wind-shaped dune sea,gallery-left,0,-55,5,180,320,1.733,8.0,13.305,37,134,1.733,8.0,13.305,37,134
+02,Wind-shaped dune sea,close-side,1,100,-16,320,180,0.514,1.0,4.18,114,48,0.514,1.0,4.18,114,48
+02,Wind-shaped dune sea,close-side,1,100,-16,180,320,0.603,1.0,6.74,28,86,0.603,1.0,6.74,28,86
+02,Wind-shaped dune sea,gallery-right,0,45,-12,480,854,2.306,13.0,35.352,231,89,2.306,13.0,35.352,231,89
+03,Layered sandstone canyon,gallery,0,0,0,320,180,2.699,13.0,11.419,2,20,0.748,2.0,3.796,0,17
+03,Layered sandstone canyon,gallery,0,0,0,180,320,2.069,11.0,12.462,21,150,0.436,1.0,2.153,9,149
+03,Layered sandstone canyon,close,1,0,0,320,180,0.961,3.0,7.24,100,137,0.446,1.0,2.004,16,86
+03,Layered sandstone canyon,close,1,0,0,180,320,1.424,7.0,15.677,2,244,0.482,1.0,3.165,76,244
+03,Layered sandstone canyon,reverse,2,0,0,320,180,2.948,15.0,21.551,0,148,1.092,2.0,4.974,288,76
+03,Layered sandstone canyon,reverse,2,0,0,180,320,1.745,9.0,15.98,0,288,0.708,1.0,5.299,132,133
+03,Layered sandstone canyon,gallery-right,0,45,-12,320,180,2.686,12.0,8.392,261,78,0.767,3.0,2.031,68,86
+03,Layered sandstone canyon,gallery-right,0,45,-12,180,320,3.431,15.0,11.892,147,156,0.954,3.0,3.018,31,169
+03,Layered sandstone canyon,gallery-left,0,-55,5,320,180,2.039,10.0,10.601,204,43,0.679,1.0,4.226,86,27
+03,Layered sandstone canyon,gallery-left,0,-55,5,180,320,3.119,16.0,17.034,99,94,0.848,1.0,7.479,99,100
+03,Layered sandstone canyon,close-side,1,100,-16,320,180,5.658,24.0,21.74,124,138,1.281,4.0,4.469,90,30
+03,Layered sandstone canyon,close-side,1,100,-16,180,320,7.135,26.0,32.527,45,250,1.225,4.0,4.129,0,75
+03,Layered sandstone canyon,close-side,1,100,-16,480,854,7.137,26.0,45.875,160,694,1.219,4.0,11.853,0,228
+04,Clay badlands,gallery,0,0,0,320,180,2.582,14.0,11.337,11,144,1.157,3.0,5.911,13,64
+04,Clay badlands,gallery,0,0,0,180,320,2.808,15.0,12.354,86,268,1.268,3.0,7.884,30,131
+04,Clay badlands,close,1,0,0,320,180,2.89,13.0,17.833,175,126,1.482,2.0,12.944,190,134
+04,Clay badlands,close,1,0,0,180,320,3.837,20.0,29.124,140,249,1.888,2.0,21.09,142,249
+04,Clay badlands,reverse,2,0,0,320,180,2.188,9.0,13.167,35,148,1.298,2.0,7.416,35,148
+04,Clay badlands,reverse,2,0,0,180,320,2.075,8.0,10.054,62,228,1.096,3.0,5.807,62,227
+04,Clay badlands,gallery-right,0,45,-12,320,180,3.652,19.0,19.042,133,121,1.64,3.0,10.514,133,120
+04,Clay badlands,gallery-right,0,45,-12,180,320,4.306,21.0,32.297,60,239,2.028,3.0,19.405,60,239
+04,Clay badlands,gallery-left,0,-55,5,320,180,2.192,10.0,9.192,188,85,1.145,2.0,5.01,142,80
+04,Clay badlands,gallery-left,0,-55,5,180,320,2.882,13.0,10.029,147,153,1.167,2.05,5.133,85,156
+04,Clay badlands,close-side,1,100,-16,320,180,3.266,16.0,21.561,244,146,1.724,5.0,9.068,253,138
+04,Clay badlands,close-side,1,100,-16,180,320,3.116,16.0,20.169,141,285,1.662,4.0,7.941,143,271
+04,Clay badlands,gallery-right,0,45,-12,480,854,4.753,22.0,60.237,160,686,2.182,3.0,35.918,443,664
+05,Volcanic basalt coast,gallery,0,0,0,320,180,1.674,7.0,6.906,288,68,1.674,7.0,6.906,288,68
+05,Volcanic basalt coast,gallery,0,0,0,180,320,1.656,7.0,5.451,60,145,1.656,7.0,5.451,60,145
+05,Volcanic basalt coast,close,1,0,0,320,180,2.185,11.0,12.087,21,70,2.185,11.0,12.087,21,70
+05,Volcanic basalt coast,close,1,0,0,180,320,1.858,8.0,8.651,133,75,1.858,8.0,8.651,133,75
+05,Volcanic basalt coast,reverse,2,0,0,320,180,2.864,16.0,10.073,20,46,2.864,16.0,10.073,20,46
+05,Volcanic basalt coast,reverse,2,0,0,180,320,2.982,17.0,13.82,72,273,2.982,17.0,13.82,72,273
+05,Volcanic basalt coast,gallery-right,0,45,-12,320,180,2.628,12.0,7.458,287,108,2.628,12.0,7.458,287,108
+05,Volcanic basalt coast,gallery-right,0,45,-12,180,320,2.501,12.0,7.596,42,71,2.501,12.0,7.596,42,71
+05,Volcanic basalt coast,gallery-left,0,-55,5,320,180,0.702,2.0,5.235,249,148,0.702,2.0,5.235,249,148
+05,Volcanic basalt coast,gallery-left,0,-55,5,180,320,0.59,2.0,3.191,115,279,0.59,2.0,3.191,115,279
+05,Volcanic basalt coast,close-side,1,100,-16,320,180,2.295,11.0,6.725,105,73,2.295,11.0,6.725,105,73
+05,Volcanic basalt coast,close-side,1,100,-16,180,320,2.481,15.0,9.088,0,128,2.481,15.0,9.088,0,128
+05,Volcanic basalt coast,reverse,2,0,0,480,854,2.94,17.0,31.003,80,231,2.94,17.0,31.003,80,231
+06,Tropical tower karst,gallery,0,0,0,320,180,0.767,3.0,3.898,28,50,0.433,1.0,1.676,24,63
+06,Tropical tower karst,gallery,0,0,0,180,320,0.853,4.0,3.689,82,288,0.417,1.0,1.889,135,270
+06,Tropical tower karst,close,1,0,0,320,180,2.561,13.0,9.772,90,148,1.204,5.0,7.025,91,148
+06,Tropical tower karst,close,1,0,0,180,320,3.168,16.0,12.479,17,205,1.273,5.0,10.839,17,201
+06,Tropical tower karst,reverse,2,0,0,320,180,1.866,8.0,18.027,168,148,0.838,2.0,10.5,214,148
+06,Tropical tower karst,reverse,2,0,0,180,320,2.355,9.0,29.176,106,288,0.624,1.0,11.218,132,277
+06,Tropical tower karst,gallery-right,0,45,-12,320,180,1.109,5.0,6.634,240,129,0.429,1.0,1.747,288,85
+06,Tropical tower karst,gallery-right,0,45,-12,180,320,0.693,3.0,3.824,1,250,0.311,1.0,1.236,2,193
+06,Tropical tower karst,gallery-left,0,-55,5,320,180,1.425,6.0,7.2,17,51,0.611,1.0,4.451,9,51
+06,Tropical tower karst,gallery-left,0,-55,5,180,320,1.749,7.0,10.753,4,22,0.533,1.0,3.326,0,22
+06,Tropical tower karst,close-side,1,100,-16,320,180,2.828,14.0,10.601,1,147,0.795,2.0,3.954,0,97
+06,Tropical tower karst,close-side,1,100,-16,180,320,3.188,15.0,10.625,10,288,0.712,2.0,4.894,96,190
+06,Tropical tower karst,close-side,1,100,-16,480,854,3.295,15.0,14.286,30,819,0.752,2.0,8.657,282,550
+07,Braided glacial outwash,gallery,0,0,0,320,180,0.747,3.0,2.583,288,136,0.31,1.0,1.432,223,123
+07,Braided glacial outwash,gallery,0,0,0,180,320,0.887,4.0,4.218,24,124,0.381,1.0,2.429,24,121
+07,Braided glacial outwash,close,1,0,0,320,180,1.75,7.0,5.283,281,148,0.604,2.0,2.032,118,73
+07,Braided glacial outwash,close,1,0,0,180,320,1.988,8.0,6.812,148,165,0.67,3.0,2.485,14,142
+07,Braided glacial outwash,reverse,2,0,0,320,180,2.06,9.0,5.953,45,143,0.485,2.0,2.493,216,116
+07,Braided glacial outwash,reverse,2,0,0,180,320,2.78,12.0,7.9,49,283,0.513,2.0,2.458,140,176
+07,Braided glacial outwash,gallery-right,0,45,-12,320,180,1.261,5.0,3.743,200,84,0.558,2.0,3.129,200,84
+07,Braided glacial outwash,gallery-right,0,45,-12,180,320,1.602,6.0,4.56,148,161,0.537,2.0,3.222,148,163
+07,Braided glacial outwash,gallery-left,0,-55,5,320,180,0.376,1.0,1.417,288,94,0.171,1.0,0.835,285,83
+07,Braided glacial outwash,gallery-left,0,-55,5,180,320,0.531,2.0,2.543,113,36,0.226,1.0,1.503,113,36
+07,Braided glacial outwash,close-side,1,100,-16,320,180,4.989,16.0,10.012,257,144,1.446,5.0,3.601,285,32
+07,Braided glacial outwash,close-side,1,100,-16,180,320,4.966,15.0,9.708,30,105,1.508,5.0,3.95,121,167
+07,Braided glacial outwash,close-side,1,100,-16,480,854,5.302,16.0,16.483,154,519,1.629,5.0,5.485,30,708
+08,Tidal salt marsh,gallery,0,0,0,320,180,2.317,10.0,6.51,28,123,1.096,5.0,3.056,195,109
+08,Tidal salt marsh,gallery,0,0,0,180,320,2.209,10.0,7.436,0,259,1.051,4.0,3.934,0,257
+08,Tidal salt marsh,close,1,0,0,320,180,2.795,16.0,25.27,0,127,1.69,11.0,15.857,0,140
+08,Tidal salt marsh,close,1,0,0,180,320,2.727,14.0,15.812,148,195,1.681,11.0,10.951,148,198
+08,Tidal salt marsh,reverse,2,0,0,320,180,2.009,11.0,11.157,1,112,0.907,5.0,6.072,245,115
+08,Tidal salt marsh,reverse,2,0,0,180,320,1.572,9.0,11.526,12,190,0.622,2.0,3.431,13,146
+08,Tidal salt marsh,gallery-right,0,45,-12,320,180,2.471,11.0,8.252,255,76,1.109,5.0,3.263,55,75
+08,Tidal salt marsh,gallery-right,0,45,-12,180,320,3.196,16.0,9.997,68,104,1.177,5.0,3.913,148,76
+08,Tidal salt marsh,gallery-left,0,-55,5,320,180,3.126,15.0,9.309,112,121,1.431,6.0,4.721,124,94
+08,Tidal salt marsh,gallery-left,0,-55,5,180,320,5.091,25.0,12.91,34,216,1.841,8.0,6.053,12,282
+08,Tidal salt marsh,close-side,1,100,-16,320,180,11.797,51.0,23.848,138,47,3.315,15.0,8.534,233,32
+08,Tidal salt marsh,close-side,1,100,-16,180,320,12.978,56.0,28.417,13,161,3.569,15.0,10.513,24,73
+08,Tidal salt marsh,close-side,1,100,-16,480,854,13.685,59.0,47.6,180,446,3.919,17.0,16.617,448,165
+09,Deglaciated granite slab and tarn,gallery,0,0,0,320,180,2.074,9.0,6.596,260,71,0.813,3.0,4.634,130,90
+09,Deglaciated granite slab and tarn,gallery,0,0,0,180,320,2.259,10.0,6.623,34,17,1.051,4.0,5.909,62,161
+09,Deglaciated granite slab and tarn,close,1,0,0,320,180,7.887,27.0,18.899,21,32,1.313,6.0,6.826,0,64
+09,Deglaciated granite slab and tarn,close,1,0,0,180,320,8.412,29.0,21.868,131,80,1.275,6.0,6.859,138,165
+09,Deglaciated granite slab and tarn,reverse,2,0,0,320,180,1.964,8.0,7.663,13,67,0.642,2.0,3.327,119,115
+09,Deglaciated granite slab and tarn,reverse,2,0,0,180,320,2.098,9.0,7.704,37,22,0.783,3.0,4.505,17,204
+09,Deglaciated granite slab and tarn,gallery-right,0,45,-12,320,180,1.609,8.0,5.714,107,29,0.686,3.0,4.302,7,79
+09,Deglaciated granite slab and tarn,gallery-right,0,45,-12,180,320,1.992,9.0,9.489,0,75,0.669,2.0,5.953,0,152
+09,Deglaciated granite slab and tarn,gallery-left,0,-55,5,320,180,1.648,7.0,7.358,217,17,0.322,1.0,1.863,204,14
+09,Deglaciated granite slab and tarn,gallery-left,0,-55,5,180,320,1.446,6.0,7.489,77,32,0.307,1.0,2.444,77,32
+09,Deglaciated granite slab and tarn,close-side,1,100,-16,320,180,4.316,11.0,6.25,232,39,0.228,1.0,0.35,213,92
+09,Deglaciated granite slab and tarn,close-side,1,100,-16,180,320,4.26,11.0,7.248,148,50,0.228,1.0,0.42,104,141
+09,Deglaciated granite slab and tarn,close,1,0,0,480,854,8.732,30.0,35.251,404,225,1.538,7.0,14.608,379,473
+10,Periglacial tundra,gallery,0,0,0,320,180,2.745,10.0,9.632,74,51,2.745,10.0,9.632,74,51
+10,Periglacial tundra,gallery,0,0,0,180,320,3.324,13.0,16.132,13,113,3.324,13.0,16.132,13,113
+10,Periglacial tundra,close,1,0,0,320,180,1.595,7.0,6.249,287,72,1.595,7.0,6.249,287,72
+10,Periglacial tundra,close,1,0,0,180,320,1.582,7.0,8.206,138,133,1.582,7.0,8.206,138,133
+10,Periglacial tundra,reverse,2,0,0,320,180,1.509,6.0,6.325,5,75,1.509,6.0,6.325,5,75
+10,Periglacial tundra,reverse,2,0,0,180,320,1.684,7.0,9.378,101,140,1.684,7.0,9.378,101,140
+10,Periglacial tundra,gallery-right,0,45,-12,320,180,2.935,10.0,8.235,219,8,2.935,10.0,8.235,219,8
+10,Periglacial tundra,gallery-right,0,45,-12,180,320,3.519,12.0,8.296,111,35,3.519,12.0,8.296,111,35
+10,Periglacial tundra,gallery-left,0,-55,5,320,180,2.649,11.0,8.755,275,73,2.649,11.0,8.755,275,73
+10,Periglacial tundra,gallery-left,0,-55,5,180,320,2.971,12.0,11.648,134,131,2.971,12.0,11.648,134,131
+10,Periglacial tundra,close-side,1,100,-16,320,180,2.865,10.0,7.916,3,16,2.865,10.0,7.916,3,16
+10,Periglacial tundra,close-side,1,100,-16,180,320,2.906,11.0,9.505,72,30,2.906,11.0,9.505,72,30
+10,Periglacial tundra,gallery-right,0,45,-12,480,854,4.791,16.0,15.042,220,129,4.791,16.0,15.042,220,129
+11,Meteorite impact crater,gallery,0,0,0,320,180,2.21,8.0,4.147,183,87,2.21,8.0,4.147,183,87
+11,Meteorite impact crater,gallery,0,0,0,180,320,2.557,10.0,6.013,82,138,2.557,10.0,6.013,82,138
+11,Meteorite impact crater,close,1,0,0,320,180,1.549,8.0,7.576,288,119,1.549,8.0,7.576,288,119
+11,Meteorite impact crater,close,1,0,0,180,320,1.724,9.0,10.031,145,220,1.724,9.0,10.031,145,220
+11,Meteorite impact crater,reverse,2,0,0,320,180,2.915,13.0,6.08,258,58,2.915,13.0,6.08,258,58
+11,Meteorite impact crater,reverse,2,0,0,180,320,2.587,12.0,8.252,148,180,2.587,12.0,8.252,148,180
+11,Meteorite impact crater,gallery-right,0,45,-12,320,180,1.829,7.0,4.457,22,69,1.829,7.0,4.457,22,69
+11,Meteorite impact crater,gallery-right,0,45,-12,180,320,2.313,8.0,5.671,0,17,2.313,8.0,5.671,0,17
+11,Meteorite impact crater,gallery-left,0,-55,5,320,180,2.482,10.0,5.591,3,23,2.482,10.0,5.591,3,23
+11,Meteorite impact crater,gallery-left,0,-55,5,180,320,2.608,10.0,5.286,46,26,2.608,10.0,5.286,46,26
+11,Meteorite impact crater,close-side,1,100,-16,320,180,1.39,6.0,4.438,100,31,1.39,6.0,4.438,100,31
+11,Meteorite impact crater,close-side,1,100,-16,180,320,1.614,7.0,5.682,132,46,1.614,7.0,5.682,132,46
+11,Meteorite impact crater,gallery-left,0,-55,5,480,854,3.953,15.0,7.44,141,129,3.953,15.0,7.44,141,129
+12,Folded sedimentary hogbacks,gallery,0,0,0,320,180,2.797,13.0,7.348,288,147,0.833,3.0,2.396,12,38
+12,Folded sedimentary hogbacks,gallery,0,0,0,180,320,2.969,13.0,8.892,136,288,0.92,3.0,3.209,65,74
+12,Folded sedimentary hogbacks,close,1,0,0,320,180,3.709,20.0,36.314,258,119,1.284,7.0,9.082,274,107
+12,Folded sedimentary hogbacks,close,1,0,0,180,320,2.281,10.0,8.797,40,191,0.861,3.0,4.972,137,117
+12,Folded sedimentary hogbacks,reverse,2,0,0,320,180,1.954,8.0,8.18,18,143,1.202,4.0,4.659,55,24
+12,Folded sedimentary hogbacks,reverse,2,0,0,180,320,1.159,4.0,8.415,107,239,0.751,2.0,3.447,101,225
+12,Folded sedimentary hogbacks,gallery-right,0,45,-12,320,180,5.838,25.0,16.821,280,115,0.91,3.0,2.338,288,66
+12,Folded sedimentary hogbacks,gallery-right,0,45,-12,180,320,6.909,28.0,13.4,87,192,0.962,3.0,3.799,52,224
+12,Folded sedimentary hogbacks,gallery-left,0,-55,5,320,180,1.565,7.0,6.23,26,56,0.699,2.0,3.4,8,56
+12,Folded sedimentary hogbacks,gallery-left,0,-55,5,180,320,1.822,8.0,8.948,122,251,0.635,2.0,3.058,91,99
+12,Folded sedimentary hogbacks,close-side,1,100,-16,320,180,7.753,29.0,27.045,137,107,1.488,7.0,8.535,69,107
+12,Folded sedimentary hogbacks,close-side,1,100,-16,180,320,8.476,31.0,42.399,74,199,0.942,5.0,7.047,62,221
+12,Folded sedimentary hogbacks,close-side,1,100,-16,480,854,8.51,32.0,88.389,229,539,0.945,5.0,11.031,122,600
+13,Breached cinder cone and lava field,gallery,0,0,0,320,180,1.185,5.0,13.365,269,126,0.651,1.0,4.848,277,125
+13,Breached cinder cone and lava field,gallery,0,0,0,180,320,0.852,3.0,10.269,148,176,0.423,1.0,3.911,46,109
+13,Breached cinder cone and lava field,close,1,0,0,320,180,7.127,40.0,44.14,34,148,0.686,1.0,3.882,7,134
+13,Breached cinder cone and lava field,close,1,0,0,180,320,7.479,40.0,40.948,146,273,0.693,1.0,5.106,56,175
+13,Breached cinder cone and lava field,reverse,2,0,0,320,180,0.526,2.0,3.322,111,66,0.745,2.0,3.828,55,43
+13,Breached cinder cone and lava field,reverse,2,0,0,180,320,0.66,2.0,8.531,18,140,0.768,2.0,5.229,17,75
+13,Breached cinder cone and lava field,gallery-right,0,45,-12,320,180,1.198,4.0,10.95,89,70,0.743,1.0,3.8,120,74
+13,Breached cinder cone and lava field,gallery-right,0,45,-12,180,320,2.066,9.0,21.211,25,147,0.872,2.0,5.526,32,144
+13,Breached cinder cone and lava field,gallery-left,0,-55,5,320,180,0.537,2.0,1.508,24,79,0.626,2.0,3.656,13,79
+13,Breached cinder cone and lava field,gallery-left,0,-55,5,180,320,0.577,2.0,1.608,7,178,0.611,2.0,5.039,119,137
+13,Breached cinder cone and lava field,close-side,1,100,-16,320,180,11.053,70.0,80.528,183,148,1.452,3.0,10.562,278,147
+13,Breached cinder cone and lava field,close-side,1,100,-16,180,320,15.557,95.0,117.368,148,278,1.048,4.0,6.88,125,203
+13,Breached cinder cone and lava field,close-side,1,100,-16,480,854,15.58,95.0,146.649,413,746,1.042,4.0,15.667,338,602
+14,Tropical coral atoll,gallery,0,0,0,320,180,0.457,2.0,2.037,69,75,0.457,2.0,2.037,69,75
+14,Tropical coral atoll,gallery,0,0,0,180,320,0.622,3.0,2.53,27,222,0.622,3.0,2.53,27,222
+14,Tropical coral atoll,close,1,0,0,320,180,0.974,5.0,7.066,100,148,0.974,5.0,7.066,100,148
+14,Tropical coral atoll,close,1,0,0,180,320,1.16,7.0,9.68,0,288,1.16,7.0,9.68,0,288
+14,Tropical coral atoll,reverse,2,0,0,320,180,0.264,1.0,1.079,266,97,0.264,1.0,1.079,266,97
+14,Tropical coral atoll,reverse,2,0,0,180,320,0.317,1.0,1.053,12,220,0.317,1.0,1.053,12,220
+14,Tropical coral atoll,gallery-right,0,45,-12,320,180,0.368,2.0,1.918,88,41,0.368,2.0,1.918,88,41
+14,Tropical coral atoll,gallery-right,0,45,-12,180,320,0.379,2.0,2.196,0,98,0.379,2.0,2.196,0,98
+14,Tropical coral atoll,gallery-left,0,-55,5,320,180,0.244,1.0,2.095,232,94,0.244,1.0,2.095,232,94
+14,Tropical coral atoll,gallery-left,0,-55,5,180,320,0.178,1.0,0.504,3,169,0.178,1.0,0.504,3,169
+14,Tropical coral atoll,close-side,1,100,-16,320,180,3.37,12.0,12.869,249,94,3.37,12.0,12.869,249,94
+14,Tropical coral atoll,close-side,1,100,-16,180,320,3.139,11.0,8.857,6,288,3.139,11.0,8.857,6,288
+14,Tropical coral atoll,close-side,1,100,-16,480,854,3.163,11.0,19.994,304,822,3.163,11.0,19.994,304,822
+15,Evaporite salar,gallery,0,0,0,320,180,1.993,10.0,6.842,0,37,1.993,10.0,6.842,0,37
+15,Evaporite salar,gallery,0,0,0,180,320,1.527,6.0,8.793,27,110,1.527,6.0,8.793,27,110
+15,Evaporite salar,close,1,0,0,320,180,0.956,3.0,7.998,288,37,0.956,3.0,7.998,288,37
+15,Evaporite salar,close,1,0,0,180,320,0.934,2.0,7.157,116,68,0.934,2.0,7.157,116,68
+15,Evaporite salar,reverse,2,0,0,320,180,1.019,4.0,7.055,61,39,1.019,4.0,7.055,61,39
+15,Evaporite salar,reverse,2,0,0,180,320,0.981,3.0,7.292,116,86,0.981,3.0,7.292,116,86
+15,Evaporite salar,gallery-right,0,45,-12,320,180,2.513,14.0,10.78,288,16,2.513,14.0,10.78,288,16
+15,Evaporite salar,gallery-right,0,45,-12,180,320,3.093,18.0,10.937,99,20,3.093,18.0,10.937,99,20
+15,Evaporite salar,gallery-left,0,-55,5,320,180,1.822,10.0,13.454,11,61,1.822,10.0,13.454,11,61
+15,Evaporite salar,gallery-left,0,-55,5,180,320,1.569,7.0,12.931,10,122,1.569,7.0,12.931,10,122
+15,Evaporite salar,close-side,1,100,-16,320,180,1.043,3.0,6.298,262,0,1.043,3.0,6.298,262,0
+15,Evaporite salar,close-side,1,100,-16,180,320,1.188,4.0,8.483,115,23,1.188,4.0,8.483,115,23
+15,Evaporite salar,gallery-right,0,45,-12,480,854,3.442,20.0,35.786,285,62,3.442,20.0,35.786,285,62
+16,Wind-eroded yardangs,gallery,0,0,0,320,180,2.738,14.0,13.076,87,101,0.992,2.0,8.659,0,54
+16,Wind-eroded yardangs,gallery,0,0,0,180,320,2.244,12.0,11.454,0,258,0.524,1.0,4.57,32,98
+16,Wind-eroded yardangs,close,1,0,0,320,180,0.675,2.0,5.313,32,68,0.393,1.0,3.643,33,68
+16,Wind-eroded yardangs,close,1,0,0,180,320,0.621,1.0,11.176,2,119,0.335,1.0,3.943,9,120
+16,Wind-eroded yardangs,reverse,2,0,0,320,180,2.632,15.0,15.739,286,30,2.103,13.0,15.034,272,30
+16,Wind-eroded yardangs,reverse,2,0,0,180,320,2.893,13.0,15.225,148,51,2.09,12.0,17.935,147,51
+16,Wind-eroded yardangs,gallery-right,0,45,-12,320,180,1.501,6.0,7.957,256,13,1.133,3.0,7.661,256,13
+16,Wind-eroded yardangs,gallery-right,0,45,-12,180,320,1.826,8.0,10.705,93,29,1.296,4.0,10.255,39,24
+16,Wind-eroded yardangs,gallery-left,0,-55,5,320,180,4.172,21.0,16.376,273,122,1.881,9.0,15.107,46,70
+16,Wind-eroded yardangs,gallery-left,0,-55,5,180,320,4.961,24.0,20.101,62,215,1.903,10.0,17.994,9,128
+16,Wind-eroded yardangs,close-side,1,100,-16,320,180,0.758,2.0,7.797,235,10,0.55,1.0,5.958,238,10
+16,Wind-eroded yardangs,close-side,1,100,-16,180,320,0.668,1.0,9.361,102,18,0.478,1.0,6.769,103,17
+16,Wind-eroded yardangs,gallery-left,0,-55,5,480,854,5.473,26.0,31.91,183,595,1.94,10.0,28.11,59,366
+17,Geothermal sinter terraces,gallery,0,0,0,320,180,0.286,1.0,1.55,55,47,0.286,1.0,1.55,55,47
+17,Geothermal sinter terraces,gallery,0,0,0,180,320,0.323,1.0,1.344,3,84,0.323,1.0,1.344,3,84
+17,Geothermal sinter terraces,close,1,0,0,320,180,0.29,1.0,1.192,155,140,0.29,1.0,1.192,155,140
+17,Geothermal sinter terraces,close,1,0,0,180,320,0.307,1.0,1.903,136,258,0.307,1.0,1.903,136,258
+17,Geothermal sinter terraces,reverse,2,0,0,320,180,0.363,1.0,6.574,4,146,0.363,1.0,6.574,4,146
+17,Geothermal sinter terraces,reverse,2,0,0,180,320,0.324,1.0,2.994,44,115,0.324,1.0,2.994,44,115
+17,Geothermal sinter terraces,gallery-right,0,45,-12,320,180,0.238,1.0,0.659,248,20,0.238,1.0,0.659,248,20
+17,Geothermal sinter terraces,gallery-right,0,45,-12,180,320,0.237,1.0,1.022,0,17,0.237,1.0,1.022,0,17
+17,Geothermal sinter terraces,gallery-left,0,-55,5,320,180,0.262,1.0,1.458,287,60,0.262,1.0,1.458,287,60
+17,Geothermal sinter terraces,gallery-left,0,-55,5,180,320,0.185,1.0,1.358,50,112,0.185,1.0,1.358,50,112
+17,Geothermal sinter terraces,close-side,1,100,-16,320,180,0.35,1.0,3.476,0,138,0.35,1.0,3.476,0,138
+17,Geothermal sinter terraces,close-side,1,100,-16,180,320,0.252,1.0,1.161,148,151,0.252,1.0,1.161,148,151
+17,Geothermal sinter terraces,reverse,2,0,0,480,854,0.372,1.0,6.416,137,343,0.372,1.0,6.416,137,343
+18,Submarine hydrothermal vents,gallery,0,0,0,320,180,0.542,2.0,3.658,147,97,0.233,1.0,0.967,140,83
+18,Submarine hydrothermal vents,gallery,0,0,0,180,320,1.208,6.0,8.947,97,111,0.294,1.0,1.413,91,176
+18,Submarine hydrothermal vents,close,1,0,0,320,180,1.433,7.0,10.169,147,34,0.372,1.0,1.946,128,76
+18,Submarine hydrothermal vents,close,1,0,0,180,320,4.216,20.0,18.466,67,62,0.591,2.0,3.854,63,134
+18,Submarine hydrothermal vents,reverse,2,0,0,320,180,0.335,1.0,2.453,138,148,0.212,1.0,0.874,148,104
+18,Submarine hydrothermal vents,reverse,2,0,0,180,320,0.66,3.0,4.69,46,288,0.258,1.0,1.525,68,205
+18,Submarine hydrothermal vents,gallery-right,0,45,-12,320,180,0.946,4.0,3.525,1,66,0.23,1.0,0.813,0,73
+18,Submarine hydrothermal vents,gallery-right,0,45,-12,180,320,1.154,5.0,4.263,120,257,0.229,1.0,0.673,148,174
+18,Submarine hydrothermal vents,gallery-left,0,-55,5,320,180,0.464,2.0,2.419,66,148,0.219,1.0,0.477,0,107
+18,Submarine hydrothermal vents,gallery-left,0,-55,5,180,320,0.565,2.0,3.173,0,280,0.226,1.0,0.629,0,281
+18,Submarine hydrothermal vents,close-side,1,100,-16,320,180,1.453,6.0,4.134,272,127,0.327,1.0,0.982,217,57
+18,Submarine hydrothermal vents,close-side,1,100,-16,180,320,1.803,7.0,5.032,83,213,0.275,1.0,0.992,139,106
+18,Submarine hydrothermal vents,close,1,0,0,480,854,5.329,26.0,32.062,187,169,0.617,2.0,11.812,180,359
+19,Faulted rift escarpment,gallery,0,0,0,320,180,1.453,5.0,4.667,271,8,0.354,1.0,2.677,20,39
+19,Faulted rift escarpment,gallery,0,0,0,180,320,1.6,5.0,2.992,55,84,0.253,1.0,1.155,59,14
+19,Faulted rift escarpment,close,1,0,0,320,180,1.492,6.0,3.312,56,148,0.302,1.0,1.324,0,62
+19,Faulted rift escarpment,close,1,0,0,180,320,1.731,6.0,3.965,14,288,0.282,1.0,0.832,147,149
+19,Faulted rift escarpment,reverse,2,0,0,320,180,1.569,5.0,6.146,230,31,0.456,1.0,4.535,265,36
+19,Faulted rift escarpment,reverse,2,0,0,180,320,1.886,6.0,5.591,141,33,0.308,1.0,1.525,4,15
+19,Faulted rift escarpment,gallery-right,0,45,-12,320,180,2.325,8.0,4.595,234,4,0.251,1.0,1.423,256,0
+19,Faulted rift escarpment,gallery-right,0,45,-12,180,320,3.464,12.0,6.493,144,163,0.247,1.0,0.833,79,192
+19,Faulted rift escarpment,gallery-left,0,-55,5,320,180,1.332,5.0,4.33,0,70,0.374,1.0,2.373,221,56
+19,Faulted rift escarpment,gallery-left,0,-55,5,180,320,1.649,7.0,4.954,93,132,0.297,1.0,1.666,111,124
+19,Faulted rift escarpment,close-side,1,100,-16,320,180,4.033,14.0,7.711,179,49,0.557,1.0,3.328,196,52
+19,Faulted rift escarpment,close-side,1,100,-16,180,320,5.041,17.0,11.076,133,88,0.799,1.0,4.198,117,74
+19,Faulted rift escarpment,close-side,1,100,-16,480,854,5.307,18.0,17.93,445,322,0.808,1.0,7.364,406,225
+20,Rock-avalanche runout,gallery,0,0,0,320,180,1.287,4.0,5.201,147,81,1.287,4.0,5.201,147,81
+20,Rock-avalanche runout,gallery,0,0,0,180,320,1.745,7.0,7.161,103,188,1.745,7.0,7.161,103,188
+20,Rock-avalanche runout,close,1,0,0,320,180,3.279,15.0,12.275,71,148,3.279,15.0,12.275,71,148
+20,Rock-avalanche runout,close,1,0,0,180,320,3.771,17.0,12.997,50,277,3.771,17.0,12.997,50,277
+20,Rock-avalanche runout,reverse,2,0,0,320,180,1.576,5.0,10.903,156,136,1.576,5.0,10.903,156,136
+20,Rock-avalanche runout,reverse,2,0,0,180,320,2.865,11.0,14.055,83,285,2.865,11.0,14.055,83,285
+20,Rock-avalanche runout,gallery-right,0,45,-12,320,180,1.613,5.0,5.843,3,76,1.613,5.0,5.843,3,76
+20,Rock-avalanche runout,gallery-right,0,45,-12,180,320,2.188,7.0,5.331,0,185,2.188,7.0,5.331,0,185
+20,Rock-avalanche runout,gallery-left,0,-55,5,320,180,1.265,5.0,3.058,4,27,1.265,5.0,3.058,4,27
+20,Rock-avalanche runout,gallery-left,0,-55,5,180,320,2.063,7.0,5.695,77,40,2.063,7.0,5.695,77,40
+20,Rock-avalanche runout,close-side,1,100,-16,320,180,3.922,12.0,7.6,224,116,3.922,12.0,7.6,224,116
+20,Rock-avalanche runout,close-side,1,100,-16,180,320,4.231,13.0,8.179,28,288,4.231,13.0,8.179,28,288
+20,Rock-avalanche runout,close-side,1,100,-16,480,854,4.331,14.0,16.725,222,425,4.331,14.0,16.725,222,425
+21,Spring chalk downs,gallery,0,0,0,320,180,1.952,8.0,6.22,27,146,0.284,1.0,1.422,18,148
+21,Spring chalk downs,gallery,0,0,0,180,320,2.284,9.0,7.027,146,127,0.278,1.0,0.993,6,287
+21,Spring chalk downs,close,1,0,0,320,180,7.603,38.0,18.682,34,116,2.62,13.0,8.34,61,129
+21,Spring chalk downs,close,1,0,0,180,320,7.455,40.0,18.938,56,285,2.525,12.0,8.408,49,239
+21,Spring chalk downs,reverse,2,0,0,320,180,2.528,11.0,8.512,6,131,0.42,1.0,1.214,151,30
+21,Spring chalk downs,reverse,2,0,0,180,320,2.14,8.0,4.847,16,288,0.501,2.0,1.392,77,78
+21,Spring chalk downs,gallery-right,0,45,-12,320,180,4.083,17.0,9.104,228,42,0.712,2.0,2.479,144,148
+21,Spring chalk downs,gallery-right,0,45,-12,180,320,5.961,26.0,16.83,114,141,1.049,4.0,3.006,140,288
+21,Spring chalk downs,gallery-left,0,-55,5,320,180,1.583,7.0,6.832,65,148,0.429,1.0,2.732,66,148
+21,Spring chalk downs,gallery-left,0,-55,5,180,320,2.089,9.0,10.499,7,287,0.478,1.0,4.287,71,288
+21,Spring chalk downs,close-side,1,100,-16,320,180,9.274,43.0,16.458,288,148,3.283,17.0,6.957,23,80
+21,Spring chalk downs,close-side,1,100,-16,180,320,9.437,45.0,15.624,84,16,3.092,16.0,5.898,30,58
+21,Spring chalk downs,close-side,1,100,-16,480,854,9.774,47.0,31.557,251,822,3.161,17.0,13.48,93,691
+22,Spring prairie potholes,gallery,0,0,0,320,180,1.206,5.0,3.811,61,148,1.206,5.0,3.811,61,148
+22,Spring prairie potholes,gallery,0,0,0,180,320,1.529,6.0,4.424,79,288,1.529,6.0,4.424,79,288
+22,Spring prairie potholes,close,1,0,0,320,180,1.203,5.0,3.878,82,146,1.203,5.0,3.878,82,146
+22,Spring prairie potholes,close,1,0,0,180,320,1.342,5.0,4.272,72,261,1.342,5.0,4.272,72,261
+22,Spring prairie potholes,reverse,2,0,0,320,180,1.042,5.0,3.521,287,64,1.042,5.0,3.521,287,64
+22,Spring prairie potholes,reverse,2,0,0,180,320,1.252,6.0,4.233,81,113,1.252,6.0,4.233,81,113
+22,Spring prairie potholes,gallery-right,0,45,-12,320,180,2.241,8.0,4.146,264,134,2.241,8.0,4.146,264,134
+22,Spring prairie potholes,gallery-right,0,45,-12,180,320,2.509,9.0,4.971,0,277,2.509,9.0,4.971,0,277
+22,Spring prairie potholes,gallery-left,0,-55,5,320,180,1.113,5.0,4.406,0,71,1.113,5.0,4.406,0,71
+22,Spring prairie potholes,gallery-left,0,-55,5,180,320,1.338,6.0,4.027,1,128,1.338,6.0,4.027,1,128
+22,Spring prairie potholes,close-side,1,100,-16,320,180,2.928,10.0,5.677,246,126,2.928,10.0,5.677,246,126
+22,Spring prairie potholes,close-side,1,100,-16,180,320,3.347,12.0,6.733,126,269,3.347,12.0,6.733,126,269
+22,Spring prairie potholes,close-side,1,100,-16,480,854,3.632,13.0,12.575,132,579,3.632,13.0,12.575,132,579
+23,Summer coastal redwood ravine,gallery,0,0,0,320,180,3.772,18.0,16.132,95,113,1.125,2.0,9.141,16,32
+23,Summer coastal redwood ravine,gallery,0,0,0,180,320,2.502,10.0,14.237,26,246,0.661,2.0,2.706,75,50
+23,Summer coastal redwood ravine,close,1,0,0,320,180,6.052,32.0,47.131,59,51,0.852,1.0,5.252,4,4
+23,Summer coastal redwood ravine,close,1,0,0,180,320,5.439,31.0,22.886,52,175,0.64,2.0,1.929,0,102
+23,Summer coastal redwood ravine,reverse,2,0,0,320,180,2.291,11.0,11.088,6,118,2.167,12.0,7.433,10,111
+23,Summer coastal redwood ravine,reverse,2,0,0,180,320,2.119,10.0,10.57,4,283,1.845,8.0,7.353,8,264
+23,Summer coastal redwood ravine,gallery-right,0,45,-12,320,180,7.931,40.0,25.296,100,148,1.227,3.0,3.934,162,7
+23,Summer coastal redwood ravine,gallery-right,0,45,-12,180,320,8.687,43.0,27.094,9,280,1.55,4.0,5.077,80,17
+23,Summer coastal redwood ravine,gallery-left,0,-55,5,320,180,3.419,12.05,20.189,288,133,0.817,1.0,6.872,201,63
+23,Summer coastal redwood ravine,gallery-left,0,-55,5,180,320,3.742,12.0,22.293,114,117,1.104,1.0,9.148,146,110
+23,Summer coastal redwood ravine,close-side,1,100,-16,320,180,8.486,45.0,30.686,152,132,1.483,4.0,5.788,270,137
+23,Summer coastal redwood ravine,close-side,1,100,-16,180,320,12.04,57.0,44.853,101,247,1.408,3.0,4.452,111,141
+23,Summer coastal redwood ravine,close-side,1,100,-16,480,854,12.167,58.0,76.049,284,688,1.433,3.0,15.355,45,576
+24,Summer tepui cloud forest,gallery,0,0,0,320,180,3.507,18.0,11.232,197,134,3.507,18.0,11.232,197,134
+24,Summer tepui cloud forest,gallery,0,0,0,180,320,3.906,19.0,10.756,67,242,3.906,19.0,10.756,67,242
+24,Summer tepui cloud forest,close,1,0,0,320,180,4.391,22.0,10.618,232,113,4.391,22.0,10.618,232,113
+24,Summer tepui cloud forest,close,1,0,0,180,320,4.59,23.0,13.745,129,185,4.59,23.0,13.745,129,185
+24,Summer tepui cloud forest,reverse,2,0,0,320,180,4.325,18.0,12.128,65,119,4.325,18.0,12.128,65,119
+24,Summer tepui cloud forest,reverse,2,0,0,180,320,4.217,18.0,10.917,21,204,4.217,18.0,10.917,21,204
+24,Summer tepui cloud forest,gallery-right,0,45,-12,320,180,4.533,25.0,11.212,57,97,4.533,25.0,11.212,57,97
+24,Summer tepui cloud forest,gallery-right,0,45,-12,180,320,4.699,26.0,11.874,97,164,4.699,26.0,11.874,97,164
+24,Summer tepui cloud forest,gallery-left,0,-55,5,320,180,2.246,10.0,7.594,246,129,2.246,10.0,7.594,246,129
+24,Summer tepui cloud forest,gallery-left,0,-55,5,180,320,1.942,9.0,7.492,143,287,1.942,9.0,7.492,143,287
+24,Summer tepui cloud forest,close-side,1,100,-16,320,180,3.748,18.0,10.848,73,69,3.748,18.0,10.848,73,69
+24,Summer tepui cloud forest,close-side,1,100,-16,180,320,3.355,16.0,12.749,1,143,3.355,16.0,12.749,1,143
+24,Summer tepui cloud forest,gallery-right,0,45,-12,480,854,4.688,26.0,16.046,320,563,4.688,26.0,16.046,320,563
+25,Summer lateritic savanna,gallery,0,0,0,320,180,0.862,2.0,7.415,179,148,0.862,2.0,7.415,179,148
+25,Summer lateritic savanna,gallery,0,0,0,180,320,1.155,3.0,13.704,116,259,1.155,3.0,13.704,116,259
+25,Summer lateritic savanna,close,1,0,0,320,180,1.098,3.0,6.362,1,34,1.098,3.0,6.362,1,34
+25,Summer lateritic savanna,close,1,0,0,180,320,0.798,3.0,3.176,1,112,0.798,3.0,3.176,1,112
+25,Summer lateritic savanna,reverse,2,0,0,320,180,0.573,1.0,5.357,182,148,0.573,1.0,5.357,182,148
+25,Summer lateritic savanna,reverse,2,0,0,180,320,0.841,2.0,13.019,148,288,0.841,2.0,13.019,148,288
+25,Summer lateritic savanna,gallery-right,0,45,-12,320,180,1.392,4.0,8.598,26,123,1.392,4.0,8.598,26,123
+25,Summer lateritic savanna,gallery-right,0,45,-12,180,320,1.171,4.0,2.985,56,15,1.171,4.0,2.985,56,15
+25,Summer lateritic savanna,gallery-left,0,-55,5,320,180,1.39,3.0,12.096,6,101,1.39,3.0,12.096,6,101
+25,Summer lateritic savanna,gallery-left,0,-55,5,180,320,0.769,2.0,3.109,48,119,0.769,2.0,3.109,48,119
+25,Summer lateritic savanna,close-side,1,100,-16,320,180,1.539,4.0,9.2,117,34,1.539,4.0,9.2,117,34
+25,Summer lateritic savanna,close-side,1,100,-16,180,320,2.088,7.0,15.892,20,86,2.088,7.0,15.892,20,86
+25,Summer lateritic savanna,close-side,1,100,-16,480,854,2.269,8.0,39.185,89,139,2.269,8.0,39.185,89,139
+26,Autumn drumlin country,gallery,0,0,0,320,180,1.055,2.0,2.776,245,73,1.055,2.0,2.776,245,73
+26,Autumn drumlin country,gallery,0,0,0,180,320,0.898,1.0,3.045,6,253,0.898,1.0,3.045,6,253
+26,Autumn drumlin country,close,1,0,0,320,180,1.056,1.0,2.482,163,34,1.056,1.0,2.482,163,34
+26,Autumn drumlin country,close,1,0,0,180,320,1.247,1.0,2.917,119,43,1.247,1.0,2.917,119,43
+26,Autumn drumlin country,reverse,2,0,0,320,180,1.052,2.0,3.057,49,133,1.052,2.0,3.057,49,133
+26,Autumn drumlin country,reverse,2,0,0,180,320,0.79,1.0,2.927,40,231,0.79,1.0,2.927,40,231
+26,Autumn drumlin country,gallery-right,0,45,-12,320,180,0.948,1.0,2.145,130,40,0.948,1.0,2.145,130,40
+26,Autumn drumlin country,gallery-right,0,45,-12,180,320,1.032,1.0,2.497,33,65,1.032,1.0,2.497,33,65
+26,Autumn drumlin country,gallery-left,0,-55,5,320,180,1.047,2.0,2.716,189,39,1.047,2.0,2.716,189,39
+26,Autumn drumlin country,gallery-left,0,-55,5,180,320,0.981,3.0,3.997,126,75,0.981,3.0,3.997,126,75
+26,Autumn drumlin country,close-side,1,100,-16,320,180,1.091,1.0,3.528,261,47,1.091,1.0,3.528,261,47
+26,Autumn drumlin country,close-side,1,100,-16,180,320,0.939,1.0,3.866,135,63,0.939,1.0,3.866,135,63
+26,Autumn drumlin country,close,1,0,0,480,854,1.24,1.0,7.393,122,103,1.24,1.0,7.393,122,103
+27,Autumn birch and peat upland,gallery,0,0,0,320,180,4.504,21.0,16.665,256,47,2.753,13.0,24.516,256,47
+27,Autumn birch and peat upland,gallery,0,0,0,180,320,3.39,15.0,8.016,2,268,0.804,2.0,2.482,2,89
+27,Autumn birch and peat upland,close,1,0,0,320,180,4.422,22.0,28.42,196,25,2.256,9.0,25.589,196,25
+27,Autumn birch and peat upland,close,1,0,0,180,320,5.049,24.0,28.991,141,84,2.588,11.0,24.903,148,86
+27,Autumn birch and peat upland,reverse,2,0,0,320,180,1.908,7.0,6.453,17,146,0.685,1.0,2.45,130,145
+27,Autumn birch and peat upland,reverse,2,0,0,180,320,2.136,8.0,7.773,55,279,0.682,1.0,2.573,82,284
+27,Autumn birch and peat upland,gallery-right,0,45,-12,320,180,6.102,28.0,15.802,110,5,2.469,11.0,24.602,99,6
+27,Autumn birch and peat upland,gallery-right,0,45,-12,180,320,7.151,34.0,19.634,11,33,3.697,23.0,28.293,12,28
+27,Autumn birch and peat upland,gallery-left,0,-55,5,320,180,3.269,14.0,7.512,0,148,1.044,3.0,3.279,2,42
+27,Autumn birch and peat upland,gallery-left,0,-55,5,180,320,3.589,15.0,8.051,0,179,1.046,2.0,4.354,0,176
+27,Autumn birch and peat upland,close-side,1,100,-16,320,180,6.253,29.0,10.547,249,122,2.721,14.0,7.181,214,0
+27,Autumn birch and peat upland,close-side,1,100,-16,180,320,6.229,28.0,12.582,4,219,2.558,12.0,8.097,49,282
+27,Autumn birch and peat upland,gallery-right,0,45,-12,480,854,7.327,34.0,31.72,198,235,3.687,22.0,32.07,83,142
+28,Winter corniced ridge,gallery,0,0,0,320,180,0.586,2.0,5.26,272,141,0.586,2.0,5.26,272,141
+28,Winter corniced ridge,gallery,0,0,0,180,320,0.453,1.0,4.433,106,142,0.453,1.0,4.433,106,142
+28,Winter corniced ridge,close,1,0,0,320,180,0.511,1.0,4.443,80,1,0.511,1.0,4.443,80,1
+28,Winter corniced ridge,close,1,0,0,180,320,0.692,2.0,6.672,94,84,0.692,2.0,6.672,94,84
+28,Winter corniced ridge,reverse,2,0,0,320,180,1.428,5.0,4.66,226,148,1.428,5.0,4.66,226,148
+28,Winter corniced ridge,reverse,2,0,0,180,320,1.517,6.0,4.471,35,122,1.517,6.0,4.471,35,122
+28,Winter corniced ridge,gallery-right,0,45,-12,320,180,1.855,8.0,14.027,166,148,1.855,8.0,14.027,166,148
+28,Winter corniced ridge,gallery-right,0,45,-12,180,320,2.959,14.0,19.333,113,288,2.959,14.0,19.333,113,288
+28,Winter corniced ridge,gallery-left,0,-55,5,320,180,0.508,1.0,3.058,80,111,0.508,1.0,3.058,80,111
+28,Winter corniced ridge,gallery-left,0,-55,5,180,320,0.503,2.0,3.305,41,240,0.503,2.0,3.305,41,240
+28,Winter corniced ridge,close-side,1,100,-16,320,180,2.017,8.0,10.634,288,148,2.017,8.0,10.634,288,148
+28,Winter corniced ridge,close-side,1,100,-16,180,320,2.622,12.0,10.054,73,206,2.622,12.0,10.054,73,206
+28,Winter corniced ridge,gallery-right,0,45,-12,480,854,3.42,17.0,32.984,308,577,3.42,17.0,32.984,308,577
+29,Winter spruce basin and frozen lake,gallery,0,0,0,320,180,2.7,9.0,9.344,65,4,2.7,9.0,9.344,65,4
+29,Winter spruce basin and frozen lake,gallery,0,0,0,180,320,2.75,9.0,10.201,62,33,2.75,9.0,10.201,62,33
+29,Winter spruce basin and frozen lake,close,1,0,0,320,180,2.019,6.0,8.75,266,35,2.019,6.0,8.75,266,35
+29,Winter spruce basin and frozen lake,close,1,0,0,180,320,2.053,7.0,8.971,35,46,2.053,7.0,8.971,35,46
+29,Winter spruce basin and frozen lake,reverse,2,0,0,320,180,1.514,5.0,5.186,286,16,1.514,5.0,5.186,286,16
+29,Winter spruce basin and frozen lake,reverse,2,0,0,180,320,1.088,4.0,3.886,1,22,1.088,4.0,3.886,1,22
+29,Winter spruce basin and frozen lake,gallery-right,0,45,-12,320,180,1.882,6.0,6.629,152,65,1.882,6.0,6.629,152,65
+29,Winter spruce basin and frozen lake,gallery-right,0,45,-12,180,320,2.242,7.0,9.216,94,142,2.242,7.0,9.216,94,142
+29,Winter spruce basin and frozen lake,gallery-left,0,-55,5,320,180,2.927,11.0,12.989,13,21,2.927,11.0,12.989,13,21
+29,Winter spruce basin and frozen lake,gallery-left,0,-55,5,180,320,3.3,13.0,10.155,0,42,3.3,13.0,10.155,0,42
+29,Winter spruce basin and frozen lake,close-side,1,100,-16,320,180,1.087,2.0,2.692,51,146,1.087,2.0,2.692,51,146
+29,Winter spruce basin and frozen lake,close-side,1,100,-16,180,320,1.347,3.0,3.736,77,91,1.347,3.0,3.736,77,91
+29,Winter spruce basin and frozen lake,gallery-left,0,-55,5,480,854,3.395,14.0,16.199,28,126,3.395,14.0,16.199,28,126
+30,Winter sea-ice pressure ridge,gallery,0,0,0,320,180,0.6,1.0,5.028,274,83,0.6,1.0,5.028,274,83
+30,Winter sea-ice pressure ridge,gallery,0,0,0,180,320,0.492,1.0,4.762,94,149,0.492,1.0,4.762,94,149
+30,Winter sea-ice pressure ridge,close,1,0,0,320,180,1.048,1.0,4.951,184,76,1.048,1.0,4.951,184,76
+30,Winter sea-ice pressure ridge,close,1,0,0,180,320,1.252,1.0,6.757,147,148,1.252,1.0,6.757,147,148
+30,Winter sea-ice pressure ridge,reverse,2,0,0,320,180,0.848,1.0,5.295,286,148,0.848,1.0,5.295,286,148
+30,Winter sea-ice pressure ridge,reverse,2,0,0,180,320,0.867,1.0,6.124,26,144,0.867,1.0,6.124,26,144
+30,Winter sea-ice pressure ridge,gallery-right,0,45,-12,320,180,0.402,1.0,4.372,104,45,0.402,1.0,4.372,104,45
+30,Winter sea-ice pressure ridge,gallery-right,0,45,-12,180,320,0.453,1.0,8.65,4,79,0.453,1.0,8.65,4,79
+30,Winter sea-ice pressure ridge,gallery-left,0,-55,5,320,180,0.808,1.0,6.106,2,100,0.808,1.0,6.106,2,100
+30,Winter sea-ice pressure ridge,gallery-left,0,-55,5,180,320,1.026,1.0,9.634,56,175,1.026,1.0,9.634,56,175
+30,Winter sea-ice pressure ridge,close-side,1,100,-16,320,180,0.193,1.0,0.994,0,78,0.193,1.0,0.994,0,78
+30,Winter sea-ice pressure ridge,close-side,1,100,-16,180,320,0.181,1.0,0.714,66,71,0.181,1.0,0.714,66,71
+30,Winter sea-ice pressure ridge,close,1,0,0,480,854,1.245,2.0,18.809,291,822,1.245,2.0,18.809,291,822

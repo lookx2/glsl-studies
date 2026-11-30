@@ -72,10 +72,37 @@ float stage(vec2 p) {
   float ripple = .032 * sin(p.y * 2.1 + .6 * sin(p.x * 3.4));
   return thalweg(p) - .03 + ripple * (1. - .6 * (drop1 * (1. - drop1) + drop2 * (1. - drop2)));
 }
-#ifdef BAKE_TERRAIN
 float proceduralHeight(vec2 p) { return max(bedrock(p), stage(p)); }
+// One sample per plant cell keeps roots attached to the original rock at close range.
+#define BAKE_PLANT_ROOTS
+const int ROOT_GRID_SIDE = 128;
+const vec2 ROOT_GRID_ORIGIN = vec2(-64.0);
+const float FERN_CELL = 1.15;
+const float REDWOOD_CELL = 11.5;
+vec2 fernRoot(vec2 id, float seed) {
+  return (id + .34 + .32 * vec2(seed, hash(id + 14.))) * FERN_CELL;
+}
+vec2 redwoodRoot(vec2 id, vec2 offset) {
+  return (id + .16 + .68 * offset) * REDWOOD_CELL;
+}
+#ifdef BAKE_TERRAIN
+float plantElevation(vec2 id, bool tree) {
+  vec2 root = tree ? redwoodRoot(id, hash2(id + 13.)) : fernRoot(id, hash(id + 19.));
+  return proceduralHeight(root);
+}
+#endif
+#ifndef BAKE_TERRAIN
+#define TERRAIN_DETAIL_SHADOW
 #endif
 #include "heightfield.gdshaderinc"
+
+uniform highp sampler2D plant_roots : filter_nearest, repeat_disable;
+float rootHeight(vec2 id, vec2 root, int layer) {
+  ivec2 cell = ivec2(id - ROOT_GRID_ORIGIN);
+  if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, ivec2(ROOT_GRID_SIDE))))
+    return proceduralHeight(root);
+  return texelFetch(plant_roots, cell + ivec2(0, layer * ROOT_GRID_SIDE), 0).r;
+}
 
 vec3 material(vec3 p, vec3 N, float px) {
   vec2 q = p.xz;
@@ -230,15 +257,15 @@ bool ferns(vec3 o, vec3 v, float limit, out float t, out vec3 norm, out vec3 pig
   t = min(limit, 36.);
   float cap = t;
   vec2 sg = sign(v.xz + vec2(1e-9)), inv = sg / max(abs(v.xz), vec2(.00001));
-  const float cell = 1.15;
+  const float cell = FERN_CELL;
   vec2 id = floor(o.xz / cell), next = ((id + step(vec2(0), sg)) * cell - o.xz) * inv;
   float entry = 0.;
   for (int i = 0; i < 48; i++) {
     if (entry >= t)
       break;
     float seed = hash(id + 19.);
-    vec2 root = (id + .34 + .32 * vec2(seed, hash(id + 14.))) * cell;
-    float g = height(root), end = min(t, min(next.x, next.y));
+    vec2 root = fernRoot(id, seed);
+    float g = rootHeight(id, root, 0), end = min(t, min(next.x, next.y));
     float lo = o.y + v.y * entry, hi = o.y + v.y * end;
     if (seed > .14 + .28 * n(root * .21) && channel(root) > 1.15 && min(lo, hi) < g + 1.35 &&
         max(lo, hi) > g - .35) {
@@ -291,7 +318,7 @@ float contact(vec2 q, float y) {
   vec2 id = floor(q / 11.5);
   vec2 rand = hash2(id + 13.);
   float seed = hash(id + 31.);
-  vec2 root = (id + .16 + .68 * rand) * 11.5;
+  vec2 root = redwoodRoot(id, rand);
   float h = 12. + 40. * seed * seed;
   float prob = band(1.9, 5.2, channel(root)) * (.48 + .52 * band(.18, .66, n(root * .065)));
   if (hash(id + 57.) >= prob)
@@ -305,7 +332,7 @@ void visitStand(vec3 o, vec3 v, vec2 id, inout float t, inout vec3 norm, inout v
                 inout int matId, inout float occl) {
   vec2 rand = hash2(id + 13.);
   float seed = hash(id + 31.);
-  vec2 root = (id + .16 + .68 * rand) * 11.5;
+  vec2 root = redwoodRoot(id, rand);
   vec2 rel = root - o.xz;
   float vv = dot(v.xz, v.xz), proj = dot(rel, v.xz) / max(vv, .0000001);
   float boundR = 11.5 * .88;
@@ -322,7 +349,7 @@ void visitStand(vec3 o, vec3 v, vec2 id, inout float t, inout vec3 norm, inout v
   if (hash(id + 57.) >= prob)
     return;
 
-  float base = height(root);
+  float base = rootHeight(id, root, 1);
   float low = o.y + v.y * start, high = o.y + v.y * end;
   if (min(low, high) < base + h * 1.12 && max(low, high) > base - .55) {
     vec3 origin = vec3(root.x, base, root.y);
@@ -394,7 +421,7 @@ void visitStand(vec3 o, vec3 v, vec2 id, inout float t, inout vec3 norm, inout v
   }
 }
 
-const float FOREST_CELL = 11.5, FOREST_RANGE = 185.0;
+const float FOREST_CELL = REDWOOD_CELL, FOREST_RANGE = 185.0;
 const int FOREST_STEPS = 72;
 #include "forest_grid.gdshaderinc"
 
@@ -443,30 +470,14 @@ vec3 ravineMist(vec3 eye, vec3 v, float maxT, vec3 sun) {
 }
 
 #include "terrain_trace.gdshaderinc"
+#include "surface_detail.gdshaderinc"
+
+#define CAMERA_ABOVE_TERRAIN
+#include "detail_camera.gdshaderinc"
 
 void fragment() {
-  vec3 eye = EYE, look = LOOK;
-  if (uView == 1) {
-    eye = CLOSE;
-    look = CLOOK;
-  }
-  if (uView == 2) {
-    eye = REVERSE;
-    look = RLOOK;
-  }
-  if (length(uEye - uTarget) > .001) {
-    eye = uEye;
-    look = uTarget;
-  } else {
-    eye.y += height(eye.xz);
-    look.y += height(look.xz);
-  }
-  vec3 f = normalize(orbitEye(look - eye, -1.52)),
-       right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
-       up = cross(f, right);
-  eye += uSlide * right;
-  vec2 uv = (2. * (vec2(UV.x, 1. - UV.y) * uResolution) - uResolution) / uResolution.y;
-  vec3 v = normalize(f + .50 * (uv.x * right + uv.y * up));
+  vec3 eye = cameraEye;
+  vec3 v = terrainViewRay(UV);
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34)
                                    : uLight == 2 ? vec3(.82, .19, .45) : SUN);
 
@@ -482,15 +493,14 @@ void fragment() {
   float primaryT = FAR;
 
   if (hit) {
+    t = refineSurfaceHit(eye, v, t);
     primaryT = t;
     vec3 p = eye + t * v;
     vec2 q = p.xz;
-    float ground = height(q);
+    float ground = proceduralHeight(q);
     float footprint = max(.0001, t / uResolution.y);
     float e = max(UNIT * .0012, footprint * .72);
-    vec2 dx = vec2(e, 0.);
-    float hx = height(q + dx) - height(q - dx), hz = height(q + dx.yx) - height(q - dx.yx);
-    vec3 normal = normalize(vec3(-hx, 2. * e, -hz));
+    vec3 normal = detailedNormal(q, e);
     vec3 albedo = material(vec3(q.x, ground, q.y), normal, footprint);
 
     float grain = fb(q / (UNIT * .025));
@@ -502,9 +512,9 @@ void fragment() {
         fade * .26 * vec3(n(b + .1) - n(b - .1), 0., n(b + vec2(.1, -.1)) - n(b - vec2(.1, -.1))));
     albedo *= .86 + .22 * grain + .12 * (n(b * 6.) - .5) * (1. - band(.03, .18, footprint / bumpScale));
 
-    float vis = terrainShadow(p, sun);
+    float vis = detailedShadow(p, sun, t, normal.y);
     vec2 pa = vec2(-4.1, 1.6), pb = vec2(6.4, 4.3);
-    vec3 aLog = vec3(pa.x, height(pa) - .10, pa.y), bLog = vec3(pb.x, height(pb) - .12, pb.y);
+    vec3 aLog = vec3(pa.x, proceduralHeight(pa) - .10, pa.y), bLog = vec3(pb.x, proceduralHeight(pb) - .12, pb.y);
     float shadeLog = 18.;
     vec3 ln, lc;
     int lm = 1;
@@ -568,7 +578,7 @@ void fragment() {
   bool woody = trees(eye, v, limit, treeDist, treeN, treeC, treeMat, treeOccl);
 
   vec2 pa = vec2(-4.1, 1.6), pb = vec2(6.4, 4.3);
-  vec3 A = vec3(pa.x, height(pa) - .10, pa.y), B = vec3(pb.x, height(pb) - .12, pb.y);
+  vec3 A = vec3(pa.x, proceduralHeight(pa) - .10, pa.y), B = vec3(pb.x, proceduralHeight(pb) - .12, pb.y);
   float old = treeDist;
   limb(eye, v, A, B, .36, .24, vec3(.145, .072, .036), -99., treeDist, treeN, treeC, treeMat, treeOccl);
   if (treeDist < old) {

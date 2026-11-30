@@ -20,6 +20,17 @@ void fragment() {
 }
 """
 
+const ROOT_SIZE := Vector2i(128, 256)
+const ROOT_PASS := """
+void fragment() {
+  vec2 cell = floor(UV * vec2(float(ROOT_GRID_SIDE), float(2 * ROOT_GRID_SIDE)));
+  bool tree = cell.y >= float(ROOT_GRID_SIDE);
+  if (tree) cell.y -= float(ROOT_GRID_SIDE);
+  uint bits = packHalf2x16(vec2(plantElevation(ROOT_GRID_ORIGIN + cell, tree), 0.0));
+  COLOR = vec4(float(bits & 255u), float((bits >> 8u) & 255u), 0.0, 255.0) / 255.0;
+}
+"""
+
 func _initialize() -> void:
 	call_deferred("bake")
 
@@ -106,5 +117,30 @@ func bake() -> void:
 			push_error("Could not save terrain bounds for " + file)
 			quit(1)
 			return
+		if "#define BAKE_PLANT_ROOTS" in code:
+			viewport.size = ROOT_SIZE
+			canvas.size = ROOT_SIZE
+			var packed := await draw_map(viewport, material, code + ROOT_PASS)
+			packed.convert(Image.FORMAT_RG8)
+			var roots := Image.create_from_data(ROOT_SIZE.x, ROOT_SIZE.y, false, Image.FORMAT_RH, packed.get_data())
+			var limits := Vector2(INF, -INF)
+			for y in ROOT_SIZE.y:
+				for x in ROOT_SIZE.x:
+					var h := roots.get_pixel(x, y).r
+					if not is_finite(h):
+						push_error("Non-finite plant elevation for " + file)
+						quit(1)
+						return
+					limits = Vector2(minf(limits.x, h), maxf(limits.y, h))
+			if limits.x >= limits.y:
+				push_error("Invalid plant elevations for " + file)
+				quit(1)
+				return
+			if ResourceSaver.save(roots, path.get_basename() + "_roots.res", ResourceSaver.FLAG_COMPRESS) != OK:
+				push_error("Could not save vegetation roots for " + file)
+				quit(1)
+				return
+			viewport.size = MAP_SIZE
+			canvas.size = MAP_SIZE
 		print("Baked ", file)
 	quit()

@@ -63,20 +63,39 @@ func check_ice_edge() -> void:
 	await frame()
 	var frame_image: Image = ui.render_target.get_texture().get_image()
 	var edge := frame_image.get_region(Rect2i(40, 530, 400, 58))
-	var path: String = get_script().resource_path.get_base_dir().path_join("reference/pressure_ice_edge.png")
+	compare_reference(edge, "pressure_ice_edge.png", 2.5)
+
+func compare_reference(image: Image, file_name: String, tolerance: float) -> void:
+	var path: String = get_script().resource_path.get_base_dir().path_join("reference").path_join(file_name)
 	var reference := Image.load_from_file(path)
-	if not reference:
-		check(false, "Missing ice edge reference")
+	if not reference or reference.get_size() != image.get_size():
+		check(false, "Missing or incorrectly sized reference for " + file_name)
 		return
-	edge.convert(Image.FORMAT_RGB8)
+	image.convert(Image.FORMAT_RGB8)
 	reference.convert(Image.FORMAT_RGB8)
-	var actual := edge.get_data()
+	var actual := image.get_data()
 	var expected := reference.get_data()
 	var difference := 0
 	for i in actual.size():
 		difference += absi(actual[i] - expected[i])
 	var error := float(difference) / actual.size()
-	check(error < 2.5, "Sea-ice edge differs from the original by %.2f / 255" % error)
+	check(error < tolerance, "%s differs from the original by %.2f / 255" % [file_name, error])
+
+# Looking across the close camera reveals the nearest lava plate and the ferns
+# anchored to the ravine floor. These features are small in the gallery view.
+func check_side_views() -> void:
+	var scenes := {
+		"13 · Breached cinder cone and lava field": "scoria_side.png",
+		"23 · Summer coastal redwood ravine": "redwood_side.png",
+	}
+	for label in scenes:
+		ui._select_study(label)
+		ui._set_view(1)
+		ui._set_orbit(Vector2(deg_to_rad(100.), deg_to_rad(-16.)))
+		ui.render_target.size = Vector2i(180, 320)
+		ui.study_material.set_shader_parameter("uResolution", Vector2(180, 320))
+		await frame()
+		compare_reference(ui.render_target.get_texture().get_image(), scenes[label], 3.5)
 
 func run() -> void:
 	root.size = Vector2i(945, 2048)
@@ -137,5 +156,6 @@ func run() -> void:
 				check(ui.render_target.render_target_update_mode == SubViewport.UPDATE_ALWAYS, "Animation failed to resume")
 				ui.wind.button_pressed = false
 	await check_ice_edge()
+	await check_side_views()
 	print("Terrain rendering failures: ", failures)
 	quit(1 if failures else 0)

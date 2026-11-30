@@ -33,7 +33,9 @@ Tap the resolution button beside the study name to choose **High**, **Mid**, or 
 
 **Volume studies.** Open the study picker and search for “Volume” to see all three series. Each opens paused at the gallery time of 1.4 seconds. Tap **Play** to run or pause the experiment. Drag to orbit the studio scenes (01–20) or pan the instrument and sky views (21–40). Tap **Layers** for the light components available in that study. For example, Second scatter cloud separates direct and second scattering, and Nebula pair separates scattered light from emission.
 
-[Compare the Android preview with the original terrain and volume shaders](comparisons/godot-1.4.0/README.md), including the corrected sea-ice ridge in portrait.
+Compare all 30 terrains from six camera angles in landscape and portrait. Each study also has a larger portrait pair for inspecting surface detail. [Multi-angle terrain comparison](comparisons/terrain-angles-1.4.1/README.md)
+
+The earlier preview comparison covers the original Gallery view for terrain and volume shaders, including the sea-ice ridge in portrait. [Terrain and volume gallery comparison](comparisons/godot-1.4.0/README.md)
 
 The volume renderer caches light transmission on a 32³ grid for scenes that repeatedly trace shadow rays. It retains the procedural density along each camera ray. To regenerate the prism and droplet phase tables after editing their source data, run `godot --headless --path godot --script ../tools/bake_volume_tables.gd`.
 

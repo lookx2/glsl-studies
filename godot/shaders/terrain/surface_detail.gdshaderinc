@@ -25,6 +25,13 @@ float refineSurfaceHit(vec3 eye, vec3 ray, float distance) {
   return (first + last) * 0.5;
 }
 
+vec3 detailedNormal(vec2 q, float e) {
+  vec2 dx = vec2(e, 0.);
+  float hx = proceduralHeight(q + dx) - proceduralHeight(q - dx);
+  float hz = proceduralHeight(q + dx.yx) - proceduralHeight(q - dx.yx);
+  return normalize(vec3(-hx, 2. * e, -hz));
+}
+
 float detailedShadow(vec3 p, vec3 sun, float distance, float normalY) {
   float mapped = terrainShadow(p, sun);
   float detail = (1.0 - smoothstep(15.0 * UNIT, 22.0 * UNIT, distance)) * smoothstep(.015, .10, 1.0 - normalY);

@@ -16,7 +16,6 @@ const vec3 CLOSE = vec3(-48, 8.71, 169), CLOOK = vec3(-11, 13.62, 88);
 const vec3 REVERSE = vec3(32, 61.04, -130), RLOOK = vec3(-24, 11.52, 70);
 const vec3 SUN = vec3(-.76, .34, -.55);
 
-#ifdef BAKE_TERRAIN
 float proceduralHeight(vec2 p) {
   vec2 a = p / 143.;
   vec2 warp =
@@ -42,8 +41,10 @@ float proceduralHeight(vec2 p) {
   return tower + crest * (8.4 * ribs + 4.4 * fb(p * .059)) + litter + 2.3 * fb(p * .041) -
          2.1 * band(.47, .67, n(p * .019));
 }
-#endif
 
+#ifndef BAKE_TERRAIN
+#define TERRAIN_DETAIL_SHADOW
+#endif
 #include "heightfield.gdshaderinc"
 
 void twig(vec3 ro, vec3 rd, vec3 a, vec3 b, float radius, inout float best, inout vec3 norm) {
@@ -203,27 +204,13 @@ vec3 sky(vec3 v, vec3 sun) {
 }
 
 #include "terrain_trace.gdshaderinc"
+#include "surface_detail.gdshaderinc"
+
+#include "detail_camera.gdshaderinc"
 
 void fragment() {
-  vec3 eye = EYE, look = LOOK;
-  if (uView == 1) {
-    eye = CLOSE;
-    look = CLOOK;
-  }
-  if (uView == 2) {
-    eye = REVERSE;
-    look = RLOOK;
-  }
-  if (length(uEye - uTarget) > .001) {
-    eye = uEye;
-    look = uTarget;
-  }
-  vec3 f = normalize(orbitEye(look - eye, -1.52)),
-       right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
-       up = cross(f, right);
-  eye += uSlide * right;
-  vec2 uv = (2. * (vec2(UV.x, 1.0-UV.y) * uResolution) - uResolution) / uResolution.y;
-  vec3 v = normalize(f + .50 * (uv.x * right + uv.y * up));
+  vec3 eye = cameraEye;
+  vec3 v = terrainViewRay(UV);
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34)
                                    : uLight == 2 ? vec3(.8, .17, .4) : SUN);
 
@@ -238,14 +225,13 @@ void fragment() {
 
   vec3 color = vec3(0.);
   if (hit) {
+    t = refineSurfaceHit(eye, v, t);
     vec3 p = eye + t * v;
     vec2 q = p.xz;
-    float ground = height(q);
+    float ground = proceduralHeight(q);
     float footprint = max(.0001, t / uResolution.y);
     float e = max(UNIT * .0012, footprint * .72);
-    vec2 dx = vec2(e, 0.);
-    float hx = height(q + dx) - height(q - dx), hz = height(q + dx.yx) - height(q - dx.yx);
-    vec3 normal = normalize(vec3(-hx, 2. * e, -hz));
+    vec3 normal = detailedNormal(q, e);
     vec3 albedo = material(vec3(q.x, ground, q.y), normal, footprint);
     float grain = fb(q / (UNIT * .027));
     float bumpScale = UNIT * .025;
@@ -258,7 +244,7 @@ void fragment() {
         .88 + .20 * grain + .12 * (n(b * 6.) - .5) * (1. - band(.03, .18, footprint / bumpScale));
     albedo *= 1. + .38 * band(.42, .89, normal.y) * clasts(q, .34, footprint);
 
-    float vis = terrainShadow(p, sun);
+    float vis = detailedShadow(p, sun, t, normal.y);
     if (p.y < 9.) {
       float distanceToSun = 32., bark;
       vec3 leafNormal;

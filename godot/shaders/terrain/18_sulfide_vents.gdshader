@@ -43,7 +43,6 @@ float sulfide(vec2 p) {
   float back = pipe(p, vec2(-3.4, 11.1), 1.15, 2.86);
   return max(main, max(other, back));
 }
-#ifdef BAKE_TERRAIN
 float proceduralHeight(vec2 p) {
   float sulf = sulfide(p);
   float crust = 0.;
@@ -56,7 +55,6 @@ float proceduralHeight(vec2 p) {
   }
   return basement(p) + sulf + crust;
 }
-#endif
 #include "heightfield.gdshaderinc"
 vec3 material(vec3 p, vec3 N, float px) {
   float mineral = band(.13, .8, sulfide(p.xz));
@@ -103,27 +101,13 @@ vec3 sky(vec3 v, vec3 sun) {
 }
 
 #include "terrain_trace.gdshaderinc"
+#include "surface_detail.gdshaderinc"
+
+#include "detail_camera.gdshaderinc"
 
 void fragment() {
-  vec3 eye = EYE, look = LOOK;
-  if (uView == 1) {
-    eye = CLOSE;
-    look = CLOOK;
-  }
-  if (uView == 2) {
-    eye = REVERSE;
-    look = RLOOK;
-  }
-  if (length(uEye - uTarget) > .001) {
-    eye = uEye;
-    look = uTarget;
-  }
-  vec3 f = normalize(orbitEye(look - eye, -1.52)),
-       right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
-       up = cross(f, right);
-  eye += uSlide * right;
-  vec2 uv = (2. * (vec2(UV.x, 1. - UV.y) * uResolution) - uResolution) / uResolution.y;
-  vec3 v = normalize(f + .50 * (uv.x * right + uv.y * up));
+  vec3 eye = cameraEye;
+  vec3 v = terrainViewRay(UV);
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34) : uLight == 2 ? vec3(.8, .17, .4) : SUN);
 
   float t;
@@ -133,14 +117,13 @@ void fragment() {
   vec3 lamp = eye + 3.2 * sun + vec3(0, .55, 0);
   vec3 color = hit ? vec3(0.) : sky(v, sun);
   if (hit) {
+    t = refineSurfaceHit(eye, v, t);
     vec3 p = eye + t * v;
     vec2 q = p.xz;
-    float ground = height(q);
+    float ground = proceduralHeight(q);
     float footprint = max(.0001, t / uResolution.y);
     float e = max(UNIT * .0012, footprint * .72);
-    vec2 dx = vec2(e, 0.);
-    float hx = height(q + dx) - height(q - dx), hz = height(q + dx.yx) - height(q - dx.yx);
-    vec3 normal = normalize(vec3(-hx, 2. * e, -hz));
+    vec3 normal = detailedNormal(q, e);
     vec3 albedo = material(vec3(q.x, ground, q.y), normal, footprint);
 
     float grain = fb(q / (UNIT * .027));
@@ -169,7 +152,7 @@ void fragment() {
     }
 
     float lit = max(0., dot(normal, lightDir));
-    float beam = band(.56, .95, dot(normalize(p - lamp), f));
+    float beam = band(.56, .95, dot(normalize(p - lamp), cameraForward));
     float atten = 1. / (1. + .005 * ldist * ldist);
     vec3 lampCol = vec3(1.85, 1.65, 1.28) * exp(-ldist * vec3(.065, .028, .022));
     vec3 irradiance = vec3(.042, .085, .105) * (.55 + .45 * normal.y) +
@@ -203,7 +186,7 @@ void fragment() {
       // ROV floodlamp cone illumination on turbid water & mineral plume edges
       vec3 toL = lamp - a;
       float ld = length(toL);
-      float cone = band(.62, .96, dot(normalize(a - lamp), f)) / (1. + .012 * ld * ld);
+      float cone = band(.62, .96, dot(normalize(a - lamp), cameraForward)) / (1. + .012 * ld * ld);
       vec3 lCol = vec3(.85, .92, .88) * exp(-ld * vec3(.08, .035, .028));
       // Ambient turbid water scatter inside the ROV beam + dark smoky sulfide plume
       float dens = .008 + 1.55 * dSmoke;
@@ -234,7 +217,7 @@ void fragment() {
       float d = length(fract(puv) - center);
       float rad = .007 + .012 * seed;
       float aa = max(.006, 2.6 * pt / uResolution.y);
-      float cone = .25 + .75 * band(.55, .95, dot(normalize(a - lamp), f));
+      float cone = .25 + .75 * band(.55, .95, dot(normalize(a - lamp), cameraForward));
       color += vec3(.26, .34, .32) * cone * max(0., 1. - d / (rad + aa)) * rad / (rad + aa) *
                exp(-pt * .20);
     }
