@@ -33,13 +33,15 @@ Tap the resolution button beside the study name to choose **High**, **Mid**, or 
 
 **Volume studies.** Open the study picker and search for “Volume” to see all three series. Each opens paused at the gallery time of 1.4 seconds. Tap **Play** to run or pause the experiment. Drag to orbit the studio scenes (01–20) or pan the instrument and sky views (21–40). Tap **Layers** for the light components available in that study. For example, Second scatter cloud separates direct and second scattering, and Nebula pair separates scattered light from emission.
 
-Compare all 30 terrains from six camera angles in landscape and portrait. Each study also has a larger portrait pair for inspecting surface detail. [Multi-angle terrain comparison](comparisons/terrain-angles-1.4.1/README.md)
+The terrain viewer uses an interactive preview while you drag or play an animation. When the view is still, it renders the original shader in small strips at the selected resolution and displays the completed frame. Moving the camera immediately brings back the interactive preview. [Inspect the marked sea-ice edges and local differences across all 30 terrains](comparisons/terrain-details-1.4.2/README.md)
+
+The previous terrain comparison includes six camera angles in landscape and portrait for each study. [Preview 1.4.1 multi-angle comparison](comparisons/terrain-angles-1.4.1/README.md)
 
 The earlier preview comparison covers the original Gallery view for terrain and volume shaders, including the sea-ice ridge in portrait. [Terrain and volume gallery comparison](comparisons/godot-1.4.0/README.md)
 
 The volume renderer caches light transmission on a 32³ grid for scenes that repeatedly trace shadow rays. It retains the procedural density along each camera ray. To regenerate the prism and droplet phase tables after editing their source data, run `godot --headless --path godot --script ../tools/bake_volume_tables.gd`.
 
-The Godot terrain viewer samples baked elevation and sunlight maps for all three series. After changing a terrain height function or its default sun, run `godot --path godot --rendering-driver opengl3_es --script ../tools/bake_terrain.gd` from the repository root to regenerate the maps.
+The interactive terrain shaders sample baked elevation and sunlight maps for all three series. After changing an interactive height function or its default sun, run `godot --path godot --rendering-driver opengl3_es --script ../tools/bake_terrain.gd` from the repository root to regenerate the maps. After editing a standalone study in `terrain/lib`, run `python3 tools/sync_terrain_shaders.py` to refresh its Godot still-frame shader. The `--check` option verifies that the generated shaders match their sources.
 
 From the repository root, run `godot --path godot` to launch the viewer. For Android, install the matching Godot export templates, configure the Android SDK and Java paths in Godot's editor settings, then build the ARM64 debug APK with the included Android preset.
 

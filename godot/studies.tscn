@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://picker.tscn" id="2"]
 
 [ext_resource type="Script" path="res://volume_lighting.gd" id="3"]
+[ext_resource type="Script" path="res://terrain_detail.gd" id="4"]
 
 [node name="Studies" type="Control"]
 anchors_preset = 15
@@ -48,6 +49,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="TerrainDetail" type="SubViewport" parent="Viewer/Preview"]
+unique_name_in_owner = true
+disable_3d = true
+size = Vector2i(2, 2)
+render_target_clear_mode = 1
+render_target_update_mode = 0
+script = ExtResource("4")
+
+[node name="Tile" type="ColorRect" parent="Viewer/Preview/TerrainDetail"]
+mouse_filter = 2
 
 [node name="FpsLabel" type="Label" parent="Viewer/Preview"]
 unique_name_in_owner = true

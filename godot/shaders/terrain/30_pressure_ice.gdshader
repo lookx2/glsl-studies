@@ -45,9 +45,10 @@ float rubble(vec2 p) {
 float snow(vec2 p) { return fb(p * vec2(.24, .062)); }
 
 float proceduralHeight(vec2 p) {
+  float floe = band(-.26, .18, lead(p));
+  if (floe == 0.) return 0.;
   float dx = p.x - line(p.y);
   float ridgeMask = exp(-sq(dx / (2.4 + 5.2 * n(p * .092))));
-  float floe = band(-.26, .18, lead(p));
   ridgeMask *= .44 + .56 * band(.18, .70, n(p * .077));
   // Wind-carved sastrugi drifts piling against the lee of the pressure ridge
   float sastrugi = .36 * snow(p) + .14 * sq(band(.38, .75, n(p * vec2(.38, .12))));
@@ -97,35 +98,55 @@ vec3 sky(vec3 v, vec3 sun) {
 #include "terrain_trace.gdshaderinc"
 #include "surface_detail.gdshaderinc"
 
+#define CAMERA_ABOVE_TERRAIN
+#include "detail_camera.gdshaderinc"
+
+// A grazing ray can pass above the sampled height map and still strike a thin
+// snow lip or ice slab. Start at a raised map surface and test the procedural
+// ice itself through the foreground before continuing along the mapped ray.
+bool iceHit(vec3 eye, vec3 ray, out float t, out int steps) {
+  const float reach = 32.0;
+  const float padding = .40;
+  int boundSteps;
+  float start = groundDistance(eye - vec3(0., padding, 0.), ray, reach, boundSteps);
+  float distance = start;
+  float previous = start;
+  float rate = .18 + max(0., -ray.y) + 4.9 * length(ray.xz);
+  for (int i = 0; i < 64 && distance <= reach; i++) {
+    vec3 point = eye + distance * ray;
+    float gap = point.y - proceduralHeight(point.xz);
+    if (gap <= 0.) {
+      for (int j = 0; j < 7; j++) {
+        float mid = (previous + distance) * .5;
+        vec3 p = eye + mid * ray;
+        if (p.y > proceduralHeight(p.xz)) previous = mid;
+        else distance = mid;
+      }
+      t = distance;
+      steps = boundSteps + i;
+      return true;
+    }
+    previous = distance;
+    distance += max(max(UNIT * .0015, distance * .0015), gap / rate);
+  }
+  // An exhausted budget leaves the remainder to the bounded map traversal.
+  float offset = min(distance, reach);
+  float remaining = groundDistance(eye + offset * ray, ray, FAR - offset, steps);
+  t = offset + remaining;
+  if (t > FAR) return false;
+  t = refineSurfaceHit(eye, ray, t);
+  return true;
+}
+
 void fragment() {
-  vec3 eye = EYE, look = LOOK;
-  if (uView == 1) {
-    eye = CLOSE;
-    look = CLOOK;
-  }
-  if (uView == 2) {
-    eye = REVERSE;
-    look = RLOOK;
-  }
-  if (length(uEye - uTarget) > .001) {
-    eye = uEye;
-    look = uTarget;
-  } else {
-    eye.y += proceduralHeight(eye.xz);
-    look.y += proceduralHeight(look.xz);
-  }
-  vec3 f = normalize(orbitEye(look - eye, -1.52)),
-       right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
-       up = cross(f, right);
-  eye += uSlide * right;
-  vec2 uv = (2. * (vec2(UV.x, 1. - UV.y) * uResolution) - uResolution) / uResolution.y;
-  vec3 v = normalize(f + .50 * (uv.x * right + uv.y * up));
+  vec3 eye = cameraEye;
+  vec3 v = terrainViewRay(UV);
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34)
                                    : uLight == 2 ? vec3(.82, .16, .42) : SUN);
 
   float t;
   int steps;
-  bool hit = terrainHit(eye, v, t, steps);
+  bool hit = iceHit(eye, v, t, steps);
 
   vec3 sunCol = uLight == 1 ? vec3(1.45, 1.44, 1.40) : vec3(1.98, 1.38, .92);
   vec3 skyAmb = vec3(.18, .28, .44);
@@ -133,7 +154,6 @@ void fragment() {
 
   vec3 color = hit ? vec3(0.) : sky(v, sun);
   if (hit) {
-    t = refineSurfaceHit(eye, v, t);
     vec3 p = eye + t * v;
     vec2 q = p.xz;
     float ground = p.y;

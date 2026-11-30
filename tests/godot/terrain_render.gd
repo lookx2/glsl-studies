@@ -97,6 +97,54 @@ func check_side_views() -> void:
 		await frame()
 		compare_reference(ui.render_target.get_texture().get_image(), scenes[label], 3.5)
 
+# These crops include the small right-hand slab and the full snow/water
+# boundary. The 1.4.1 frame mean was only 1.25, despite a seven-pixel edge error.
+func check_ice_close_up() -> void:
+	ui._select_study("30 · Winter sea-ice pressure ridge")
+	ui._set_view(1)
+	ui.render_target.size = Vector2i(480, 854)
+	ui.study_material.set_shader_parameter("uResolution", Vector2(480, 854))
+	ui._redraw()
+	await frame()
+	var crops := {
+		"ice_upright.png": Rect2i(341, 350, 54, 77),
+		"ice_right.png": Rect2i(450, 485, 30, 40),
+		"ice_shore.png": Rect2i(0, 817, 480, 37)
+	}
+	var live: Image = ui.render_target.get_texture().get_image()
+	for file_name in crops:
+		compare_reference(live.get_region(crops[file_name]), file_name, 2.0)
+	await wait_for_detail()
+	var still: Image = ui.preview.texture.get_image()
+	for file_name in crops:
+		compare_reference(still.get_region(crops[file_name]), file_name, 0.75)
+	var shore := still.get_region(crops["ice_shore.png"])
+	var original := Image.load_from_file(get_script().resource_path.get_base_dir().path_join("reference/ice_shore.png"))
+	if original:
+		for x in shore.get_width():
+			check(absi(shore_row(shore, x) - shore_row(original, x)) <= 1, "Ice contour moved at column %d" % x)
+	ui._drag(Vector2(35, -16))
+	check(ui.preview.texture == ui.render_target.get_texture(), "Drag kept the previous camera image")
+	await frame()
+	ui._open_picker(ui.Menu.STUDIES)
+	check(not ui.terrain_detail.is_processing(), "Terrain detail continued behind the picker")
+	ui._close_picker()
+	ui._select_study("01 · Terraced terrain")
+	check(not ui.terrain_detail.is_processing(), "A previous terrain can overwrite the selected study")
+
+func shore_row(image: Image, x: int) -> int:
+	for y in image.get_height():
+		var pixel := image.get_pixel(x, y)
+		if (pixel.r + pixel.g + pixel.b) / 3.0 > 100.0 / 255.0:
+			return y
+	return image.get_height()
+
+func wait_for_detail() -> void:
+	var end := Time.get_ticks_msec() + 120000
+	while ui.preview.texture != ui.terrain_detail.get_texture() and Time.get_ticks_msec() < end:
+		await frame()
+	check(ui.preview.texture == ui.terrain_detail.get_texture(), "Terrain detail did not finish")
+
 func run() -> void:
 	root.size = Vector2i(945, 2048)
 	change_scene_to_file("res://studies.tscn")
@@ -157,5 +205,6 @@ func run() -> void:
 				ui.wind.button_pressed = false
 	await check_ice_edge()
 	await check_side_views()
+	await check_ice_close_up()
 	print("Terrain rendering failures: ", failures)
 	quit(1 if failures else 0)

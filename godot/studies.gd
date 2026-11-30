@@ -139,6 +139,7 @@ enum Menu { STUDIES, VIEWS, RESOLUTION }
 @onready var fps_label: Label = %FpsLabel
 @onready var fps_timer: Timer = %FpsTimer
 @onready var volume_lighting = %VolumeLighting
+@onready var terrain_detail = %TerrainDetail
 @onready var picker = $Picker
 
 var settings := ConfigFile.new()
@@ -198,6 +199,7 @@ func _update_fps() -> void:
 	fps_label.text = "%d FPS" % Engine.get_frames_per_second()
 
 func _open_picker(which: Menu) -> void:
+	terrain_detail.cancel()
 	active_finger = -1
 	mouse_dragging = false
 	menu = which
@@ -262,6 +264,7 @@ func _select_study(label: String) -> void:
 	study.text = "%s  ▾" % label
 	study_material.shader = load(path)
 	var is_terrain := path.begins_with("res://shaders/terrain/")
+	terrain_detail.select(path.get_base_dir().path_join("original").path_join(path.get_file()) if is_terrain else "", study_material)
 	if is_terrain:
 		var field_path := path.get_base_dir().path_join("maps").path_join(path.get_file().get_basename() + ".res")
 		var elevations: Image = load(field_path)
@@ -365,6 +368,8 @@ func _resize_preview() -> void:
 	_redraw()
 
 func _redraw() -> void:
+	if viewer.visible and not (wind.visible and wind.button_pressed):
+		terrain_detail.restart()
 	if render_target.render_target_update_mode != SubViewport.UPDATE_ALWAYS:
 		render_target.render_target_update_mode = SubViewport.UPDATE_ONCE
 
@@ -376,6 +381,10 @@ func _set_wind(enabled: bool) -> void:
 		volume_lighting.update_time(animation_time)
 	set_process(enabled and timed_animation)
 	render_target.render_target_update_mode = SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_ONCE
+	if enabled:
+		terrain_detail.cancel()
+	elif viewer.visible:
+		terrain_detail.restart()
 
 func _process(delta: float) -> void:
 	if picker.visible:
