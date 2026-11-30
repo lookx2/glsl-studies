@@ -1,4 +1,4 @@
-# Regenerate Terrain Series I height and sunlight textures with Godot's GLES renderer.
+# Regenerate terrain height and sunlight textures with Godot's GLES renderer.
 # godot --path godot --rendering-driver opengl3_es --script ../tools/bake_terrain.gd
 extends SceneTree
 
@@ -70,7 +70,9 @@ func bake() -> void:
 	var material := ShaderMaterial.new()
 	canvas.material = material
 	viewport.add_child(canvas)
-	var paths := DirAccess.get_files_at(TERRAIN)
+	var paths := OS.get_cmdline_user_args()
+	if paths.is_empty():
+		paths = DirAccess.get_files_at(TERRAIN)
 	for file in paths:
 		if not file.ends_with(".gdshader"):
 			continue
@@ -87,11 +89,16 @@ func bake() -> void:
 		material.set_shader_parameter("height_field", field)
 		var shadows := await draw_map(viewport, material, code + SUN_PASS)
 		var result := Image.create_empty(MAP_SIZE.x, MAP_SIZE.y, false, Image.FORMAT_RGH)
+		var lowest := INF
+		var highest := -INF
 		for y in MAP_SIZE.y:
 			for x in MAP_SIZE.x:
-				result.set_pixel(x, y, Color(heights.get_pixel(x, y).r, shadows.get_pixel(x, y).r, 0.))
+				var elevation := heights.get_pixel(x, y).r
+				lowest = minf(lowest, elevation)
+				highest = maxf(highest, elevation)
+				result.set_pixel(x, y, Color(elevation, shadows.get_pixel(x, y).r, 0.))
 		var path := TERRAIN + "maps/" + file.get_basename() + ".res"
-		if heights.get_pixel(256, 512) == heights.get_pixel(768, 512) or ResourceSaver.save(result, path, ResourceSaver.FLAG_COMPRESS) != OK:
+		if not (is_finite(lowest) and is_finite(highest) and lowest < highest) or ResourceSaver.save(result, path, ResourceSaver.FLAG_COMPRESS) != OK:
 			push_error("Heightfield bake failed for " + file)
 			quit(1)
 			return

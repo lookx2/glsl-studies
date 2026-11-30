@@ -108,9 +108,12 @@ func run() -> void:
 			break
 		check(ui.selected_resolution == "Low · Quarter resolution", "Wrong resolution after tap")
 		await verify_scroll()
-		if not await verify_menu(ui.study, "02 · Wind-shaped dune sea", study_count):
+		var study_name := "14 · Tropical coral atoll" if window_size.x < window_size.y else "27 · Autumn birch and peat upland"
+		if not await verify_menu(ui.study, study_name, study_count):
 			break
-		check(ui.selected_study == "02 · Wind-shaped dune sea", "Wrong study after tap")
+		check(ui.selected_study == study_name, "Wrong study after tap")
+		var animation := "Water" if window_size.x < window_size.y else "Wind"
+		check(ui.wind.visible and ui.wind.text == animation, "Wrong animation control for " + study_name)
 		if not await verify_menu(ui.view, "Reverse", 3):
 			break
 		check(ui.view_index == 2, "Wrong camera after tap")

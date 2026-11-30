@@ -45,6 +45,30 @@ const COLLECTIONS := {
 		"09 · Deglaciated granite slab and tarn": "res://shaders/terrain/09_granite_tarn.gdshader",
 		"10 · Periglacial tundra": "res://shaders/terrain/10_polygon_tundra.gdshader",
 	},
+	"Terrain · Series II": {
+		"11 · Meteorite impact crater": "res://shaders/terrain/11_impact_crater.gdshader",
+		"12 · Folded sedimentary hogbacks": "res://shaders/terrain/12_folded_hogbacks.gdshader",
+		"13 · Breached cinder cone and lava field": "res://shaders/terrain/13_scoria_breach.gdshader",
+		"14 · Tropical coral atoll": "res://shaders/terrain/14_reef_pass.gdshader",
+		"15 · Evaporite salar": "res://shaders/terrain/15_evaporite_salar.gdshader",
+		"16 · Wind-eroded yardangs": "res://shaders/terrain/16_yardang_corridor.gdshader",
+		"17 · Geothermal sinter terraces": "res://shaders/terrain/17_sinter_steps.gdshader",
+		"18 · Submarine hydrothermal vents": "res://shaders/terrain/18_sulfide_vents.gdshader",
+		"19 · Faulted rift escarpment": "res://shaders/terrain/19_rift_front.gdshader",
+		"20 · Rock-avalanche runout": "res://shaders/terrain/20_avalanche_runout.gdshader",
+	},
+	"Terrain · Series III · Four seasons": {
+		"21 · Spring chalk downs": "res://shaders/terrain/21_chalk_coombes.gdshader",
+		"22 · Spring prairie potholes": "res://shaders/terrain/22_prairie_potholes.gdshader",
+		"23 · Summer coastal redwood ravine": "res://shaders/terrain/23_redwood_ravine.gdshader",
+		"24 · Summer tepui cloud forest": "res://shaders/terrain/24_tepui_cloud_forest.gdshader",
+		"25 · Summer lateritic savanna": "res://shaders/terrain/25_lateritic_savanna.gdshader",
+		"26 · Autumn drumlin country": "res://shaders/terrain/26_autumn_drumlins.gdshader",
+		"27 · Autumn birch and peat upland": "res://shaders/terrain/27_birch_peat_upland.gdshader",
+		"28 · Winter corniced ridge": "res://shaders/terrain/28_corniced_ridge.gdshader",
+		"29 · Winter spruce basin and frozen lake": "res://shaders/terrain/29_spruce_ice_lake.gdshader",
+		"30 · Winter sea-ice pressure ridge": "res://shaders/terrain/30_pressure_ice.gdshader",
+	},
 	"Mechanical": {"Interleaved hinge": "res://shaders/hinge.gdshader"},
 	"Leaves": {"Ginkgo leaf": GINKGO},
 }
@@ -75,8 +99,9 @@ var selected_study: String
 var view_index := 0
 var view_names := TOOL_VIEWS
 var selected_resolution := "High · Full resolution"
-var water_animated := false
-var water_time := 0.0
+var timed_animation := false
+var has_wind := false
+var animation_time := 0.0
 var orbit := Vector2.ZERO
 var active_finger := -1
 var mouse_dragging := false
@@ -193,18 +218,20 @@ func _select_study(label: String) -> void:
 	if next_views != view_names:
 		view_index = 0
 	view_names = next_views
-	view.visible = study_material.shader.get_shader_uniform_list().any(
+	var uniforms := study_material.shader.get_shader_uniform_list()
+	view.visible = uniforms.any(
 		func(parameter: Dictionary) -> bool: return parameter.name == "uView"
 	)
 	if view.visible:
 		_set_view(view_index)
-	water_animated = is_terrain and study_material.shader.get_shader_uniform_list().any(
+	timed_animation = is_terrain and uniforms.any(
 		func(parameter: Dictionary) -> bool: return parameter.name == "uTime"
 	)
-	wind.visible = path == GINKGO or water_animated
-	wind.text = "Water" if water_animated else "Wind"
+	has_wind = uniforms.any(func(parameter: Dictionary) -> bool: return parameter.name == "uWindStrength")
+	wind.visible = has_wind or timed_animation
+	wind.text = "Wind" if has_wind else "Water"
 	wind.set_pressed_no_signal(false)
-	water_time = 0.0
+	animation_time = 0.0
 	_set_orbit(Vector2.ZERO)
 	_resize_preview()
 	_set_wind(wind.visible and wind.button_pressed)
@@ -254,18 +281,18 @@ func _redraw() -> void:
 		render_target.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _set_wind(enabled: bool) -> void:
-	if wind.visible and not water_animated:
+	if has_wind:
 		study_material.set_shader_parameter("uWindStrength", 0.7 if enabled else 0.0)
-	if water_animated:
-		study_material.set_shader_parameter("uTime", water_time)
-	set_process(enabled and water_animated)
+	if timed_animation:
+		study_material.set_shader_parameter("uTime", animation_time)
+	set_process(enabled and timed_animation)
 	render_target.render_target_update_mode = SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_ONCE
 
 func _process(delta: float) -> void:
 	if picker.visible:
 		return
-	water_time += delta
-	study_material.set_shader_parameter("uTime", water_time)
+	animation_time += delta
+	study_material.set_shader_parameter("uTime", animation_time)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:

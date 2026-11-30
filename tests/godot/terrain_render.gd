@@ -81,26 +81,35 @@ func run() -> void:
 		ui._select_study("01 · Terraced terrain")
 		await frame()
 	root.size = Vector2i(720, 390)
-	for label in ui.COLLECTIONS["Terrain · Series I"]:
-		ui._select_study(label)
-		await frame()
-		var a := signature()
-		ui._drag(Vector2(32, 16))
-		await frame()
-		check(signature() != a, "Orbit failed for " + label)
-		if ui.water_animated:
+	for series in ["Terrain · Series I", "Terrain · Series II", "Terrain · Series III · Four seasons"]:
+		check(ui.COLLECTIONS[series].size() == 10, "Incomplete series: " + series)
+		for label in ui.COLLECTIONS[series]:
+			ui._select_study(label)
+			var views := {}
+			for i in 3:
+				ui._set_view(i)
+				await frame()
+				views[signature()] = true
+			check(views.size() == 3, "Camera presets failed for " + label)
 			ui._set_view(0)
 			await frame()
-			var still: PackedByteArray = ui.render_target.get_texture().get_image().get_data()
-			ui.wind.button_pressed = true
-			await create_timer(0.6).timeout
+			var a := signature()
+			ui._drag(Vector2(32, 16))
 			await frame()
-			var animated: Image = ui.render_target.get_texture().get_image()
-			check(ui.water_time > 0. and animated.get_data() != still, "Water animation failed for " + label)
-			ui._open_picker(ui.Menu.STUDIES)
-			check(ui.render_target.render_target_update_mode == SubViewport.UPDATE_DISABLED, "Terrain redraw behind picker")
-			ui._close_picker()
-			check(ui.render_target.render_target_update_mode == SubViewport.UPDATE_ALWAYS, "Water failed to resume")
-			ui.wind.button_pressed = false
+			check(signature() != a, "Orbit failed for " + label)
+			if ui.timed_animation:
+				ui._set_view(0)
+				await frame()
+				var still: PackedByteArray = ui.render_target.get_texture().get_image().get_data()
+				ui.wind.button_pressed = true
+				await create_timer(0.6).timeout
+				await frame()
+				var animated: Image = ui.render_target.get_texture().get_image()
+				check(ui.animation_time > 0. and animated.get_data() != still, "Animation failed for " + label)
+				ui._open_picker(ui.Menu.STUDIES)
+				check(ui.render_target.render_target_update_mode == SubViewport.UPDATE_DISABLED, "Terrain redraw behind picker")
+				ui._close_picker()
+				check(ui.render_target.render_target_update_mode == SubViewport.UPDATE_ALWAYS, "Animation failed to resume")
+				ui.wind.button_pressed = false
 	print("Terrain rendering failures: ", failures)
 	quit(1 if failures else 0)

@@ -27,11 +27,11 @@
 
 ## Running a study
 
-**Godot and Android.** Open the [Godot project](godot/project.godot) in Godot 4.7.2 and press F5. Tap the study name to search or scroll through 28 Sculpt studies, the ten landscapes in Terrain Series I, Interleaved hinge, and Ginkgo leaf. Drag across the preview to turn the view. Flat material samples rotate and tilt, and landscape cameras look around from their selected viewpoints. **Reset** restores that viewpoint. Terrain offers Gallery, Close-up, and Reverse. Sculpt tools 21–28 offer Gallery, Grazing, Cutaway, and Close-up. Use **Wind** on Ginkgo or **Water** on supported landscapes to animate them. Tap **FPS** to show or hide the frame counter. The viewer remembers this setting.
+**Godot and Android.** Open the [Godot project](godot/project.godot) in Godot 4.7.2 and press F5. Tap the study name to search or scroll through 28 Sculpt studies, all 30 landscapes in Terrain Series I–III, Interleaved hinge, and Ginkgo leaf. Drag across the preview to turn the view. Flat material samples rotate and tilt, and landscape cameras look around from their selected viewpoints. **Reset** restores that viewpoint. Terrain offers Gallery, Close-up, and Reverse. Sculpt tools 21–28 offer Gallery, Grazing, Cutaway, and Close-up. Use **Wind** on Ginkgo or the autumn birch upland or **Water** on supported landscapes to animate them. Tap **FPS** to show or hide the frame counter. The viewer remembers this setting.
 
 Tap the resolution button beside the study name to choose **High**, **Mid**, or **Low**. High renders at the full pixel dimensions of the preview. Mid uses half of each dimension and Low uses one quarter. The viewer remembers the choice across launches and adjusts the render target when the phone rotates.
 
-The Godot terrain viewer samples baked elevation and sunlight maps for the ten Series I landscapes. After changing a terrain height function or its default sun, run `godot --path godot --rendering-driver opengl3_es --script ../tools/bake_terrain.gd` from the repository root to regenerate the maps.
+The Godot terrain viewer samples baked elevation and sunlight maps for all three series. After changing a terrain height function or its default sun, run `godot --path godot --rendering-driver opengl3_es --script ../tools/bake_terrain.gd` from the repository root to regenerate the maps.
 
 From the repository root, run `godot --path godot` to launch the viewer. For Android, install the matching Godot export templates, configure the Android SDK and Java paths in Godot's editor settings, then build the ARM64 debug APK with the included Android preset.
 

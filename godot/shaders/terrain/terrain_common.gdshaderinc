@@ -1,4 +1,4 @@
-// Noise functions and fitted ACES transform shared by Terrain Series I.
+// Noise functions and fitted ACES transform shared by the terrain studies.
 // Original credits and licenses are in THIRD_PARTY_NOTICES.txt.
 #include "res://shaders/view_rotation.gdshaderinc"
 
@@ -32,6 +32,31 @@ float n(vec2 p) {
              mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
 }
 
+#ifdef SEASONAL_NOISE
+vec2 hash2(vec2 p) {
+  vec3 a = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973));
+  a += dot(a, a.yzx + 33.33);
+  return fract((a.xx + a.yz) * a.zy);
+}
+
+#ifdef REDWOOD_NOISE
+float fb(vec2 p) {
+  return .52 * n(p) + .26 * n(R * p * 2.03 + 17.1) + .14 * n(p * 4.17 - 8.3) +
+         .08 * n(R * p * 8.41 + 3.7);
+}
+float fb3(vec2 p) {
+  return .58 * n(p) + .28 * n(R * p * 2.07 + 11.4) + .14 * n(p * 4.21 - 5.2);
+}
+#else
+float fb(vec2 p) {
+  return .52 * n(p) + .26 * n(R * p * 2.03 + 17.1) + .14 * n(p * 4.19 - 8.3) +
+         .08 * n(R * p * 8.37 + 3.1);
+}
+float fb3(vec2 p) {
+  return .58 * n(p) + .28 * n(R * p * 2.05 + 11.2) + .14 * n(p * 4.13 - 4.7);
+}
+#endif
+#else
 float fb(vec2 p) {
   return .54 * n(p) + .27 * n(R * p * 2.03 + 17.) + .13 * n(p * 4.19 - 8.) +
          .06 * n(R * p * 8.37);
@@ -40,6 +65,7 @@ float fb(vec2 p) {
 float fb3(vec2 p) {
   return .58 * n(p) + .28 * n(R * p * 2.05 + 13.) + .14 * n(p * 4.13 - 7.);
 }
+#endif
 
 float ridge(vec2 p) { return 1. - abs(2. * fb(p) - 1.); }
 
