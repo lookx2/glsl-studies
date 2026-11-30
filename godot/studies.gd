@@ -385,6 +385,7 @@ enum Menu { STUDIES, VIEWS, RESOLUTION }
 
 var settings := ConfigFile.new()
 var study_material := ShaderMaterial.new()
+var study_paths := {}
 var selected_study: String
 var view_index := 0
 var view_names := TOOL_VIEWS
@@ -411,9 +412,13 @@ var mouse_dragging := false
 var menu := Menu.STUDIES
 
 func _ready() -> void:
+	for collection in COLLECTIONS.values():
+		study_paths.merge(collection)
 	preview.texture = render_target.get_texture()
 	surface.material = study_material
+	%PreviousStudy.pressed.connect(_step_study.bind(-1))
 	study.pressed.connect(_open_picker.bind(Menu.STUDIES))
+	%NextStudy.pressed.connect(_step_study.bind(1))
 	view.pressed.connect(_open_picker.bind(Menu.VIEWS))
 	quality.pressed.connect(_open_picker.bind(Menu.RESOLUTION))
 	picker.chosen.connect(_choose)
@@ -432,7 +437,7 @@ func _ready() -> void:
 	_set_fps_visible(fps_toggle.button_pressed)
 	fps_toggle.toggled.connect(_toggle_fps)
 	quality.text = selected_resolution.get_slice(" · ", 0) + " res  ▾"
-	_select_study(SCULPT.keys()[0])
+	_select_study(study_paths.keys()[0])
 
 func _toggle_fps(enabled: bool) -> void:
 	settings.set_value("display", "show_fps", enabled)
@@ -516,12 +521,13 @@ func _set_view(index: int) -> void:
 		study_material.set_shader_parameter("uView", index)
 		_set_orbit(Vector2.ZERO)
 
+func _step_study(direction: int) -> void:
+	var labels := study_paths.keys()
+	var index := wrapi(labels.find(selected_study) + direction, 0, labels.size())
+	_select_study(labels[index])
+
 func _select_study(label: String) -> void:
-	var path: String
-	for group in COLLECTIONS.values():
-		if group.has(label):
-			path = group[label]
-			break
+	var path: String = study_paths[label]
 	selected_study = label
 	study.text = "%s  ▾" % label
 	study_material.shader = load(path)
@@ -639,7 +645,7 @@ func _set_orbit(value: Vector2) -> void:
 	_redraw()
 
 func _resize_preview() -> void:
-	controls.vertical = size.x < 520.0
+	controls.vertical = size.x < 624.0
 	if preview.size.x < 1.0 or preview.size.y < 1.0:
 		return
 	# The root fills the window in logical canvas units. Its client size is

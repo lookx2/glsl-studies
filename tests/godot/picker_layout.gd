@@ -87,6 +87,29 @@ func verify_menu(opener: Button, choice: String, expected_count: int) -> bool:
 				"Row tap failed: " + choice)
 	return check(false, "Missing choice: " + choice)
 
+func verify_study_arrows(labels: Array) -> void:
+	var previous: Button = ui.get_node("%PreviousStudy")
+	var next: Button = ui.get_node("%NextStudy")
+	for button in [previous, next]:
+		check(ui.get_global_rect().encloses(button.get_global_rect()) and button.size.x >= 48,
+				"Study arrow is clipped or too narrow")
+	var picked: String = ui.selected_study
+	await tap(next)
+	check(ui.selected_study == labels[labels.find(picked) + 1] and not ui.picker.visible,
+			"Next did not advance from the picker selection")
+	await tap(previous)
+	check(ui.selected_study == picked, "Previous did not return to the picked study")
+	ui._select_study(labels.front())
+	await tap(previous)
+	check(ui.selected_study == labels.back(), "Previous did not wrap to the last study")
+	check(ui.study_material.shader.resource_path == ui.COLLECTIONS.values().back()[labels.back()],
+			"Previous changed the title without loading the shader")
+	await tap(next)
+	check(ui.selected_study == labels.front(), "Next did not wrap to the first study")
+	ui._select_study(ui.SCULPT.keys().back())
+	await tap(next)
+	check(ui.selected_study == ui.COLLECTIONS.values()[1].keys().front(), "Next did not cross collections")
+
 func run() -> void:
 	Input.emulate_touch_from_mouse = true
 	root.size = Vector2i(945, 2048)
@@ -98,9 +121,9 @@ func run() -> void:
 		await tap(ui.fps_toggle)
 	await tap(ui.fps_toggle)
 	check(ui.fps_label.is_visible_in_tree() and ui.fps_label.text.ends_with(" FPS"), "FPS counter is hidden")
-	var study_count := 0
+	var labels := []
 	for collection in ui.COLLECTIONS.values():
-		study_count += collection.size()
+		labels.append_array(collection.keys())
 	for window_size in [Vector2i(945, 2048), Vector2i(2048, 945)]:
 		root.size = window_size
 		await settle()
@@ -109,7 +132,7 @@ func run() -> void:
 		check(ui.selected_resolution == "Low · Quarter resolution", "Wrong resolution after tap")
 		await verify_scroll()
 		var study_name := "14 · Tropical coral atoll" if window_size.x < window_size.y else "27 · Autumn birch and peat upland"
-		if not await verify_menu(ui.study, study_name, study_count):
+		if not await verify_menu(ui.study, study_name, labels.size()):
 			break
 		check(ui.selected_study == study_name, "Wrong study after tap")
 		var animation := "Water" if window_size.x < window_size.y else "Wind"
@@ -117,7 +140,8 @@ func run() -> void:
 		if not await verify_menu(ui.view, "Reverse", 3):
 			break
 		check(ui.view_index == 2, "Wrong camera after tap")
-		print("PASS study, resolution, and camera pickers at ", window_size)
+		await verify_study_arrows(labels)
+		print("PASS study arrows and pickers at ", window_size)
 	reload_current_scene()
 	await scene_changed
 	ui = current_scene
