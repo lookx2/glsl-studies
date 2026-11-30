@@ -1,0 +1,79 @@
+# Run against exported resources to catch layout differences introduced by scene packing:
+# godot --headless --main-pack <exported-project.pck> --script tests/godot/picker_layout.gd
+extends SceneTree
+
+var ui: Control
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func settle() -> void:
+	for i in range(4):
+		await process_frame
+
+func check(condition: bool, message: String) -> bool:
+	if not condition:
+		failures += 1
+		push_error(message)
+	return condition
+
+func tap(control: Control) -> void:
+	var position := control.get_global_rect().get_center() * Vector2(root.size) / ui.size
+	for pressed in [true, false]:
+		var event := InputEventScreenTouch.new()
+		event.position = position
+		event.pressed = pressed
+		event.window_id = root.get_window_id()
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		await process_frame
+	await settle()
+
+func verify_menu(opener: Button, choice: String, expected_count: int) -> bool:
+	await tap(opener)
+	var picker: Control = ui.picker
+	if not check(picker.is_visible_in_tree(), "Tap failed to open " + opener.text):
+		return false
+	var scroll: ScrollContainer = picker.scroll
+	var buttons: Array = picker.rows.get_children().filter(func(child): return child is Button)
+	check(buttons.size() == expected_count, "Unexpected option count in " + opener.text)
+	if not check(picker.get_global_rect().is_equal_approx(ui.get_global_rect())
+			and scroll.size.y >= 52.0, "Picker list collapsed in " + opener.text):
+		return false
+	for button: Button in buttons:
+		if button.text != choice:
+			continue
+		scroll.ensure_control_visible(button)
+		await settle()
+		if not check(scroll.get_global_rect().has_point(button.get_global_rect().get_center()),
+				"Row is outside the list: " + choice):
+			return false
+		await tap(button)
+		return check(not picker.visible and opener.text.begins_with(choice.get_slice(" · ", 0)),
+				"Row tap failed: " + choice)
+	return check(false, "Missing choice: " + choice)
+
+func run() -> void:
+	root.size = Vector2i(945, 2048)
+	change_scene_to_file("res://studies.tscn")
+	await scene_changed
+	ui = current_scene
+	await settle()
+	var study_count := 0
+	for collection in ui.COLLECTIONS.values():
+		study_count += collection.size()
+	for window_size in [Vector2i(945, 2048), Vector2i(2048, 945)]:
+		root.size = window_size
+		await settle()
+		if not await verify_menu(ui.quality, "Low · Quarter resolution", 3):
+			break
+		check(ui.selected_resolution == "Low · Quarter resolution", "Wrong resolution after tap")
+		if not await verify_menu(ui.study, "02 · Wind-shaped dune sea", study_count):
+			break
+		check(ui.selected_study == "02 · Wind-shaped dune sea", "Wrong study after tap")
+		if not await verify_menu(ui.view, "Reverse", 3):
+			break
+		check(ui.view_index == 2, "Wrong camera after tap")
+		print("PASS study, resolution, and camera pickers at ", window_size)
+	quit(1 if failures else 0)

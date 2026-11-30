@@ -10,6 +10,8 @@ var groups: Dictionary
 var current: String
 
 func _ready() -> void:
+	# The exported scene can omit the root anchors on this nested instance.
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	%Close.pressed.connect(dismissed.emit)
 	search.text_changed.connect(_populate)
 
