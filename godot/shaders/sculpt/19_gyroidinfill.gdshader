@@ -18,8 +18,8 @@ float cutPrint(vec3 p, GyroidInfillSpec s) {
 }
 
 void fragment() {
-    vec2 uv = sampleChart(UV);
-    vec3 ray = normalize(vec3(-.60, -.44, -.85));
+    vec2 uv = screenChart(UV);
+    vec3 ray = -normalize(orbitEye(vec3(.60, .44, .85), -1.5));
     vec3 right = normalize(cross(ray, vec3(0., 1., 0.)));
     vec3 up = cross(right, ray);
     vec3 origin = vec3(0., .37, 0.) - 1.5*ray + .73*(uv.x*right + uv.y*up);

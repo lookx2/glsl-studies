@@ -7,8 +7,8 @@ render_mode unshaded;
 #include "surface.gdshaderinc"
 
 void fragment() {
-    vec2 uv = sampleChart(UV);
-    vec3 eye = vec3(1.8,1.35,2.6);
+    vec2 uv = screenChart(UV);
+    vec3 eye = orbitEye(vec3(1.8,1.35,2.6), -1.5);
     vec3 view = normalize(-eye), right = normalize(cross(view,vec3(0.,1.,0.)));
     vec3 up = cross(right,view);
     vec3 origin = eye + (right*uv.x + up*uv.y)*1.23;

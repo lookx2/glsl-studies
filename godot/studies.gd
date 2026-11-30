@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends Control
 
 const SCULPT := {
 	"01 · Terraced terrain": "res://shaders/sculpt/01_terrace.gdshader",
@@ -31,66 +31,219 @@ const SCULPT := {
 	"28 · Directional scallop gouge": "res://shaders/sculpt/28_scallop_gouge.gdshader",
 }
 const GINKGO := "res://shaders/ginkgo.gdshader"
-const MAX_RENDER_EDGE := 480.0
+const COLLECTIONS := {
+	"Sculpt": SCULPT,
+	"Terrain · Series I": {
+		"01 · Glaciated alpine valley": "res://shaders/terrain/01_glacial_trough.gdshader",
+		"02 · Wind-shaped dune sea": "res://shaders/terrain/02_dune_sea.gdshader",
+		"03 · Layered sandstone canyon": "res://shaders/terrain/03_bedded_canyon.gdshader",
+		"04 · Clay badlands": "res://shaders/terrain/04_clay_badlands.gdshader",
+		"05 · Volcanic basalt coast": "res://shaders/terrain/05_basalt_headland.gdshader",
+		"06 · Tropical tower karst": "res://shaders/terrain/06_tower_karst.gdshader",
+		"07 · Braided glacial outwash": "res://shaders/terrain/07_braided_outwash.gdshader",
+		"08 · Tidal salt marsh": "res://shaders/terrain/08_tidal_marsh.gdshader",
+		"09 · Deglaciated granite slab and tarn": "res://shaders/terrain/09_granite_tarn.gdshader",
+		"10 · Periglacial tundra": "res://shaders/terrain/10_polygon_tundra.gdshader",
+	},
+	"Mechanical": {"Interleaved hinge": "res://shaders/hinge.gdshader"},
+	"Leaves": {"Ginkgo leaf": GINKGO},
+}
+const TOOL_VIEWS := ["Gallery", "Grazing", "Cutaway", "Close-up"]
+const TERRAIN_VIEWS := ["Gallery", "Close-up", "Reverse"]
+const RESOLUTIONS := {"High · Full resolution": 1.0, "Mid · Half resolution": 0.5, "Low · Quarter resolution": 0.25}
+const SETTINGS_PATH := "user://viewer.cfg"
+enum Menu { STUDIES, VIEWS, RESOLUTION }
 
-@onready var preview: TextureRect = $Preview
-@onready var render_target: SubViewport = $Preview/Viewport
-@onready var surface: ColorRect = $Preview/Viewport/Surface
-@onready var study: OptionButton = $Panel/Controls/Study
-@onready var wind: CheckButton = $Panel/Controls/Wind
-@onready var view: OptionButton = $Panel/Controls/View
+@onready var viewer: VBoxContainer = $Viewer
+@onready var controls: BoxContainer = $Viewer/Panel/Controls
+@onready var preview: TextureRect = %Preview
+@onready var render_target: SubViewport = %Viewport
+@onready var surface: ColorRect = %Surface
+@onready var study: Button = %Study
+@onready var wind: CheckButton = %Wind
+@onready var view: Button = %View
+@onready var reset: Button = %Reset
+@onready var quality: Button = %Quality
+@onready var picker = $Picker
 
 var study_material := ShaderMaterial.new()
+var selected_study: String
+var view_index := 0
+var view_names := TOOL_VIEWS
+var selected_resolution := "High · Full resolution"
+var water_animated := false
+var water_time := 0.0
+var orbit := Vector2.ZERO
+var active_finger := -1
+var mouse_dragging := false
+var menu := Menu.STUDIES
 
 func _ready() -> void:
 	preview.texture = render_target.get_texture()
 	surface.material = study_material
-	study.add_separator("Sculpt")
-	for label in SCULPT:
-		_add_study(label, SCULPT[label])
-	study.add_separator("Mechanical and leaves")
-	_add_study("Interleaved hinge", "res://shaders/hinge.gdshader")
-	_add_study("Ginkgo leaf", GINKGO)
-	for label in ["Gallery", "Grazing", "Cutaway", "Close-up"]:
-		view.add_item(label)
-	view.item_selected.connect(_set_view)
-	study.item_selected.connect(_select_study)
+	study.pressed.connect(_open_picker.bind(Menu.STUDIES))
+	view.pressed.connect(_open_picker.bind(Menu.VIEWS))
+	quality.pressed.connect(_open_picker.bind(Menu.RESOLUTION))
+	picker.chosen.connect(_choose)
+	picker.dismissed.connect(_close_picker)
+	reset.pressed.connect(_set_orbit.bind(Vector2.ZERO))
 	wind.toggled.connect(_set_wind)
+	preview.gui_input.connect(_on_preview_input)
 	preview.resized.connect(_resize_preview)
-	study.select(1)
-	_select_study(study.selected)
+	get_window().size_changed.connect(_resize_preview.call_deferred)
+	var settings := ConfigFile.new()
+	if settings.load(SETTINGS_PATH) == OK:
+		var saved = settings.get_value("display", "resolution", selected_resolution)
+		if saved in RESOLUTIONS:
+			selected_resolution = saved
+	quality.text = selected_resolution.get_slice(" · ", 0) + " res  ▾"
+	_select_study(SCULPT.keys()[0])
 
-func _add_study(label: String, path: String) -> void:
-	study.add_item(label)
-	study.set_item_metadata(study.item_count - 1, path)
+func _open_picker(which: Menu) -> void:
+	active_finger = -1
+	mouse_dragging = false
+	menu = which
+	viewer.hide()
+	if menu == Menu.VIEWS:
+		picker.open("Camera view", {"": view_names}, view_names[view_index], false)
+	elif menu == Menu.RESOLUTION:
+		picker.open("Render resolution", {"": RESOLUTIONS.keys()}, selected_resolution, false)
+	else:
+		var groups := {}
+		for group in COLLECTIONS:
+			groups[group] = COLLECTIONS[group].keys()
+		picker.open("Choose a study", groups, selected_study, true)
+
+func _close_picker() -> void:
+	picker.hide()
+	viewer.show()
+	if menu == Menu.VIEWS:
+		view.grab_focus()
+	elif menu == Menu.RESOLUTION:
+		quality.grab_focus()
+	else:
+		study.grab_focus()
+	_resize_preview()
+
+func _choose(label: String) -> void:
+	_close_picker()
+	if menu == Menu.VIEWS:
+		_set_view(view_names.find(label))
+	elif menu == Menu.RESOLUTION:
+		selected_resolution = label
+		quality.text = label.get_slice(" · ", 0) + " res  ▾"
+		var settings := ConfigFile.new()
+		settings.set_value("display", "resolution", label)
+		settings.save(SETTINGS_PATH)
+		_resize_preview()
+	else:
+		_select_study(label)
 
 func _set_view(index: int) -> void:
+	view_index = index
+	view.text = "%s  ▾" % view_names[index]
 	study_material.set_shader_parameter("uView", index)
-	render_target.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_set_orbit(Vector2.ZERO)
 
-func _select_study(index: int) -> void:
-	var path: String = study.get_item_metadata(index)
-	var is_ginkgo := path == GINKGO
+func _select_study(label: String) -> void:
+	var path: String
+	for group in COLLECTIONS.values():
+		if group.has(label):
+			path = group[label]
+			break
+	selected_study = label
+	study.text = "%s  ▾" % label
 	study_material.shader = load(path)
+	var is_terrain := path.begins_with("res://shaders/terrain/")
+	var next_views := TERRAIN_VIEWS if is_terrain else TOOL_VIEWS
+	if next_views != view_names:
+		view_index = 0
+	view_names = next_views
 	view.visible = study_material.shader.get_shader_uniform_list().any(
 		func(parameter: Dictionary) -> bool: return parameter.name == "uView"
 	)
 	if view.visible:
-		_set_view(view.selected)
-	wind.visible = is_ginkgo
+		_set_view(view_index)
+	water_animated = is_terrain and study_material.shader.get_shader_uniform_list().any(
+		func(parameter: Dictionary) -> bool: return parameter.name == "uTime"
+	)
+	wind.visible = path == GINKGO or water_animated
+	wind.text = "Water" if water_animated else "Wind"
+	wind.set_pressed_no_signal(false)
+	water_time = 0.0
+	_set_orbit(Vector2.ZERO)
 	_resize_preview()
-	_set_wind(is_ginkgo and wind.button_pressed)
+	_set_wind(wind.visible and wind.button_pressed)
+
+func _on_preview_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed and active_finger == -1:
+			active_finger = event.index
+		elif not event.pressed and active_finger == event.index:
+			active_finger = -1
+	elif event is InputEventScreenDrag:
+		if event.index == active_finger:
+			_drag(event.relative)
+	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			mouse_dragging = event.pressed
+	elif event is InputEventMouseMotion and mouse_dragging and event.device != InputEvent.DEVICE_ID_EMULATION:
+		if event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			_drag(event.relative)
+		else:
+			mouse_dragging = false
+
+func _drag(delta: Vector2) -> void:
+	var sensitivity := PI / maxf(1.0, minf(preview.size.x, preview.size.y))
+	_set_orbit(orbit + Vector2(-delta.x, delta.y) * sensitivity)
+
+func _set_orbit(value: Vector2) -> void:
+	orbit = Vector2(wrapf(value.x, -PI, PI), clampf(value.y, -1.25, 1.25))
+	study_material.set_shader_parameter("uOrbit", orbit)
+	reset.disabled = orbit.is_zero_approx()
+	_redraw()
 
 func _resize_preview() -> void:
+	controls.vertical = size.x < 520.0
 	if preview.size.x < 1.0 or preview.size.y < 1.0:
 		return
-	var scale_factor := minf(1.0, MAX_RENDER_EDGE / maxf(preview.size.x, preview.size.y))
-	render_target.size = Vector2i((preview.size * scale_factor).round()).max(Vector2i.ONE)
+	# The root fills the window in logical canvas units. Its client size is
+	# the drawable pixel size, including the stretch applied on high-DPI phones.
+	var scale_to_screen := Vector2(get_window().size) / size.max(Vector2.ONE)
+	var pixels := preview.size * scale_to_screen * float(RESOLUTIONS[selected_resolution])
+	render_target.size = Vector2i(pixels.round()).max(Vector2i(2, 2))
 	study_material.set_shader_parameter("uResolution", Vector2(render_target.size))
+	_redraw()
+
+func _redraw() -> void:
 	if render_target.render_target_update_mode != SubViewport.UPDATE_ALWAYS:
 		render_target.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _set_wind(enabled: bool) -> void:
-	if wind.visible:
+	if wind.visible and not water_animated:
 		study_material.set_shader_parameter("uWindStrength", 0.7 if enabled else 0.0)
+	if water_animated:
+		study_material.set_shader_parameter("uTime", water_time)
+	set_process(enabled and water_animated)
 	render_target.render_target_update_mode = SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_ONCE
+
+func _process(delta: float) -> void:
+	if picker.visible:
+		return
+	water_time += delta
+	study_material.set_shader_parameter("uTime", water_time)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		active_finger = -1
+		mouse_dragging = false
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if is_instance_valid(picker) and picker.visible:
+			_close_picker()
+		else:
+			get_tree().quit()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if picker.visible and event.is_action_pressed("ui_cancel"):
+		_close_picker()
+		get_viewport().set_input_as_handled()

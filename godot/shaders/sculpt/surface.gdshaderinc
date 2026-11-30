@@ -1,9 +1,18 @@
 // Front-facing material samples use height in the same units as the chart.
 // Screen-space derivatives give the relief normal in a single operator evaluation.
+#include "res://shaders/view_rotation.gdshaderinc"
+
 uniform vec2 uResolution = vec2(320.0, 240.0);
 
-vec2 sampleChart(vec2 uv) {
+vec2 screenChart(vec2 uv) {
     return (vec2(uv.x, 1.0 - uv.y) - 0.5) * uResolution / min(uResolution.x, uResolution.y) * 2.0;
+}
+
+// Project an orthographic ray onto a planar specimen rotated about its center.
+vec2 sampleChart(vec2 uv) {
+    vec2 p = screenChart(uv);
+    p.y /= cos(uOrbit.y);
+    return rot2(uOrbit.x) * p;
 }
 
 vec3 studioColor(vec3 normal, vec3 pigment, float gloss) {

@@ -1,5 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
+#include "res://shaders/view_rotation.gdshaderinc"
+
 // Credits: https://github.com/gokayfem/glsl-studies/blob/main/credit.md#shader-leaves-lib-01-ginkgo
 // Hash functions adapted from David Hoskins, Hash without Sine (MIT).
 // Filmic curve by Krzysztof Narkowicz (CC0 or MIT).
@@ -591,6 +593,7 @@ void fragment() {
     // Allow room for the moving lobes throughout the gust.
     float fov = (uCamFov > 1.0) ? uCamFov : 40.0 + 6.0 * clamp(uWindStrength, 0., 1.);
 
+    camPos = camTar + orbitEye(camPos - camTar, -1.52);
     vec3 ww = normalize(camTar - camPos);
     vec3 up = abs(ww.y) > 0.98 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
     vec3 uu = normalize(cross(ww, up));

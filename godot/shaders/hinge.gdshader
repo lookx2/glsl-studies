@@ -1,5 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
+#include "res://shaders/view_rotation.gdshaderinc"
+
 // Hash adapted from David Hoskins, Hash without Sine. See THIRD_PARTY_NOTICES.md.
 // Credits: https://github.com/gokayfem/glsl-studies/blob/main/credit.md#shader-mechanical-lib-11-interleaved-hinge-knuckles
 // Five-knuckle butt hinge | unseated wood screw and drawn steel pin.
@@ -189,7 +191,7 @@ vec3 studio(vec3 r,float rough){
     return env;
 }
 vec3 renderSample(vec2 screen){
-    vec3 eye=normalize(vec3(2.3,5.6,6.9)),right=normalize(cross(vec3(0,1,0),eye)),up=cross(eye,right);
+    vec3 eye=normalize(orbitEye(vec3(2.3,5.6,6.9), .05)),right=normalize(cross(vec3(0,1,0),eye)),up=cross(eye,right);
     vec3 film=clamp(uResolution.y/max(1.,uResolution.x),.85,1.)*1.80*(screen.x*right+screen.y*up);
     vec3 ro=vec3(0.,.48,.06)+eye*9.+film;
     vec3 rd=normalize(-eye+film*.019);

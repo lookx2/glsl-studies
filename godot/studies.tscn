@@ -2,52 +2,89 @@
 
 [ext_resource type="Script" path="res://studies.gd" id="1"]
 
-[node name="Studies" type="VBoxContainer"]
+[ext_resource type="PackedScene" path="res://picker.tscn" id="2"]
+
+[node name="Studies" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Viewer" type="VBoxContainer" parent="."]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
-script = ExtResource("1")
 
-[node name="Preview" type="TextureRect" parent="."]
+[node name="Preview" type="TextureRect" parent="Viewer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 6
 expand_mode = 1
 stretch_mode = 0
 
-[node name="Viewport" type="SubViewport" parent="Preview"]
+[node name="Viewport" type="SubViewport" parent="Viewer/Preview"]
+unique_name_in_owner = true
 disable_3d = true
 render_target_update_mode = 0
 
-[node name="Surface" type="ColorRect" parent="Preview/Viewport"]
+[node name="Surface" type="ColorRect" parent="Viewer/Preview/Viewport"]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="Viewer"]
 layout_mode = 2
 
-[node name="Controls" type="HBoxContainer" parent="Panel"]
+[node name="Controls" type="BoxContainer" parent="Viewer/Panel"]
 layout_mode = 2
 
-[node name="Study" type="OptionButton" parent="Panel/Controls"]
+[node name="Selection" type="HBoxContainer" parent="Viewer/Panel/Controls"]
+size_flags_horizontal = 3
+
+[node name="Study" type="Button" parent="Viewer/Panel/Controls/Selection"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 48)
-fit_to_longest_item = false
+custom_minimum_size = Vector2(0, 52)
+clip_text = true
 text_overrun_behavior = 3
 
-[node name="View" type="OptionButton" parent="Panel/Controls"]
+[node name="Quality" type="Button" parent="Viewer/Panel/Controls/Selection"]
+unique_name_in_owner = true
+tooltip_text = "Render resolution"
+custom_minimum_size = Vector2(60, 52)
+
+[node name="Actions" type="HBoxContainer" parent="Viewer/Panel/Controls"]
+alignment = 2
+
+[node name="View" type="Button" parent="Viewer/Panel/Controls/Actions"]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 52)
 
-[node name="Wind" type="CheckButton" parent="Panel/Controls"]
+[node name="Wind" type="CheckButton" parent="Viewer/Panel/Controls/Actions"]
+unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 52)
 text = "Wind"
+
+[node name="Reset" type="Button" parent="Viewer/Panel/Controls/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 52)
+tooltip_text = "Reset rotation"
+text = "Reset"
+
+[node name="Picker" parent="." instance=ExtResource("2")]
+visible = false

@@ -6,10 +6,10 @@ render_mode unshaded;
 #include "surface.gdshaderinc"
 
 void fragment() {
-    vec2 uv = sampleChart(UV);
+    vec2 uv = screenChart(UV);
     vec2 p = uv * vec2(1.30,1.06);
     float z = sqrt(max(.0001,1.-dot(p,p)));
-    vec3 n = normalize(vec3(p,z));
+    vec3 n = specimenPoint(normalize(vec3(p,z)));
     vec3 flow = normalize(cross(vec3(.2,1.,.15),n));
     ClayStrips r = clayStrips(n*8.,flow,n,clayStripsSpec());
     vec3 clay = vec3(.73,.55,.41)*(.84+.16*r.id);

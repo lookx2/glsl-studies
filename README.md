@@ -27,7 +27,9 @@
 
 ## Running a study
 
-**Godot and Android.** Open the [Godot project](godot/project.godot) in Godot 4.7.2 and run the main scene (F6 with the scene open, or F5 from the project). The viewer opens on Terraced terrain and includes all 28 Sculpt studies, Interleaved hinge, and Ginkgo leaf. Choose a study from the menu. Sculpt 21–28 also offer gallery, grazing, cutaway, and close-up views. Select Ginkgo and enable **Wind** to animate it. The viewer supports portrait and landscape layouts and caps the shader render target at 480 pixels on its longest edge.
+**Godot and Android.** Open the [Godot project](godot/project.godot) in Godot 4.7.2 and press F5. Tap the study name to search or scroll through 28 Sculpt studies, the ten landscapes in Terrain Series I, Interleaved hinge, and Ginkgo leaf. Drag across the preview to turn the view. Flat material samples rotate and tilt, and landscape cameras look around from their selected viewpoints. **Reset** restores that viewpoint. Terrain offers Gallery, Close-up, and Reverse. Sculpt tools 21–28 offer Gallery, Grazing, Cutaway, and Close-up. Use **Wind** on Ginkgo or **Water** on supported landscapes to animate them.
+
+Tap the resolution button beside the study name to choose **High**, **Mid**, or **Low**. High renders at the full pixel dimensions of the preview. Mid uses half of each dimension and Low uses one quarter. The viewer remembers the choice across launches and adjusts the render target when the phone rotates.
 
 From the repository root, run `godot --path godot` to launch the viewer. For Android, install the matching Godot export templates, configure the Android SDK and Java paths in Godot's editor settings, then build the ARM64 debug APK with the included Android preset.
 

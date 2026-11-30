@@ -12,6 +12,8 @@
 #include "lib/27_pinch_crease.gdshaderinc"
 #include "lib/28_scallop_gouge.gdshaderinc"
 
+#include "res://shaders/view_rotation.gdshaderinc"
+
 uniform vec2 uResolution = vec2(320.0, 240.0);
 uniform int uView;           // 0 hero, 1 grazing, 2 cutaway, 3 close-up
 uniform float uLightAzimuth; // radians around the vertical axis
@@ -360,6 +362,7 @@ void fragment() {
         target.y += .10;
         camera = target + .58 * (camera - target);
     }
+    camera = target + orbitEye(camera - target, .06);
     vec3 f = normalize(target - camera), right = normalize(cross(f, vec3(0, 1, 0))),
          up = cross(right, f);
     vec3 dir = normalize(f + (.318 * uv.x) * right + (.318 * uv.y) * up);
