@@ -39,7 +39,6 @@ float network(vec2 p) {
   return d;
 }
 
-#ifdef BAKE_TERRAIN
 float proceduralHeight(vec2 p) {
   float d = network(p);
   float divide = 10.5 + 14. * fb(p * .034);
@@ -47,7 +46,6 @@ float proceduralHeight(vec2 p) {
          divide * (1. - exp(-d / divide)) + .22 * fb(p * .82) +
          band(.4, 5., d) * 1.25 * ridge(p * .19);
 }
-#endif
 
 #include "heightfield.gdshaderinc"
 
@@ -116,8 +114,8 @@ void fragment() {
     eye = uEye;
     look = uTarget;
   } else {
-    eye.y += height(eye.xz);
-    look.y += height(look.xz);
+    eye.y += proceduralHeight(eye.xz);
+    look.y += proceduralHeight(look.xz);
   }
   vec3 f = normalize(orbitEye(look - eye, -1.52)),
        right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
@@ -135,11 +133,11 @@ void fragment() {
   if (hit) {
     vec3 p = eye + t * v;
     vec2 q = p.xz;
-    float ground = height(q);
+    float ground = proceduralHeight(q);
     float footprint = max(.0001, t / uResolution.y);
     float e = max(UNIT * .0012, footprint * .72);
     vec2 dx = vec2(e, 0.);
-    float hx = height(q + dx) - height(q - dx), hz = height(q + dx.yx) - height(q - dx.yx);
+    float hx = proceduralHeight(q + dx) - proceduralHeight(q - dx), hz = proceduralHeight(q + dx.yx) - proceduralHeight(q - dx.yx);
     vec3 normal = normalize(vec3(-hx, 2. * e, -hz));
     vec3 albedo = material(vec3(q.x, ground, q.y), normal, footprint);
     float grain = fb(q / (UNIT * .027));

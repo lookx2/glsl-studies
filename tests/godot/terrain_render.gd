@@ -53,6 +53,31 @@ func check_valley_skyline() -> void:
 		check(holes == 0, "%d sky pixels inside the valley ridge at yaw %.2f" % [holes, yaw])
 	ui.study_material.set_shader_parameter("uDebug", 0)
 
+# A tight crop of the untouched GLSL, rendered with its Gallery camera at
+# 480 x 900. The old bilinear normals produced alternating teeth along this edge.
+func check_ice_edge() -> void:
+	ui._select_study("30 · Winter sea-ice pressure ridge")
+	ui._set_view(0)
+	ui.render_target.size = Vector2i(480, 900)
+	ui.study_material.set_shader_parameter("uResolution", Vector2(480, 900))
+	await frame()
+	var frame_image: Image = ui.render_target.get_texture().get_image()
+	var edge := frame_image.get_region(Rect2i(40, 530, 400, 58))
+	var path: String = get_script().resource_path.get_base_dir().path_join("reference/pressure_ice_edge.png")
+	var reference := Image.load_from_file(path)
+	if not reference:
+		check(false, "Missing ice edge reference")
+		return
+	edge.convert(Image.FORMAT_RGB8)
+	reference.convert(Image.FORMAT_RGB8)
+	var actual := edge.get_data()
+	var expected := reference.get_data()
+	var difference := 0
+	for i in actual.size():
+		difference += absi(actual[i] - expected[i])
+	var error := float(difference) / actual.size()
+	check(error < 2.5, "Sea-ice edge differs from the original by %.2f / 255" % error)
+
 func run() -> void:
 	root.size = Vector2i(945, 2048)
 	change_scene_to_file("res://studies.tscn")
@@ -111,5 +136,6 @@ func run() -> void:
 				ui._close_picker()
 				check(ui.render_target.render_target_update_mode == SubViewport.UPDATE_ALWAYS, "Animation failed to resume")
 				ui.wind.button_pressed = false
+	await check_ice_edge()
 	print("Terrain rendering failures: ", failures)
 	quit(1 if failures else 0)

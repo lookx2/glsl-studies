@@ -44,7 +44,6 @@ float rubble(vec2 p) {
 
 float snow(vec2 p) { return fb(p * vec2(.24, .062)); }
 
-#ifdef BAKE_TERRAIN
 float proceduralHeight(vec2 p) {
   float dx = p.x - line(p.y);
   float ridgeMask = exp(-sq(dx / (2.4 + 5.2 * n(p * .092))));
@@ -56,6 +55,8 @@ float proceduralHeight(vec2 p) {
                  ridgeMask *
                      (.32 + 1.18 * rubble(p) + .72 * rubble(R * p * 1.73 + 3.) + 1.15 * n(p * .28)));
 }
+#ifndef BAKE_TERRAIN
+#define TERRAIN_DETAIL_SHADOW
 #endif
 #include "heightfield.gdshaderinc"
 
@@ -94,6 +95,7 @@ vec3 sky(vec3 v, vec3 sun) {
 }
 
 #include "terrain_trace.gdshaderinc"
+#include "surface_detail.gdshaderinc"
 
 void fragment() {
   vec3 eye = EYE, look = LOOK;
@@ -109,8 +111,8 @@ void fragment() {
     eye = uEye;
     look = uTarget;
   } else {
-    eye.y += height(eye.xz);
-    look.y += height(look.xz);
+    eye.y += proceduralHeight(eye.xz);
+    look.y += proceduralHeight(look.xz);
   }
   vec3 f = normalize(orbitEye(look - eye, -1.52)),
        right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
@@ -131,13 +133,17 @@ void fragment() {
 
   vec3 color = hit ? vec3(0.) : sky(v, sun);
   if (hit) {
+    t = refineSurfaceHit(eye, v, t);
     vec3 p = eye + t * v;
     vec2 q = p.xz;
-    float ground = height(q);
+    float ground = p.y;
     float footprint = max(.0001, t / uResolution.y);
     float e = max(UNIT * .0012, footprint * .72);
     vec2 dx = vec2(e, 0.);
-    float hx = height(q + dx) - height(q - dx), hz = height(q + dx.yx) - height(q - dx.yx);
+    // The packed ridge has much steeper faces than one height-map cell.
+    // Shade those faces from the original continuous surface.
+    float hx = proceduralHeight(q + dx) - proceduralHeight(q - dx);
+    float hz = proceduralHeight(q + dx.yx) - proceduralHeight(q - dx.yx);
     vec3 normal = normalize(vec3(-hx, 2. * e, -hz));
     vec3 albedo = material(vec3(q.x, ground, q.y), normal, footprint);
 
@@ -150,7 +156,7 @@ void fragment() {
         fade * .22 * vec3(n(b + .1) - n(b - .1), 0., n(b + vec2(.1, -.1)) - n(b - vec2(.1, -.1))));
     albedo *= .89 + .18 * grain + .09 * (n(b * 6.) - .5) * (1. - band(.03, .18, footprint / bumpScale));
 
-    float vis = terrainShadow(p, sun);
+    float vis = detailedShadow(p, sun, t, normal.y);
 
     float nd = max(dot(normal, sun), 0.);
     vec3 illum = skyAmb * (.44 + .56 * normal.y) + bounceCol * (.5 - .5 * normal.y) + sunCol * nd * vis;

@@ -33,7 +33,12 @@ float traceShadow(vec3 p, vec3 sun) {
   float vis = 1., reach = UNIT * .015;
   for (int i = 0; i < 64; i++) {
     vec3 a = p + reach * sun;
+#ifdef TERRAIN_DETAIL_SHADOW
+    // A ray leaving a steep face starts below the size of a map cell.
+    float gap = a.y - (reach < UNIT / 3.0 ? proceduralHeight(a.xz) : height(a.xz));
+#else
     float gap = a.y - height(a.xz);
+#endif
     vis = min(vis, sat(.5 + gap / (UNIT * .003 + reach * .055)));
     if (vis < .001)
       break;

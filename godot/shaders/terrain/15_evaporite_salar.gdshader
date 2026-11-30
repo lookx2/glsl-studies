@@ -33,7 +33,6 @@ float mountains(vec2 p) {
   return 14. + 175. * sq(fb(p * .0048)) + 28. * ridge(p * .016) + 9. * ridge(p * .042);
 }
 
-#ifdef BAKE_TERRAIN
 float proceduralHeight(vec2 p) {
   float m = margin(p), base = pan(p);
   if (m > .999)
@@ -43,6 +42,8 @@ float proceduralHeight(vec2 p) {
       (.055 + .078 * band(-.01, .085, base)) * exp(-seamDist * 13.5) * (.25 + .85 * n(p * .45));
   return base + saltRidge + .018 * fb(p * 4.2) + m * mountains(p);
 }
+#ifndef BAKE_TERRAIN
+#define TERRAIN_DETAIL_SHADOW
 #endif
 #include "heightfield.gdshaderinc"
 
@@ -92,6 +93,7 @@ vec3 sky(vec3 v, vec3 sun) {
 
 #define TERRAIN_WATER
 #include "terrain_trace.gdshaderinc"
+#include "surface_detail.gdshaderinc"
 
 void fragment() {
   vec3 eye = EYE, look = LOOK;
@@ -126,13 +128,14 @@ void fragment() {
 
   vec3 color = hit ? vec3(0.) : sky(v, sun);
   if (hit) {
+    t = refineSurfaceHit(eye, v, t);
     vec3 p = eye + t * v;
     vec2 q = p.xz;
-    float ground = height(q), level = water(q), depth = max(0., level - ground);
+    float ground = proceduralHeight(q), level = water(q), depth = max(0., level - ground);
     float footprint = max(.0001, t / uResolution.y);
     float e = max(UNIT * .0012, footprint * .72);
     vec2 dx = vec2(e, 0.);
-    float hx = height(q + dx) - height(q - dx), hz = height(q + dx.yx) - height(q - dx.yx);
+    float hx = proceduralHeight(q + dx) - proceduralHeight(q - dx), hz = proceduralHeight(q + dx.yx) - proceduralHeight(q - dx.yx);
     vec3 normal = normalize(vec3(-hx, 2. * e, -hz));
     vec3 albedo = material(vec3(q.x, ground, q.y), normal, footprint);
 
@@ -145,7 +148,7 @@ void fragment() {
         fade * .24 * vec3(n(b + .1) - n(b - .1), 0., n(b + vec2(.1, -.1)) - n(b - vec2(.1, -.1))));
     albedo *= .88 + .18 * grain + .10 * (n(b * 6.) - .5) * (1. - band(.03, .18, footprint / bumpScale));
 
-    float vis = terrainShadow(p, sun);
+    float vis = detailedShadow(p, sun, t, normal.y);
     float nd = max(dot(normal, sun), 0.);
     vec3 illum = skyAmb * (.46 + .54 * normal.y) + bounceCol * (.45 + .55 * (1. - normal.y)) * .45 +
                  sunCol * nd * vis;

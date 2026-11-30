@@ -1,0 +1,141 @@
+collection,number,study,width,height,mean_absolute_RGB_error_0_255,95th_percentile_absolute_RGB_error_0_255
+volumes,1,Backlit cumulus,160,120,1.183,6.0
+volumes,2,Self shadowed plume,160,120,0.323,2.0
+volumes,3,Moving oculus,160,120,0.068,1.0
+volumes,4,Valley inversion,160,120,0.695,3.0
+volumes,5,Vortex ring,160,120,0.359,2.0
+volumes,6,Slatted window,160,120,0.069,1.0
+volumes,7,Sweeping searchlight,160,120,0.054,1.0
+volumes,8,Dust devil,160,120,0.187,1.0
+volumes,9,Underwater shimmer,160,120,0.061,1.0
+volumes,10,Eclipse shadow,160,120,0.609,1.0
+volumes,11,Crossed aerosol beams,160,120,0.096,1.0
+volumes,12,Chromatic extinction cells,160,120,0.094,1.0
+volumes,13,Auroral curtain,160,120,0.168,1.0
+volumes,14,Soot flame,160,120,0.094,1.0
+volumes,15,Twilight limb,160,120,0.094,1.0
+volumes,16,Laser sheet billows,160,120,0.349,2.0
+volumes,17,Embedded lantern,160,120,0.403,2.0
+volumes,18,Mist against backdrop,160,120,0.138,1.0
+volumes,19,Shock cells,160,120,0.079,1.0
+volumes,20,Second scatter cloud,160,120,0.268,1.0
+volumes,21,Dust sheet echo,160,120,0.021,0.0
+volumes,22,Two deck lidar,160,120,0.019,0.0
+volumes,23,Range gated fog,160,120,0.046,0.0
+volumes,24,Pulsating dust cavity,160,120,0.04,0.0
+volumes,25,Fluorescent dye,160,120,0.025,0.0
+volumes,26,Bioluminescent wake,160,120,0.019,0.0
+volumes,27,Diver colour chart,160,120,0.097,1.0
+volumes,28,Off axis strobe,160,120,0.018,0.0
+volumes,29,Cirrus ice halo,160,120,0.115,1.0
+volumes,30,Plate crystal sundogs,160,120,0.073,1.0
+volumes,31,Ice plate light pillar,160,120,0.007,0.0
+volumes,32,Lunar corona,160,120,0.042,0.0
+volumes,33,Aircraft glory,160,120,0.079,1.0
+volumes,34,Fogbow to rainbow,160,120,0.106,1.0
+volumes,35,Polarized skylight,160,120,0.06,1.0
+volumes,36,Milk pencil beam,160,120,0.038,0.0
+volumes,37,Marble relief,160,120,0.038,0.0
+volumes,38,Nebula pair,160,120,0.078,1.0
+volumes,39,Zodiacal dust disk,160,120,0.056,1.0
+volumes,40,Night limb airglow,160,120,0.033,0.0
+volumes,1,Backlit cumulus,216,162,1.183,6.0
+volumes,2,Self shadowed plume,216,162,0.32,2.0
+volumes,3,Moving oculus,216,162,0.068,1.0
+volumes,4,Valley inversion,216,162,0.696,3.0
+volumes,5,Vortex ring,216,162,0.36,2.0
+volumes,6,Slatted window,216,162,0.069,1.0
+volumes,7,Sweeping searchlight,216,162,0.056,1.0
+volumes,8,Dust devil,216,162,0.183,1.0
+volumes,9,Underwater shimmer,216,162,0.062,1.0
+volumes,10,Eclipse shadow,216,162,0.608,1.0
+volumes,11,Crossed aerosol beams,216,162,0.095,1.0
+volumes,12,Chromatic extinction cells,216,162,0.094,1.0
+volumes,13,Auroral curtain,216,162,0.169,1.0
+volumes,14,Soot flame,216,162,0.093,1.0
+volumes,15,Twilight limb,216,162,0.095,1.0
+volumes,16,Laser sheet billows,216,162,0.348,2.0
+volumes,17,Embedded lantern,216,162,0.403,2.0
+volumes,18,Mist against backdrop,216,162,0.135,1.0
+volumes,19,Shock cells,216,162,0.08,1.0
+volumes,20,Second scatter cloud,216,162,0.269,1.0
+volumes,21,Dust sheet echo,216,162,0.022,0.0
+volumes,22,Two deck lidar,216,162,0.021,0.0
+volumes,23,Range gated fog,216,162,0.045,0.0
+volumes,24,Pulsating dust cavity,216,162,0.04,0.0
+volumes,25,Fluorescent dye,216,162,0.027,0.0
+volumes,26,Bioluminescent wake,216,162,0.02,0.0
+volumes,27,Diver colour chart,216,162,0.094,1.0
+volumes,28,Off axis strobe,216,162,0.017,0.0
+volumes,29,Cirrus ice halo,216,162,0.116,1.0
+volumes,30,Plate crystal sundogs,216,162,0.074,1.0
+volumes,31,Ice plate light pillar,216,162,0.007,0.0
+volumes,32,Lunar corona,216,162,0.042,0.0
+volumes,33,Aircraft glory,216,162,0.078,1.0
+volumes,34,Fogbow to rainbow,216,162,0.107,1.0
+volumes,35,Polarized skylight,216,162,0.061,1.0
+volumes,36,Milk pencil beam,216,162,0.04,0.0
+volumes,37,Marble relief,216,162,0.037,0.0
+volumes,38,Nebula pair,216,162,0.079,1.0
+volumes,39,Zodiacal dust disk,216,162,0.057,1.0
+volumes,40,Night limb airglow,216,162,0.033,0.0
+terrain,1,Glaciated alpine valley,256,144,0.873,3.0
+terrain,2,Wind-shaped dune sea,256,144,1.823,9.0
+terrain,3,Layered sandstone canyon,256,144,2.548,13.0
+terrain,4,Clay badlands,256,144,2.468,13.0
+terrain,5,Volcanic basalt coast,256,144,1.598,7.0
+terrain,6,Tropical tower karst,256,144,0.715,3.0
+terrain,7,Braided glacial outwash,256,144,0.742,3.0
+terrain,8,Tidal salt marsh,256,144,2.127,9.0
+terrain,9,Deglaciated granite slab and tarn,256,144,1.952,9.0
+terrain,10,Periglacial tundra,256,144,2.524,10.0
+terrain,11,Meteorite impact crater,256,144,2.106,8.0
+terrain,12,Folded sedimentary hogbacks,256,144,2.613,12.0
+terrain,13,Breached cinder cone and lava field,256,144,1.041,4.0
+terrain,14,Tropical coral atoll,256,144,0.46,2.0
+terrain,15,Evaporite salar,256,144,1.922,10.0
+terrain,16,Wind-eroded yardangs,256,144,2.546,13.0
+terrain,17,Geothermal sinter terraces,256,144,0.283,1.0
+terrain,18,Submarine hydrothermal vents,256,144,0.51,2.0
+terrain,19,Faulted rift escarpment,256,144,1.282,4.0
+terrain,20,Rock-avalanche runout,256,144,1.195,4.0
+terrain,21,Spring chalk downs,256,144,1.613,7.0
+terrain,22,Spring prairie potholes,256,144,1.097,5.0
+terrain,23,Summer coastal redwood ravine,256,144,3.651,18.0
+terrain,24,Summer tepui cloud forest,256,144,3.47,18.0
+terrain,25,Summer lateritic savanna,256,144,0.8,2.0
+terrain,26,Autumn drumlin country,256,144,1.053,2.0
+terrain,27,Autumn birch and peat upland,256,144,4.447,22.0
+terrain,28,Winter corniced ridge,256,144,0.556,2.0
+terrain,29,Winter spruce basin and frozen lake,256,144,2.747,9.0
+terrain,30,Winter sea-ice pressure ridge,256,144,0.565,1.0
+terrain,1,Glaciated alpine valley,288,540,1.376,5.0
+terrain,2,Wind-shaped dune sea,288,540,1.588,6.0
+terrain,3,Layered sandstone canyon,288,540,2.305,12.0
+terrain,4,Clay badlands,288,540,2.978,16.0
+terrain,5,Volcanic basalt coast,288,540,1.618,7.0
+terrain,6,Tropical tower karst,288,540,1.083,5.0
+terrain,7,Braided glacial outwash,288,540,1.064,5.0
+terrain,8,Tidal salt marsh,288,540,2.631,12.0
+terrain,9,Deglaciated granite slab and tarn,288,540,2.657,12.0
+terrain,10,Periglacial tundra,288,540,3.846,15.0
+terrain,11,Meteorite impact crater,288,540,3.089,13.0
+terrain,12,Folded sedimentary hogbacks,288,540,3.302,15.0
+terrain,13,Breached cinder cone and lava field,288,540,1.091,3.0
+terrain,14,Tropical coral atoll,288,540,0.8,3.0
+terrain,15,Evaporite salar,288,540,1.581,6.0
+terrain,16,Wind-eroded yardangs,288,540,2.341,13.0
+terrain,17,Geothermal sinter terraces,288,540,0.323,1.0
+terrain,18,Submarine hydrothermal vents,288,540,1.501,7.0
+terrain,19,Faulted rift escarpment,288,540,1.993,7.0
+terrain,20,Rock-avalanche runout,288,540,2.322,9.0
+terrain,21,Spring chalk downs,288,540,3.085,13.0
+terrain,22,Spring prairie potholes,288,540,1.722,7.0
+terrain,23,Summer coastal redwood ravine,288,540,2.539,10.0
+terrain,24,Summer tepui cloud forest,288,540,3.9,19.0
+terrain,25,Summer lateritic savanna,288,540,1.205,3.0
+terrain,26,Autumn drumlin country,288,540,0.93,2.0
+terrain,27,Autumn birch and peat upland,288,540,3.496,15.0
+terrain,28,Winter corniced ridge,288,540,0.522,1.0
+terrain,29,Winter spruce basin and frozen lake,288,540,2.856,10.0
+terrain,30,Winter sea-ice pressure ridge,288,540,0.503,1.0

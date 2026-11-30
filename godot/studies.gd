@@ -69,11 +69,58 @@ const COLLECTIONS := {
 		"29 · Winter spruce basin and frozen lake": "res://shaders/terrain/29_spruce_ice_lake.gdshader",
 		"30 · Winter sea-ice pressure ridge": "res://shaders/terrain/30_pressure_ice.gdshader",
 	},
+	"Volume · Series I": {
+		"01 · Backlit cumulus": "res://shaders/volumes/01_backlit_cumulus.gdshader",
+		"02 · Self shadowed plume": "res://shaders/volumes/02_self_shadowed_plume.gdshader",
+		"03 · Moving oculus": "res://shaders/volumes/03_moving_oculus.gdshader",
+		"04 · Valley inversion": "res://shaders/volumes/04_valley_inversion.gdshader",
+		"05 · Vortex ring": "res://shaders/volumes/05_vortex_ring.gdshader",
+		"06 · Slatted window": "res://shaders/volumes/06_slatted_window.gdshader",
+		"07 · Sweeping searchlight": "res://shaders/volumes/07_sweeping_searchlight.gdshader",
+		"08 · Dust devil": "res://shaders/volumes/08_dust_devil.gdshader",
+		"09 · Underwater shimmer": "res://shaders/volumes/09_underwater_shimmer.gdshader",
+		"10 · Eclipse shadow": "res://shaders/volumes/10_eclipse_shadow.gdshader",
+	},
+	"Volume · Series II": {
+		"11 · Crossed aerosol beams": "res://shaders/volumes/11_crossed_aerosol_beams.gdshader",
+		"12 · Chromatic extinction cells": "res://shaders/volumes/12_chromatic_extinction_cells.gdshader",
+		"13 · Auroral curtain": "res://shaders/volumes/13_auroral_curtain.gdshader",
+		"14 · Soot flame": "res://shaders/volumes/14_soot_flame.gdshader",
+		"15 · Twilight limb": "res://shaders/volumes/15_twilight_limb.gdshader",
+		"16 · Laser sheet billows": "res://shaders/volumes/16_laser_sheet_billows.gdshader",
+		"17 · Embedded lantern": "res://shaders/volumes/17_embedded_lantern.gdshader",
+		"18 · Mist against backdrop": "res://shaders/volumes/18_mist_against_backdrop.gdshader",
+		"19 · Shock cells": "res://shaders/volumes/19_shock_cells.gdshader",
+		"20 · Second scatter cloud": "res://shaders/volumes/20_second_scatter_cloud.gdshader",
+	},
+	"Volume · Series III": {
+		"21 · Dust sheet echo": "res://shaders/volumes/21_dust_sheet_echo.gdshader",
+		"22 · Two deck lidar": "res://shaders/volumes/22_two_deck_lidar.gdshader",
+		"23 · Range gated fog": "res://shaders/volumes/23_range_gated_fog.gdshader",
+		"24 · Pulsating dust cavity": "res://shaders/volumes/24_pulsating_dust_cavity.gdshader",
+		"25 · Fluorescent dye": "res://shaders/volumes/25_fluorescent_dye.gdshader",
+		"26 · Bioluminescent wake": "res://shaders/volumes/26_bioluminescent_wake.gdshader",
+		"27 · Diver colour chart": "res://shaders/volumes/27_diver_colour_chart.gdshader",
+		"28 · Off axis strobe": "res://shaders/volumes/28_off_axis_strobe.gdshader",
+		"29 · Cirrus ice halo": "res://shaders/volumes/29_cirrus_ice_halo.gdshader",
+		"30 · Plate crystal sundogs": "res://shaders/volumes/30_plate_crystal_sundogs.gdshader",
+		"31 · Ice plate light pillar": "res://shaders/volumes/31_ice_plate_light_pillar.gdshader",
+		"32 · Lunar corona": "res://shaders/volumes/32_lunar_corona.gdshader",
+		"33 · Aircraft glory": "res://shaders/volumes/33_aircraft_glory.gdshader",
+		"34 · Fogbow to rainbow": "res://shaders/volumes/34_fogbow_to_rainbow.gdshader",
+		"35 · Polarized skylight": "res://shaders/volumes/35_polarized_skylight.gdshader",
+		"36 · Milk pencil beam": "res://shaders/volumes/36_milk_pencil_beam.gdshader",
+		"37 · Marble relief": "res://shaders/volumes/37_marble_relief.gdshader",
+		"38 · Nebula pair": "res://shaders/volumes/38_nebula_pair.gdshader",
+		"39 · Zodiacal dust disk": "res://shaders/volumes/39_zodiacal_dust_disk.gdshader",
+		"40 · Night limb airglow": "res://shaders/volumes/40_night_limb_airglow.gdshader",
+	},
 	"Mechanical": {"Interleaved hinge": "res://shaders/hinge.gdshader"},
 	"Leaves": {"Ginkgo leaf": GINKGO},
 }
 const TOOL_VIEWS := ["Gallery", "Grazing", "Cutaway", "Close-up"]
 const TERRAIN_VIEWS := ["Gallery", "Close-up", "Reverse"]
+const COMPONENT_IDS := {"Combined": 0, "Transmission": 1, "Scattering": 2, "Emission": 3, "Second scattering": 4}
 const RESOLUTIONS := {"High · Full resolution": 1.0, "Mid · Half resolution": 0.5, "Low · Quarter resolution": 0.25}
 const SETTINGS_PATH := "user://viewer.cfg"
 enum Menu { STUDIES, VIEWS, RESOLUTION }
@@ -91,6 +138,7 @@ enum Menu { STUDIES, VIEWS, RESOLUTION }
 @onready var fps_toggle: Button = %FpsToggle
 @onready var fps_label: Label = %FpsLabel
 @onready var fps_timer: Timer = %FpsTimer
+@onready var volume_lighting = %VolumeLighting
 @onready var picker = $Picker
 
 var settings := ConfigFile.new()
@@ -99,6 +147,8 @@ var selected_study: String
 var view_index := 0
 var view_names := TOOL_VIEWS
 var selected_resolution := "High · Full resolution"
+var component_view := false
+var plane_view := false
 var timed_animation := false
 var has_wind := false
 var animation_time := 0.0
@@ -154,7 +204,7 @@ func _open_picker(which: Menu) -> void:
 	viewer.hide()
 	render_target.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if menu == Menu.VIEWS:
-		picker.open("Camera view", {"": view_names}, view_names[view_index], false)
+		picker.open("Light component" if component_view else "Camera view", {"": view_names}, view_names[view_index], false)
 	elif menu == Menu.RESOLUTION:
 		picker.open("Render resolution", {"": RESOLUTIONS.keys()}, selected_resolution, false)
 	else:
@@ -191,9 +241,16 @@ func _choose(label: String) -> void:
 
 func _set_view(index: int) -> void:
 	view_index = index
-	view.text = "%s  ▾" % view_names[index]
-	study_material.set_shader_parameter("uView", index)
-	_set_orbit(Vector2.ZERO)
+	if component_view:
+		view.text = "Layers  ▾"
+		view.tooltip_text = view_names[index]
+		study_material.set_shader_parameter("uComponent", COMPONENT_IDS[view_names[index]])
+		_redraw()
+	else:
+		view.text = "%s  ▾" % view_names[index]
+		view.tooltip_text = "Camera view"
+		study_material.set_shader_parameter("uView", index)
+		_set_orbit(Vector2.ZERO)
 
 func _select_study(label: String) -> void:
 	var path: String
@@ -214,27 +271,49 @@ func _select_study(label: String) -> void:
 	else:
 		study_material.set_shader_parameter("height_field", null)
 		study_material.set_shader_parameter("height_bounds", null)
+	var is_volume := path.begins_with("res://shaders/volumes/")
+	var volume_number := path.get_file().left(2).to_int() if is_volume else 0
+	plane_view = volume_number > 20
+	var uniform_names := []
+	for uniform_info in study_material.shader.get_shader_uniform_list():
+		uniform_names.append(String(uniform_info.name))
+	if "phaseTable" in uniform_names:
+		var table: Image = load("res://shaders/volumes/phase_table.res")
+		study_material.set_shader_parameter("phaseTable", ImageTexture.create_from_image(table))
+	else:
+		study_material.set_shader_parameter("phaseTable", null)
+	volume_lighting.configure(study_material, "lightField" in uniform_names, "bounceField" in uniform_names)
+	component_view = "uComponent" in uniform_names
 	var next_views := TERRAIN_VIEWS if is_terrain else TOOL_VIEWS
-	if next_views != view_names:
+	if component_view:
+		next_views = volume_components(volume_number)
+	if component_view or next_views != view_names:
 		view_index = 0
 	view_names = next_views
-	var uniforms := study_material.shader.get_shader_uniform_list()
-	view.visible = uniforms.any(
-		func(parameter: Dictionary) -> bool: return parameter.name == "uView"
-	)
+	view.visible = component_view or "uView" in uniform_names
 	if view.visible:
 		_set_view(view_index)
-	timed_animation = is_terrain and uniforms.any(
-		func(parameter: Dictionary) -> bool: return parameter.name == "uTime"
-	)
-	has_wind = uniforms.any(func(parameter: Dictionary) -> bool: return parameter.name == "uWindStrength")
+	timed_animation = (is_terrain or is_volume) and "uTime" in uniform_names
+	has_wind = "uWindStrength" in uniform_names
 	wind.visible = has_wind or timed_animation
-	wind.text = "Wind" if has_wind else "Water"
+	wind.text = "Play" if is_volume else ("Wind" if has_wind else "Water")
 	wind.set_pressed_no_signal(false)
-	animation_time = 0.0
+	animation_time = 1.4 if is_volume else 0.0
 	_set_orbit(Vector2.ZERO)
 	_resize_preview()
 	_set_wind(wind.visible and wind.button_pressed)
+
+func volume_components(number: int) -> Array:
+	var names := ["Combined"]
+	if number <= 20:
+		names.append("Transmission")
+	if (number > 10 and number <= 20 and number not in [13, 19]) or number == 38:
+		names.append("Scattering")
+	if number in [13, 14, 19, 38]:
+		names.append("Emission")
+	if number == 20:
+		names.append("Second scattering")
+	return names
 
 func _on_preview_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
@@ -259,7 +338,11 @@ func _drag(delta: Vector2) -> void:
 	_set_orbit(orbit + Vector2(-delta.x, delta.y) * sensitivity)
 
 func _set_orbit(value: Vector2) -> void:
-	orbit = Vector2(wrapf(value.x, -PI, PI), clampf(value.y, -1.25, 1.25))
+	if plane_view:
+		orbit = value.clamp(Vector2(-1.5, -1.25), Vector2(1.5, 1.25))
+	else:
+		orbit = Vector2(wrapf(value.x, -PI, PI), clampf(value.y, -1.25, 1.25))
+	volume_lighting.update_camera(orbit)
 	study_material.set_shader_parameter("uOrbit", orbit)
 	reset.disabled = orbit.is_zero_approx()
 	_redraw()
@@ -285,6 +368,7 @@ func _set_wind(enabled: bool) -> void:
 		study_material.set_shader_parameter("uWindStrength", 0.7 if enabled else 0.0)
 	if timed_animation:
 		study_material.set_shader_parameter("uTime", animation_time)
+		volume_lighting.update_time(animation_time)
 	set_process(enabled and timed_animation)
 	render_target.render_target_update_mode = SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_ONCE
 
@@ -292,6 +376,7 @@ func _process(delta: float) -> void:
 	if picker.visible:
 		return
 	animation_time += delta
+	volume_lighting.update_time(animation_time)
 	study_material.set_shader_parameter("uTime", animation_time)
 
 func _notification(what: int) -> void:

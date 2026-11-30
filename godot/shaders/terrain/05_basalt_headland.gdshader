@@ -50,7 +50,6 @@ float coast(vec2 p) {
   return max(head, max(stack, reef));
 }
 
-#ifdef BAKE_TERRAIN
 float proceduralHeight(vec2 p) {
   float d = coast(p);
   vec3 col = basaltCols(p / 1.18);
@@ -68,8 +67,10 @@ float proceduralHeight(vec2 p) {
   float turf = 2.2 * band(5.5, 16., d) * fb(p * .12);
   return colH + col.z * .65 - .28 * (1. - joints) + talus + .22 * ridge(p * 1.4) + turf;
 }
-#endif
 
+#ifndef BAKE_TERRAIN
+#define TERRAIN_DETAIL_SHADOW
+#endif
 #include "heightfield.gdshaderinc"
 
 float water(vec2 p) {
@@ -129,6 +130,7 @@ vec3 sky(vec3 v, vec3 sun) {
 #define TERRAIN_WATER
 #define TERRAIN_SWELL
 #include "terrain_trace.gdshaderinc"
+#include "surface_detail.gdshaderinc"
 
 void fragment() {
   vec3 eye = EYE, look = LOOK;
@@ -144,8 +146,8 @@ void fragment() {
     eye = uEye;
     look = uTarget;
   } else {
-    eye.y += max(height(eye.xz), water(eye.xz));
-    look.y += max(height(look.xz), water(look.xz));
+    eye.y += max(proceduralHeight(eye.xz), water(eye.xz));
+    look.y += max(proceduralHeight(look.xz), water(look.xz));
   }
   vec3 f = normalize(orbitEye(look - eye, -1.52)),
        right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
@@ -161,13 +163,14 @@ void fragment() {
 
   vec3 color = vec3(0.);
   if (hit) {
+    t = refineSurfaceHit(eye, v, t);
     vec3 p = eye + t * v;
     vec2 q = p.xz;
-    float ground = height(q), level = water(q), depth = max(0., level - ground);
+    float ground = proceduralHeight(q), level = water(q), depth = max(0., level - ground);
     float footprint = max(.0001, t / uResolution.y);
     float e = max(UNIT * .0012, footprint * .72);
     vec2 dx = vec2(e, 0.);
-    float hx = height(q + dx) - height(q - dx), hz = height(q + dx.yx) - height(q - dx.yx);
+    float hx = proceduralHeight(q + dx) - proceduralHeight(q - dx), hz = proceduralHeight(q + dx.yx) - proceduralHeight(q - dx.yx);
     vec3 normal = normalize(vec3(-hx, 2. * e, -hz));
     vec3 albedo = material(vec3(q.x, ground, q.y), normal, footprint);
     float grain = fb(q / (UNIT * .027));
@@ -180,7 +183,7 @@ void fragment() {
     albedo *= .87 + .20 * grain + .12 * (n(b * 6.) - .5) * (1. - band(.03, .18, footprint / bumpScale));
     albedo *= 1. + .75 * (1. - band(1., 3.7, p.y)) * clasts(q, .28, footprint);
 
-    float vis = terrainShadow(p, sun);
+    float vis = detailedShadow(p, sun, t, normal.y);
     float nd = max(dot(normal, sun), 0.);
     vec3 sunCol = uLight == 1 ? vec3(1.55, 1.50, 1.42) : vec3(2.25, 1.72, 1.18);
     vec3 skyAmb = vec3(.22, .34, .48);

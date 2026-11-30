@@ -27,9 +27,15 @@
 
 ## Running a study
 
-**Godot and Android.** Open the [Godot project](godot/project.godot) in Godot 4.7.2 and press F5. Tap the study name to search or scroll through 28 Sculpt studies, all 30 landscapes in Terrain Series I–III, Interleaved hinge, and Ginkgo leaf. Drag across the preview to turn the view. Flat material samples rotate and tilt, and landscape cameras look around from their selected viewpoints. **Reset** restores that viewpoint. Terrain offers Gallery, Close-up, and Reverse. Sculpt tools 21–28 offer Gallery, Grazing, Cutaway, and Close-up. Use **Wind** on Ginkgo or the autumn birch upland or **Water** on supported landscapes to animate them. Tap **FPS** to show or hide the frame counter. The viewer remembers this setting.
+**Godot and Android.** Open the [Godot project](godot/project.godot) in Godot 4.7.2 and press F5. Tap the study name to search or scroll through 28 Sculpt studies, all 30 landscapes in Terrain Series I–III, all 40 Volume studies, Interleaved hinge, and Ginkgo leaf. Drag across the preview to turn the view. Flat material samples rotate and tilt, and landscape cameras look around from their selected viewpoints. **Reset** restores that viewpoint. Terrain offers Gallery, Close-up, and Reverse. Sculpt tools 21–28 offer Gallery, Grazing, Cutaway, and Close-up. Use **Wind** on Ginkgo or the autumn birch upland or **Water** on supported landscapes to animate them. Tap **FPS** to show or hide the frame counter. The viewer remembers this setting.
 
 Tap the resolution button beside the study name to choose **High**, **Mid**, or **Low**. High renders at the full pixel dimensions of the preview. Mid uses half of each dimension and Low uses one quarter. The viewer remembers the choice across launches and adjusts the render target when the phone rotates.
+
+**Volume studies.** Open the study picker and search for “Volume” to see all three series. Each opens paused at the gallery time of 1.4 seconds. Tap **Play** to run or pause the experiment. Drag to orbit the studio scenes (01–20) or pan the instrument and sky views (21–40). Tap **Layers** for the light components available in that study. For example, Second scatter cloud separates direct and second scattering, and Nebula pair separates scattered light from emission.
+
+[Compare the Android preview with the original terrain and volume shaders](comparisons/godot-1.4.0/README.md), including the corrected sea-ice ridge in portrait.
+
+The volume renderer caches light transmission on a 32³ grid for scenes that repeatedly trace shadow rays. It retains the procedural density along each camera ray. To regenerate the prism and droplet phase tables after editing their source data, run `godot --headless --path godot --script ../tools/bake_volume_tables.gd`.
 
 The Godot terrain viewer samples baked elevation and sunlight maps for all three series. After changing a terrain height function or its default sun, run `godot --path godot --rendering-driver opengl3_es --script ../tools/bake_terrain.gd` from the repository root to regenerate the maps.
 

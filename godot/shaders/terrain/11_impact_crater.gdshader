@@ -33,7 +33,6 @@ float rays(vec2 p) {
   return .12 + .88 * sq(n(dir * 10.4 + 4.));
 }
 
-#ifdef BAKE_TERRAIN
 float proceduralHeight(vec2 p) {
   vec2 k = rim(p);
   float r = k.x;
@@ -76,7 +75,6 @@ float proceduralHeight(vec2 p) {
          11. * fb(p * .005) * band(1.4, 2.4, r) + wall * (4.6 * ridge(p * .085) + 3.6 * blocks) +
          1.4 * fb(p * .34) + farMesa;
 }
-#endif
 #include "heightfield.gdshaderinc"
 
 vec3 material(vec3 p, vec3 N, float px) {
@@ -169,11 +167,11 @@ void fragment() {
   if (hit) {
     vec3 p = eye + t * v;
     vec2 q = p.xz;
-    float ground = height(q);
+    float ground = proceduralHeight(q);
     float footprint = max(.0001, t / uResolution.y);
     float e = max(UNIT * .0012, footprint * .72);
     vec2 dx = vec2(e, 0.);
-    float hx = height(q + dx) - height(q - dx), hz = height(q + dx.yx) - height(q - dx.yx);
+    float hx = proceduralHeight(q + dx) - proceduralHeight(q - dx), hz = proceduralHeight(q + dx.yx) - proceduralHeight(q - dx.yx);
     vec3 normal = normalize(vec3(-hx, 2. * e, -hz));
     vec3 albedo = material(vec3(q.x, ground, q.y), normal, footprint);
 
