@@ -27,6 +27,32 @@ func signature() -> String:
 	check(colors.size() > 20, "Blank or flat render: " + ui.selected_study)
 	return image.get_data().hex_encode().sha256_text()
 
+# With this camera the valley is a continuous heightfield below the skyline.
+# The old distance-based stride left bands of sky below its first visible peak.
+func check_valley_skyline() -> void:
+	ui._set_view(0)
+	ui.study_material.set_shader_parameter("uDebug", 2)
+	for yaw in [0., PI / 8., PI]:
+		ui._set_orbit(Vector2(yaw, .23))
+		await frame()
+		var image: Image = ui.render_target.get_texture().get_image()
+		var holes := 0
+		var ground_pixels := 0
+		for x in image.get_width():
+			var below_ridge := false
+			for y in image.get_height():
+				var pixel := image.get_pixel(x, y)
+				var ground := pixel.b > 0. and not (pixel.r == 1. and pixel.b == 1.)
+				if ground:
+					below_ridge = true
+					ground_pixels += 1
+				elif below_ridge:
+					holes += 1
+		var coverage := float(ground_pixels) / (image.get_width() * image.get_height())
+		check(coverage > .25 and coverage < .85, "Valley skyline is missing")
+		check(holes == 0, "%d sky pixels inside the valley ridge at yaw %.2f" % [holes, yaw])
+	ui.study_material.set_shader_parameter("uDebug", 0)
+
 func run() -> void:
 	root.size = Vector2i(945, 2048)
 	change_scene_to_file("res://studies.tscn")
@@ -49,6 +75,8 @@ func run() -> void:
 			await frame()
 			views[signature()] = true
 		check(views.size() == 6, "Terrain 01 orbit/view did not render")
+		if round_index == 1:
+			await check_valley_skyline()
 		print("Terrain 01 opened and rotated at ", ui.render_target.size)
 		ui._select_study("01 · Terraced terrain")
 		await frame()

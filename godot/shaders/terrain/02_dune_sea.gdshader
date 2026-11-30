@@ -9,7 +9,7 @@ render_mode unshaded;
 // World coordinates in metres; +Y up. See terrain/README.md.
 #include "terrain_common.gdshaderinc"
 
-const float UNIT = 22., FAR = 2400., SLOPE = 2.4, HAZE = 3400.;
+const float UNIT = 22., FAR = 2400., HAZE = 3400.;
 const vec3 EYE = vec3(65, 25, 145);
 const vec3 LOOK = vec3(-9, 1, 29);
 const vec3 CLOSE = vec3(64, 2.2, 139);
@@ -85,6 +85,8 @@ vec3 sky(vec3 v, vec3 sun) {
   return c;
 }
 
+#include "terrain_trace.gdshaderinc"
+
 void fragment() {
   vec3 eye = EYE, look = LOOK;
   if (uView == 1) {
@@ -110,42 +112,12 @@ void fragment() {
   vec3 v = normalize(f + .50 * (uv.x * right + uv.y * up));
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34)
                                    : uLight == 2 ? vec3(.84, .16, .42) : SUN);
-  float t = 0., lo = 0., gap = 0.;
-  bool hit = false;
-  int steps = 0;
-  float grade = 0., ceiling = 36.;
-  float rise = v.y - grade * v.z;
-  float above = eye.y - grade * eye.z - ceiling;
-  if (above > 0.)
-    t = rise < 0. ? above / -rise : FAR + 1.;
-  for (int i = 0; i < (uReference ? REFERENCE_STEPS : TERRAIN_STEPS); i++) {
-    steps = i;
-    if (t > FAR)
-      break;
-    vec3 p = eye + t * v;
-    if (p.y - grade * p.z > ceiling + .01 && rise >= 0.) {
-      t = FAR + 1.;
-      break;
-    }
-    gap = p.y - height(p.xz);
-    if (gap <= 0.) {
-      hit = true;
-      break;
-    }
-    lo = t;
-    t += terrainStride(t, gap, v);
-  }
+  float t;
+  int steps;
+  bool hit = terrainHit(eye, v, t, steps);
 
   vec3 color = vec3(0.);
   if (hit) {
-    for (int i = 0; i < 7; i++) {
-      float m = (t + lo) * .5;
-      vec3 p = eye + m * v;
-      if (p.y > height(p.xz))
-        lo = m;
-      else
-        t = m;
-    }
     vec3 p = eye + t * v;
     vec2 q = p.xz;
     float ground = height(q);
@@ -190,7 +162,7 @@ void fragment() {
     if (uDebug == 1)
       color = normal * .5 + .5;
     if (uDebug == 2)
-      color = vec3(float(steps) / float(uReference ? REFERENCE_STEPS : TERRAIN_STEPS), 0., t / FAR);
+      color = vec3(float(steps) / 256., 0., t / FAR);
   } else {
     color = uDebug == 2 ? (t < FAR ? vec3(1, 0, 1) : vec3(0)) : sky(v, sun);
   }

@@ -9,7 +9,7 @@ render_mode unshaded;
 // World coordinates in metres; +Y up. See terrain/README.md.
 #include "terrain_common.gdshaderinc"
 
-const float UNIT = 60., FAR = 2600., SLOPE = 10.0, HAZE = 1550.;
+const float UNIT = 60., FAR = 2600., HAZE = 1550.;
 // Absolute survey anchors: foliage changes must not lift the camera.
 const vec3 EYE = vec3(-57, 96.26, 252), LOOK = vec3(32, 24.55, 5);
 const vec3 CLOSE = vec3(-48, 8.71, 169), CLOOK = vec3(-11, 13.62, 88);
@@ -202,6 +202,8 @@ vec3 sky(vec3 v, vec3 sun) {
   return c;
 }
 
+#include "terrain_trace.gdshaderinc"
+
 void fragment() {
   vec3 eye = EYE, look = LOOK;
   if (uView == 1) {
@@ -225,31 +227,9 @@ void fragment() {
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34)
                                    : uLight == 2 ? vec3(.8, .17, .4) : SUN);
 
-  float t = 0., lo = 0., gap = 0.;
-  bool hit = false;
-  int steps = 0;
-  float grade = 0., ceiling = 158.;
-  float rise = v.y - grade * v.z;
-  float above = eye.y - grade * eye.z - ceiling;
-  if (above > 0.)
-    t = rise < 0. ? above / -rise : FAR + 1.;
-  for (int i = 0; i < (uReference ? REFERENCE_STEPS : TERRAIN_STEPS); i++) {
-    steps = i;
-    if (t > FAR)
-      break;
-    vec3 p = eye + t * v;
-    if (p.y - grade * p.z > ceiling + .01 && rise >= 0.) {
-      t = FAR + 1.;
-      break;
-    }
-    gap = p.y - height(p.xz);
-    if (gap <= 0.) {
-      hit = true;
-      break;
-    }
-    lo = t;
-    t += terrainStride(t, gap, v);
-  }
+  float t;
+  int steps;
+  bool hit = terrainHit(eye, v, t, steps);
 
   vec3 sunCol = uLight == 1 ? vec3(1.55, 1.50, 1.38) : vec3(2.25, 1.68, 1.12);
   vec3 skyAmb = vec3(.24, .34, .48);
@@ -258,14 +238,6 @@ void fragment() {
 
   vec3 color = vec3(0.);
   if (hit) {
-    for (int i = 0; i < 7; i++) {
-      float m = (t + lo) * .5;
-      vec3 p = eye + m * v;
-      if (p.y > height(p.xz))
-        lo = m;
-      else
-        t = m;
-    }
     vec3 p = eye + t * v;
     vec2 q = p.xz;
     float ground = height(q);
@@ -309,7 +281,7 @@ void fragment() {
     if (uDebug == 1)
       color = normal * .5 + .5;
     if (uDebug == 2)
-      color = vec3(float(steps) / float(uReference ? REFERENCE_STEPS : TERRAIN_STEPS), 0., t / FAR);
+      color = vec3(float(steps) / 256., 0., t / FAR);
   } else {
     color = uDebug == 2 ? (t < FAR ? vec3(1, 0, 1) : vec3(0)) : sky(v, sun);
   }

@@ -32,7 +32,7 @@ vec3 basaltCols(vec2 p) {
   return vec3(sqrt(a), sqrt(c) - sqrt(a), k);
 }
 
-const float UNIT = 9., FAR = 540., SLOPE = 5.0, HAZE = 760., WAVE = 0.85, WDEPTH = 1.05;
+const float UNIT = 9., FAR = 540., HAZE = 760., WAVE = 0.85, WDEPTH = 1.05;
 const vec3 WATERC = vec3(.014, .068, .082);
 const vec3 EYE = vec3(-22, 6, -22);
 const vec3 LOOK = vec3(4, 2.2, 25);
@@ -126,6 +126,10 @@ vec3 sky(vec3 v, vec3 sun) {
   return c;
 }
 
+#define TERRAIN_WATER
+#define TERRAIN_SWELL
+#include "terrain_trace.gdshaderinc"
+
 void fragment() {
   vec3 eye = EYE, look = LOOK;
   if (uView == 1) {
@@ -151,42 +155,12 @@ void fragment() {
   vec3 v = normalize(f + .50 * (uv.x * right + uv.y * up));
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34)
                                    : uLight == 2 ? vec3(.84, .17, .38) : SUN);
-  float t = 0., lo = 0., gap = 0.;
-  bool hit = false;
-  int steps = 0;
-  float grade = 0., ceiling = 22.;
-  float rise = v.y - grade * v.z;
-  float above = eye.y - grade * eye.z - ceiling;
-  if (above > 0.)
-    t = rise < 0. ? above / -rise : FAR + 1.;
-  for (int i = 0; i < (uReference ? REFERENCE_STEPS : TERRAIN_STEPS); i++) {
-    steps = i;
-    if (t > FAR)
-      break;
-    vec3 p = eye + t * v;
-    if (p.y - grade * p.z > ceiling + .01 && rise >= 0.) {
-      t = FAR + 1.;
-      break;
-    }
-    gap = p.y - max(height(p.xz), water(p.xz));
-    if (gap <= 0.) {
-      hit = true;
-      break;
-    }
-    lo = t;
-    t += terrainStride(t, gap, v);
-  }
+  float t;
+  int steps;
+  bool hit = terrainHit(eye, v, t, steps);
 
   vec3 color = vec3(0.);
   if (hit) {
-    for (int i = 0; i < 7; i++) {
-      float m = (t + lo) * .5;
-      vec3 p = eye + m * v;
-      if (p.y > max(height(p.xz), water(p.xz)))
-        lo = m;
-      else
-        t = m;
-    }
     vec3 p = eye + t * v;
     vec2 q = p.xz;
     float ground = height(q), level = water(q), depth = max(0., level - ground);
@@ -244,7 +218,7 @@ void fragment() {
     if (uDebug == 1)
       color = normal * .5 + .5;
     if (uDebug == 2)
-      color = vec3(float(steps) / float(uReference ? REFERENCE_STEPS : TERRAIN_STEPS), sat(depth / WDEPTH), t / FAR);
+      color = vec3(float(steps) / 256., sat(depth / WDEPTH), t / FAR);
   } else {
     color = uDebug == 2 ? (t < FAR ? vec3(1, 0, 1) : vec3(0)) : sky(v, sun);
   }

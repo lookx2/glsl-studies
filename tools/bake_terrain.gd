@@ -32,6 +32,34 @@ func draw_map(viewport: SubViewport, material: ShaderMaterial, code: String) -> 
 	await RenderingServer.frame_post_draw
 	return viewport.get_texture().get_image()
 
+# A level-zero bound encloses four terrain cells per axis, including the
+# shared corner on the far edge. Every coarser texel encloses four children.
+static func save_bounds(heights: Image, path: String) -> Error:
+	var size := heights.get_width() / 4
+	var bounds := Image.create_empty(size, size, false, Image.FORMAT_RH)
+	for y in size:
+		for x in size:
+			var peak := -INF
+			for j in range(y * 4, mini(y * 4 + 5, heights.get_height())):
+				for i in range(x * 4, mini(x * 4 + 5, heights.get_width())):
+					peak = maxf(peak, heights.get_pixel(i, j).r)
+			bounds.set_pixel(x, y, Color(peak, 0., 0.))
+	var chain := bounds.get_data()
+	while bounds.get_width() > 1:
+		var side := bounds.get_width() / 2
+		var next := Image.create_empty(side, side, false, Image.FORMAT_RH)
+		for y in side:
+			for x in side:
+				var left := 2 * x
+				var top := 2 * y
+				var upper := maxf(bounds.get_pixel(left, top).r, bounds.get_pixel(left + 1, top).r)
+				var lower := maxf(bounds.get_pixel(left, top + 1).r, bounds.get_pixel(left + 1, top + 1).r)
+				next.set_pixel(x, y, Color(maxf(upper, lower), 0., 0.))
+		chain.append_array(next.get_data())
+		bounds = next
+	var pyramid := Image.create_from_data(size, size, true, Image.FORMAT_RH, chain)
+	return ResourceSaver.save(pyramid, path, ResourceSaver.FLAG_COMPRESS)
+
 func bake() -> void:
 	var viewport := SubViewport.new()
 	viewport.disable_3d = true
@@ -65,6 +93,10 @@ func bake() -> void:
 		var path := TERRAIN + "maps/" + file.get_basename() + ".res"
 		if heights.get_pixel(256, 512) == heights.get_pixel(768, 512) or ResourceSaver.save(result, path, ResourceSaver.FLAG_COMPRESS) != OK:
 			push_error("Heightfield bake failed for " + file)
+			quit(1)
+			return
+		if save_bounds(result, path.get_basename() + "_bounds.res") != OK:
+			push_error("Could not save terrain bounds for " + file)
 			quit(1)
 			return
 		print("Baked ", file)

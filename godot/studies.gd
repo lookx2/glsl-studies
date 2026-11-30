@@ -183,9 +183,12 @@ func _select_study(label: String) -> void:
 	if is_terrain:
 		var field_path := path.get_base_dir().path_join("maps").path_join(path.get_file().get_basename() + ".res")
 		var elevations: Image = load(field_path)
+		var bounds: Image = load(field_path.get_basename() + "_bounds.res")
 		study_material.set_shader_parameter("height_field", ImageTexture.create_from_image(elevations))
+		study_material.set_shader_parameter("height_bounds", ImageTexture.create_from_image(bounds))
 	else:
 		study_material.set_shader_parameter("height_field", null)
+		study_material.set_shader_parameter("height_bounds", null)
 	var next_views := TERRAIN_VIEWS if is_terrain else TOOL_VIEWS
 	if next_views != view_names:
 		view_index = 0
