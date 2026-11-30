@@ -29,8 +29,10 @@ vec3 experiment(vec2 uv) {
         vec3 k = dust * vec3(.85, 1.25, 1.9);
         int lightSteps = 6;
         float column = 0.;
-        for (int k = 0; k < lightSteps; k++)
-            column += dustDensity(mix(p, star, (float(k) + .5) / float(lightSteps)));
+        if (uComponent != 3) {
+            for (int k = 0; k < lightSteps; k++)
+                column += dustDensity(mix(p, star, (float(k) + .5) / float(lightSteps)));
+        }
         vec3 direct = exp(-vec3(.85, 1.25, 1.9) * column * r / float(lightSteps));
         vec3 reflected = direct * dust * vec3(.12, .43, 1.35) / (.13 + r * r);
         vec3 emitted = ion * vec3(2.2, .13, .30);

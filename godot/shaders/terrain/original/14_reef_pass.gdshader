@@ -141,7 +141,7 @@ vec3 aces(vec3 x) {
   return clamp(m2 * (a / b), 0., 1.);
 }
 
-void fragment() {
+void vertex() {
   vec3 eye = EYE, look = LOOK;
   if (uView == 1) {
     eye = CLOSE;
@@ -159,6 +159,14 @@ void fragment() {
        right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
        up = cross(f, right);
   eye += uSlide * right;
+  cameraEye = eye;
+  cameraForward = f;
+  cameraRight = right;
+  cameraUp = up;
+}
+
+void fragment() {
+  vec3 eye = cameraEye, f = cameraForward, right = cameraRight, up = cameraUp;
   vec2 uv = (2. * vec2(FRAGCOORD.x, uResolution.y - FRAGCOORD.y) - uResolution) / uResolution.y;
   vec3 v = normalize(f + .50 * (uv.x * right + uv.y * up));
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34)

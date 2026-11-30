@@ -16,7 +16,7 @@ func check(ok: bool, message: String) -> void:
 
 func draw() -> Image:
 	await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 	return ui.render_target.get_texture().get_image()
 
 func error_rgb(a: Image, b: Image) -> float:

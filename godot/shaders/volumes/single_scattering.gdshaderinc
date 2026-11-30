@@ -1,7 +1,9 @@
 // Credits: https://github.com/gokayfem/glsl-studies/blob/main/credit.md#shader-volumes-examples-render
 
 float extinction(vec3 p) {
-    return max(0., density(p)) * envelope(p);
+    float weight = envelope(p);
+    if (weight == 0.) return 0.;
+    return max(0., density(p)) * weight;
 }
 float marchLight(vec3 p, Lamp lamp, int count) {
     float end = min(lamp.reach, volumeSpan(p, lamp.dir).y);
@@ -30,7 +32,7 @@ vec4 renderVolume(vec2 uv) {
     vec2 span = volumeSpan(eye, rd);
     float floorT = rd.y < -.0001 ? (-1. - eye.y) / rd.y : 1.e4;
     vec3 background = mix(skyLow, skyHigh, smoothstep(-.12, .47, rd.y));
-    if (floorT < 16.) {
+    if (uComponent != 1 && floorT < 16.) {
         vec3 p = eye + floorT * rd;
         Lamp lamp = lighting(p);
         vec2 path = volumeSpan(p, lamp.dir);

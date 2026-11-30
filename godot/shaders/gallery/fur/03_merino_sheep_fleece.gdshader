@@ -379,6 +379,10 @@ vec3 furRender(inout GalleryState invocation, vec3 ro, vec3 rd, FurSpec s) {
             continue;
         }
         float hNorm = max(dBase / max(s.furHeight, 1e-4), 0.0);
+        if (hNorm > 1.11) {
+            t += stepBase;
+            continue;
+        }
         vec3 n = baseNormal(p, s);
         vec3 T, alb;
         float rough;
@@ -389,7 +393,7 @@ vec3 furRender(inout GalleryState invocation, vec3 ro, vec3 rd, FurSpec s) {
             float dBaseL = furBaseSDF(pL, s);
             float hNormL = max(dBaseL / max(s.furHeight, 1e-4), 0.0);
             float occL = 0.0;
-            if (dBaseL > 0.0 && dBaseL < s.furHeight * 1.30) {
+            if (dBaseL > 0.0 && hNormL <= 1.11) {
                 vec3 Td, albd; float rdum; mediump int cid;
                 occL = furSample(pL, n, dBaseL, hNormL, s, Td, albd, rdum, cid).a;
             } else if (dBaseL <= 0.0) {

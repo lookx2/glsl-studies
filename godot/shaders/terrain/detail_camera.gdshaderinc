@@ -22,6 +22,20 @@ void vertex() {
     eye.y += proceduralHeight(eye.xz);
     look.y += proceduralHeight(look.xz);
   }
+#elif defined(CAMERA_ON_HEIGHTFIELD)
+  else {
+    eye.y += height(eye.xz);
+    look.y += height(look.xz);
+  }
+#elif defined(CAMERA_VALLEY_CLEARANCE)
+  else {
+    eye.y = max(eye.y, height(eye.xz) + 8.);
+  }
+#elif defined(CAMERA_ABOVE_WATER)
+  else {
+    eye.y += max(proceduralHeight(eye.xz), water(eye.xz));
+    look.y += max(proceduralHeight(look.xz), water(look.xz));
+  }
 #endif
   vec3 forward = normalize(orbitEye(look - eye, -1.52));
   vec3 right = normalize(cross(abs(forward.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), forward));

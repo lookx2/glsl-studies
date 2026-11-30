@@ -1,5 +1,5 @@
 shader_type canvas_item;
-render_mode unshaded;
+render_mode unshaded, blend_disabled;
 // Credits: https://github.com/gokayfem/glsl-studies/blob/main/credit.md#shader-terrain-lib-15-evaporite-salar
 // Hash functions adapted from David Hoskins, Hash without Sine (MIT).
 // ACES fitted transform by Stephen Hill, published in Baking Lab (MIT).
@@ -95,26 +95,13 @@ vec3 sky(vec3 v, vec3 sun) {
 #include "terrain_trace.gdshaderinc"
 #include "surface_detail.gdshaderinc"
 
+#ifndef BAKE_TERRAIN
+#include "detail_camera.gdshaderinc"
+#endif
+
 void fragment() {
-  vec3 eye = EYE, look = LOOK;
-  if (uView == 1) {
-    eye = CLOSE;
-    look = CLOOK;
-  }
-  if (uView == 2) {
-    eye = REVERSE;
-    look = RLOOK;
-  }
-  if (length(uEye - uTarget) > .001) {
-    eye = uEye;
-    look = uTarget;
-  }
-  vec3 f = normalize(orbitEye(look - eye, -1.52)),
-       right = normalize(cross(abs(f.y) > .999 ? vec3(0, 0, 1) : vec3(0, 1, 0), f)),
-       up = cross(f, right);
-  eye += uSlide * right;
-  vec2 uv = (2. * (vec2(UV.x, 1. - UV.y) * uResolution) - uResolution) / uResolution.y;
-  vec3 v = normalize(f + .50 * (uv.x * right + uv.y * up));
+  vec3 eye = cameraEye;
+  vec3 v = terrainViewRay(UV);
   vec3 sun = normalize(uLight == 1 ? vec3(.32, .94, -.34)
                                    : uLight == 2 ? vec3(.84, .18, .42) : SUN);
 

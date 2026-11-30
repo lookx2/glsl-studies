@@ -64,9 +64,12 @@ vec2 field(vec3 p){
         float u=sat(dot(p-a,axis)/dot(axis,axis));
         float radius=i==0?.069:i==1?.071:mix(.045,.012,t);
         float sheath=radius*(.65+.28*u+.18*gauss((u-.76)/.17));
-        float d=length(p-mix(a,b,u))-sheath;
+        float axisDistance=length(p-mix(a,b,u));
+        float d=axisDistance-sheath;
         if(d<hit.x)hit=vec2(d,3.+j);
-        if(i>1){
+        // All five hair capsules lie within this distance of the joint segment.
+        // The bound includes the root offset, both tip offsets and capsule radius.
+        if(i>1 && axisDistance-1.71*radius-.073<hit.x){
             vec3 side=normalize(cross(axis,vec3(0,1,0)));
             for(int f=0;f<5;f++){
                 float s=float(f);

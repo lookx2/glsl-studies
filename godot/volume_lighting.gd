@@ -5,6 +5,8 @@ extends Node
 const FIELD_SIZE := Vector2i(256, 128)
 var light: SubViewport
 var bounce: SubViewport
+var animated_light := true
+var field_time := -INF
 
 func make_pass(parent: Node, source: Shader, define: String) -> SubViewport:
 	var target := SubViewport.new()
@@ -25,7 +27,9 @@ func make_pass(parent: Node, source: Shader, define: String) -> SubViewport:
 func pass_material(target: SubViewport) -> ShaderMaterial:
 	return target.get_child(0).material
 
-func configure(material: ShaderMaterial, needs_light: bool, needs_bounce: bool) -> void:
+func configure(material: ShaderMaterial, needs_light: bool, needs_bounce: bool, changes_with_time: bool) -> void:
+	animated_light = changes_with_time
+	field_time = -INF
 	material.set_shader_parameter("lightField", null)
 	material.set_shader_parameter("bounceField", null)
 	for child in get_children():
@@ -43,12 +47,16 @@ func configure(material: ShaderMaterial, needs_light: bool, needs_bounce: bool) 
 			pass_material(bounce).set_shader_parameter("lightField", light.get_texture())
 
 func update_time(seconds: float) -> void:
-	if light:
+	if seconds == field_time:
+		return
+	if light and (animated_light or field_time == -INF):
 		pass_material(light).set_shader_parameter("uTime", seconds)
 		light.render_target_update_mode = SubViewport.UPDATE_ONCE
 	if bounce:
 		pass_material(bounce).set_shader_parameter("uTime", seconds)
 		bounce.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+	field_time = seconds
 
 func update_camera(orbit: Vector2) -> void:
 	if bounce:

@@ -56,7 +56,13 @@ vec2 field(vec3 p){
     for(int j=-1;j<=1;j++){
         float y=row+float(j);float col=floor(p.x/.345-.47*mod(y,2.)+.5);
         for(int i=-1;i<=1;i++){
-            vec2 id=vec2(col+float(i),y);vec3 q=localScale(p.xy,id);vec3 s=scaleShape(q);
+            vec2 id=vec2(col+float(i),y);vec3 q=localScale(p.xy,id);
+            // w <= .95 and the end of the scale lies above -.265 in t.
+            // These three edge planes are lower bounds on its full distance.
+            float t=q.y+.44;
+            float bound=max((abs(q.x)-.951)*.18,max((-.266-t)*.58,(t-1.031)*.58));
+            if(bound*.72>=hit.x)continue;
+            vec3 s=scaleShape(q);
             float d=max(s.x,abs(p.z-substrate-s.y)-.0045)*.72;
             if(d<hit.x)hit=vec2(d,1.+float(i+1)+3.*float(j+1));
         }

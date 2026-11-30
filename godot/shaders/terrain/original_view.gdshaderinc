@@ -1,3 +1,7 @@
+varying flat vec3 cameraEye;
+varying flat vec3 cameraForward;
+varying flat vec3 cameraRight;
+varying flat vec3 cameraUp;
 uniform vec2 uOrbit;
 
 // Yaw around world Y and pitch around the camera right axis. Rotating the

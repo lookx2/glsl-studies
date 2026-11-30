@@ -37,7 +37,16 @@ def adapt(source):
     code = code.replace("mat2(cos(ang), sin(ang), -sin(ang), cos(ang))",
                         "mat2(vec2(cos(ang), sin(ang)), vec2(-sin(ang), cos(ang)))")
     code = re.sub(r"vec2\(([ik]), j\)", r"vec2(float(\1), float(j))", code)
-    return code
+    # Every pixel in a strip uses the same camera, including the procedural
+    # height at the eye and target. Keep the original ray math per pixel.
+    begin = code.index("void fragment() {")
+    ray = code.index("  vec2 uv = ", begin)
+    camera = code[begin:ray].replace("void fragment()", "void vertex()")
+    return (code[:begin] + camera +
+            "  cameraEye = eye;\n  cameraForward = f;\n"
+            "  cameraRight = right;\n  cameraUp = up;\n}\n\n"
+            "void fragment() {\n  vec3 eye = cameraEye, f = cameraForward, "
+            "right = cameraRight, up = cameraUp;\n" + code[ray:])
 
 
 def main():

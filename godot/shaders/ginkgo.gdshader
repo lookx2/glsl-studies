@@ -1,5 +1,5 @@
 shader_type canvas_item;
-render_mode unshaded;
+render_mode unshaded, blend_disabled;
 #include "res://shaders/view_rotation.gdshaderinc"
 
 // Credits: https://github.com/gokayfem/glsl-studies/blob/main/credit.md#shader-leaves-lib-01-ginkgo

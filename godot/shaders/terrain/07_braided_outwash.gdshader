@@ -1,5 +1,5 @@
 shader_type canvas_item;
-render_mode unshaded;
+render_mode unshaded, blend_disabled;
 // Credits: https://github.com/gokayfem/glsl-studies/blob/main/credit.md#shader-terrain-lib-07-braided-outwash
 // Hash functions adapted from David Hoskins, Hash without Sine (MIT).
 // ACES fitted transform by Stephen Hill, published in Baking Lab (MIT).

@@ -494,6 +494,12 @@ vec3 furRender(vec3 ro, vec3 rd, FurSpec s) {
         }
 
         float hNorm = max(dBase / max(s.furHeight, 1e-4), 0.0);
+        // Even the tallest staple ends below 1.105, including tip noise and
+        // the soft density edge. Preserve the sample phase through empty space.
+        if (hNorm > 1.11) {
+            t += stepBase;
+            continue;
+        }
         vec3 n = baseNormal(p, s);
 
         vec3 T, alb;
@@ -508,7 +514,7 @@ vec3 furRender(vec3 ro, vec3 rd, FurSpec s) {
             float dBaseL = furBaseSDF(pL, s);
             float hNormL = max(dBaseL / max(s.furHeight, 1e-4), 0.0);
             float occL = 0.0;
-            if (dBaseL > 0.0 && dBaseL < s.furHeight * 1.30) {
+            if (dBaseL > 0.0 && hNormL <= 1.11) {
                 vec3 Td, albd; float rdum; int cid;
                 occL = furSample(pL, n, dBaseL, hNormL, s, Td, albd, rdum, cid).a;
             } else if (dBaseL <= 0.0) {

@@ -19,20 +19,26 @@ float phaseHG(float mu, float g) {
     float d = 1. + g * g - 2. * g * clamp(mu, -1., 1.);
     return (1. - g * g) / (12.5663706 * d * sqrt(d));
 }
-float lattice(vec3 cell) {
+uint latticeKey(vec3 cell) {
     uvec3 c = uvec3(ivec3(cell));
-    uint h = c.x * 1597334677u + c.y * 3812015801u + c.z * 2798796415u;
+    return c.x * 1597334677u + c.y * 3812015801u + c.z * 2798796415u;
+}
+float latticeHash(uint h) {
     h = (h ^ (h >> 16u)) * 2246822519u;
     return float((h ^ (h >> 13u)) >> 8u) / 16777216.;
+}
+float lattice(vec3 cell) {
+    return latticeHash(latticeKey(cell));
+}
+vec4 latticeFace(uint h) {
+    return vec4(latticeHash(h), latticeHash(h + 3812015801u),
+                latticeHash(h + 2798796415u), latticeHash(h + 3812015801u + 2798796415u));
 }
 float grain(vec3 p) {
     vec3 i = floor(p), f = fract(p);
     f = f * f * (3. - 2. * f);
-    vec4 a = vec4(lattice(i), lattice(i + vec3(0, 1, 0)), lattice(i + vec3(0, 0, 1)),
-                  lattice(i + vec3(0, 1, 1)));
-    i.x += 1.;
-    vec4 b = vec4(lattice(i), lattice(i + vec3(0, 1, 0)), lattice(i + vec3(0, 0, 1)),
-                  lattice(i + vec3(0, 1, 1)));
+    uint h = latticeKey(i);
+    vec4 a = latticeFace(h), b = latticeFace(h + 1597334677u);
     vec4 v = mix(a, b, f.x);
     return mix(mix(v.x, v.y, f.y), mix(v.z, v.w, f.y), f.z);
 }

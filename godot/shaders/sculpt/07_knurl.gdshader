@@ -1,5 +1,5 @@
 shader_type canvas_item;
-render_mode unshaded;
+render_mode unshaded, blend_disabled;
 
 #include "lib/00_common.gdshaderinc"
 #include "lib/07_knurl.gdshaderinc"

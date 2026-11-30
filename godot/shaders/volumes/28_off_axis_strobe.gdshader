@@ -15,6 +15,7 @@ vec3 experiment(vec2 uv) {
         float t = .10 + (float(j) + .5) * 3. / float(steps);
         vec3 p = t * ray, v = p - lamp;
         float s = length(v), cone = smoothstep(.965, .993, dot(axis, v / s));
+        if (cone == 0.) continue;
         vec3 cell = p * 18.;
         vec3 id = floor(cell);
         vec3 center = .25 + .5 * vec3(lattice(id + 11.), lattice(id + 23.), lattice(id + 47.));

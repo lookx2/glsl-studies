@@ -387,11 +387,9 @@ float sceneSDF(vec3 p, FurSpec s, out BristleHit bHit) {
 }
 
 // Standard entry point wrapper for material query at hit point
-vec4 furSample(vec3 p, vec3 n, float h, float hNorm, FurSpec s,
+vec4 shadeBristleHit(vec3 p, vec3 n, BristleHit bh, FurSpec s,
                out vec3 tangent, out vec3 albedo, out float rough, out int compId) {
-    BristleHit bh = evalBristles(p, s);
-    float dSkin = furBaseSDF(p, s);
-    if (bh.d < dSkin) {
+    if (bh.compId != 0) {
         compId = bh.compId;
         tangent = bh.tangent;
         rough = s.beta;
@@ -487,6 +485,13 @@ vec3 furShadeFibre(vec3 T, vec3 N, vec3 L, vec3 V, vec3 albedo,
     return (diff + spec) * shadow + trans;
 }
 
+vec4 furSample(vec3 p, vec3 n, float h, float hNorm, FurSpec s,
+               out vec3 tangent, out vec3 albedo, out float rough, out int compId) {
+    BristleHit hit;
+    sceneSDF(p, s, hit);
+    return shadeBristleHit(p, n, hit, s, tangent, albedo, rough, compId);
+}
+
 // Raymarched soft shadow through bristles & shoulder
 float bristleShadow(vec3 ro, vec3 rd, FurSpec s) {
     float res = 1.0;
@@ -498,6 +503,7 @@ float bristleShadow(vec3 ro, vec3 rd, FurSpec s) {
         float d = sceneSDF(p, s, bh);
         if (d < 0.0012) return 0.14;
         res = min(res, clamp(10.0 * d / t, 0.14, 1.0));
+        if (res <= 0.14) return res;
         t += clamp(d * 0.72, 0.004, 0.028);
         if (t > 0.65) break;
     }
@@ -618,7 +624,7 @@ vec3 furRender(vec3 ro, vec3 rd, FurSpec s) {
     vec3 T, alb;
     float rough;
     int compId;
-    furSample(p, n, max(smoothBaseSDF(p, s), 0.0), hitInfo.tAlong, s, T, alb, rough, compId);
+    shadeBristleHit(p, n, hitInfo, s, T, alb, rough, compId);
 
     vec3 L1, C1, L2, C2, amb;
     getLights(s.lightMode, L1, C1, L2, C2, amb);

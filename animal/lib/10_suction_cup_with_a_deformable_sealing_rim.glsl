@@ -63,19 +63,30 @@ vec4 cupForm(vec4 local){
     d=max(d,-.28-q.z);
     return vec4(d*local.w*.55,t,collar,hole);
 }
+// Literal indices let GLES fold each fixed cup frame into a transform.
+void testCup(vec3 p,int i,inout float arm,inout vec2 hit){
+    vec4 q=cupFrame(p,i);
+    if(abs(q.x)>q.w*1.48+.15)return;
+    vec4 form=cupForm(q);
+    float cavity=max(form.y-.898,-.16-q.z/q.w)*q.w;
+    arm=max(arm,-cavity);
+    float d=form.x;
+    if(d<hit.x)hit=vec2(d,1.+float(i));
+}
 vec2 field(vec3 p){
     vec2 axis=axisAt(p.x);float radius=armWidth(p.x);
     float arm=(length((p.yz-axis)/vec2(radius,.77*radius))-1.)*.71*radius;
     vec2 hit=vec2(8.,0.);
-    for(int i=0;i<10;i++){
-        vec4 q=cupFrame(p,i);
-        if(abs(q.x)>q.w*1.48+.15)continue;
-        vec4 form=cupForm(q);
-        float cavity=max(form.y-.898,-.16-q.z/q.w)*q.w;
-        arm=max(arm,-cavity);
-        float d=form.x;
-        if(d<hit.x)hit=vec2(d,1.+float(i));
-    }
+    testCup(p,0,arm,hit);
+    testCup(p,1,arm,hit);
+    testCup(p,2,arm,hit);
+    testCup(p,3,arm,hit);
+    testCup(p,4,arm,hit);
+    testCup(p,5,arm,hit);
+    testCup(p,6,arm,hit);
+    testCup(p,7,arm,hit);
+    testCup(p,8,arm,hit);
+    testCup(p,9,arm,hit);
     return arm<hit.x?vec2(arm,0.):hit;
 }
 vec3 backdrop(vec2 uv){return mix(vec3(.033,.112,.135),vec3(.14,.27,.257),.46+.27*noise2(uv*1.5)+.18*uv.y);}

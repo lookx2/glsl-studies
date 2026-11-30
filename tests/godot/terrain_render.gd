@@ -15,7 +15,7 @@ func check(ok: bool, message: String) -> void:
 
 func frame() -> void:
 	await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 
 func signature() -> String:
 	var image: Image = ui.render_target.get_texture().get_image()

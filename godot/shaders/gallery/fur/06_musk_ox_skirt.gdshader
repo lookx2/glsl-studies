@@ -184,6 +184,12 @@ vec4 evalCurtainLayer(float theta, float rOff, float y, float layerIdx, float Ns
     float bestTone = 0.5;
     float bestTip = 0.0;
     float bestId = 0.0;
+    float splay = layerIdx > 1.5 ? .022 : .006;
+    float margin = .5 * rThick + 1.12 * max(.48 * rThick, .017) + .0001;
+    if (y > .661 || rOff < rCenter - margin || rOff > rCenter + margin + splay) {
+        strandIdOut = 0.0;
+        return vec4(0.0, 0.5, 0.0, swayDeriv);
+    }
     for (mediump int k = -1; k <= 1; k++) {
         float cid = mod(baseCell + float(k) + N * 4.0, N);
         vec2 rnd = hash22(vec2(cid + layerIdx * 37.0, 11.3 + s.seed * 7.1));
@@ -203,6 +209,7 @@ vec4 evalCurtainLayer(float theta, float rOff, float y, float layerIdx, float Ns
         float du = abs(u - centerU);
         float halfW = mix(0.72, 0.14, pow(along, 1.35)) * mix(0.78, 1.24, rnd2.x);
         if (layerIdx > 1.5) halfW *= 0.44;
+        if (du > 1.121 * max(halfW, .04)) continue;
         float dr = abs(rOff - rTarget);
         float halfR = rThick * mix(0.48, 0.18, pow(along, 1.15));
         if (layerIdx > 1.5) halfR = max(halfR * 0.62, 0.017);

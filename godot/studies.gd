@@ -409,9 +409,13 @@ var animation_time := 0.0
 var orbit := Vector2.ZERO
 var active_finger := -1
 var mouse_dragging := false
+var frame_pending := false
+var resume_detail := false
+var resume_redraw := false
 var menu := Menu.STUDIES
 
 func _ready() -> void:
+	RenderingServer.frame_post_draw.connect(_frame_drawn)
 	for collection in COLLECTIONS.values():
 		study_paths.merge(collection)
 	preview.texture = render_target.get_texture()
@@ -456,11 +460,15 @@ func _update_fps() -> void:
 	fps_label.text = "%d FPS" % Engine.get_frames_per_second()
 
 func _open_picker(which: Menu) -> void:
-	terrain_detail.cancel()
+	resume_detail = terrain_detail.is_processing()
+	resume_redraw = frame_pending
+	if resume_detail:
+		terrain_detail.cancel()
 	active_finger = -1
 	mouse_dragging = false
 	menu = which
 	viewer.hide()
+	OS.low_processor_usage_mode = true
 	render_target.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if menu == Menu.VIEWS:
 		picker.open("Study setting" if gallery_option else ("Light component" if component_view else "Camera view"), {"": view_names}, view_names[view_index], false)
@@ -475,8 +483,11 @@ func _open_picker(which: Menu) -> void:
 func _close_picker() -> void:
 	picker.hide()
 	viewer.show()
+	OS.low_processor_usage_mode = not (wind.visible and wind.button_pressed)
 	if wind.visible and wind.button_pressed:
 		render_target.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	elif resume_redraw or resume_detail:
+		_redraw()
 	if menu == Menu.VIEWS:
 		view.grab_focus()
 	elif menu == Menu.RESOLUTION:
@@ -531,6 +542,7 @@ func _select_study(label: String) -> void:
 	selected_study = label
 	study.text = "%s  ▾" % label
 	study_material.shader = load(path)
+	study_material.set_shader_parameter("uResolution", Vector2(render_target.size))
 	var is_terrain := path.begins_with("res://shaders/terrain/")
 	terrain_detail.select(path.get_base_dir().path_join("original").path_join(path.get_file()) if is_terrain else "", study_material)
 	if is_terrain:
@@ -558,7 +570,9 @@ func _select_study(label: String) -> void:
 		study_material.set_shader_parameter("phaseTable", ImageTexture.create_from_image(table))
 	else:
 		study_material.set_shader_parameter("phaseTable", null)
-	volume_lighting.configure(study_material, "lightField" in uniform_names, "bounceField" in uniform_names)
+	# In Underwater shimmer (09) only the source intensity animates. Its
+	# optical depth and light direction stay fixed for the entire playback.
+	volume_lighting.configure(study_material, "lightField" in uniform_names, "bounceField" in uniform_names, volume_number != 9)
 	var is_gallery := path.begins_with("res://shaders/gallery/")
 	if "uReceiver" in uniform_names:
 		var receiver_path := path.get_base_dir().path_join("receivers").path_join(path.get_file().get_basename() + ".res")
@@ -646,23 +660,32 @@ func _set_orbit(value: Vector2) -> void:
 
 func _resize_preview() -> void:
 	controls.vertical = size.x < 624.0
-	if preview.size.x < 1.0 or preview.size.y < 1.0:
+	if not viewer.visible or preview.size.x < 1.0 or preview.size.y < 1.0:
 		return
 	# The root fills the window in logical canvas units. Its client size is
 	# the drawable pixel size, including the stretch applied on high-DPI phones.
 	var scale_to_screen := Vector2(get_window().size) / size.max(Vector2.ONE)
 	var pixels := preview.size * scale_to_screen * float(RESOLUTIONS[selected_resolution])
-	render_target.size = Vector2i(pixels.round()).max(Vector2i(2, 2))
-	study_material.set_shader_parameter("uResolution", Vector2(render_target.size))
-	_redraw()
+	var target_size := Vector2i(pixels.round()).max(Vector2i(2, 2))
+	if target_size != render_target.size:
+		render_target.size = target_size
+		study_material.set_shader_parameter("uResolution", Vector2(target_size))
+		_redraw()
+
+func _frame_drawn() -> void:
+	if viewer.visible:
+		frame_pending = false
 
 func _redraw() -> void:
 	if viewer.visible and not (wind.visible and wind.button_pressed):
 		terrain_detail.restart()
 	if render_target.render_target_update_mode != SubViewport.UPDATE_ALWAYS:
+		frame_pending = true
 		render_target.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _set_wind(enabled: bool) -> void:
+	frame_pending = not enabled
+	OS.low_processor_usage_mode = not enabled
 	if has_wind:
 		study_material.set_shader_parameter("uWindStrength", 0.7 if enabled else 0.0)
 	if timed_animation:

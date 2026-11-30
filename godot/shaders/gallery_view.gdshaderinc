@@ -1,4 +1,10 @@
 uniform vec2 uOrbit;
+varying flat vec4 galleryRotation;
+
+// All samples in the canvas quad use the same yaw and pitch.
+void vertex() {
+    galleryRotation = vec4(cos(uOrbit.x), sin(uOrbit.x), cos(uOrbit.y), sin(uOrbit.y));
+}
 vec3 galleryEye(vec3 eye, vec3 target) {
     if (uOrbit == vec2(0.)) return eye;
     vec3 d = eye-target;
@@ -9,15 +15,15 @@ vec3 galleryEye(vec3 eye, vec3 target) {
 vec3 galleryEyeZ(vec3 eye) { return galleryEye(eye.xzy,vec3(0.)).xzy; }
 vec3 galleryLook(vec3 ray) {
     if (uOrbit == vec2(0.)) return ray;
-    float cy=cos(uOrbit.x), sy=sin(uOrbit.x), cp=cos(uOrbit.y), sp=sin(uOrbit.y);
+    float cy=galleryRotation.x, sy=galleryRotation.y, cp=galleryRotation.z, sp=galleryRotation.w;
     vec3 pitched=vec3(ray.x,cp*ray.y+sp*ray.z,cp*ray.z-sp*ray.y);
     return vec3(cy*pitched.x+sy*pitched.z,pitched.y,cy*pitched.z-sy*pitched.x);
 }
 vec2 galleryPlane(vec2 pixel, vec2 size) {
     if (uOrbit == vec2(0.)) return pixel;
-    float c=cos(uOrbit.x), s=sin(uOrbit.x);
+    float c=galleryRotation.x, s=galleryRotation.y;
     vec2 p=mat2(vec2(c,-s),vec2(s,c))*(pixel-.5*size);
-    p.y/=max(.32,cos(uOrbit.y));
+    p.y/=max(.32,galleryRotation.z);
     return .5*size+p;
 }
 // Canvas Y increases downward; the original GLSL derivative increases upward.

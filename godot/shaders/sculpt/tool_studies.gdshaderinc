@@ -56,6 +56,19 @@ float letterPath(vec2 uv) {
     return min(d, toolStroke(uv, vec2(-.16, .04), vec2(.29, -.5)));
 }
 
+#if TOOL_STUDY == 22
+void applyScrape(vec3 q, int i, inout float d) {
+    float a = float(i) * 2.40;
+    float strike = hash11(float(i) + 18.);
+    vec3 n = normalize(vec3(cos(a), .35 + .32 * float(i % 3), sin(a)));
+    vec3 tangent = normalize(cross(vec3(0, 1, 0), n));
+    vec3 v = q - vec3(1.15 * 1.15, .72 * .72, .88 * .88) * n / length(vec3(1.15, .72, .88) * n) +
+             n * (.052 + .056 * strike);
+    d = localScrapeStroke(d, vec3(dot(v, tangent), dot(v, cross(n, tangent)), dot(v, n)),
+                          .10 + .18 * strike, .28 + .08 * strike, .40, .022);
+}
+#endif
+
 // Return signed field and material ID. Coordinates are Y up.
 vec2 specimen(vec3 p) {
     vec2 uv = p.xz;
@@ -83,16 +96,24 @@ vec2 specimen(vec3 p) {
     // Local cuts in an asymmetric convex blank. Each cutter stops behind its face.
     vec3 q = p - vec3(0., .13, 0.);
     float d = (length(q / vec3(1.15, .72, .88)) - 1.) * .72;
-    for (int i = 0; i < 17; i++) {
-        float a = float(i) * 2.40;
-        float strike = hash11(float(i) + 18.);
-        vec3 n = normalize(vec3(cos(a), .35 + .32 * float(i % 3), sin(a)));
-        vec3 tangent = normalize(cross(vec3(0, 1, 0), n));
-        vec3 v = q - vec3(1.15 * 1.15, .72 * .72, .88 * .88) * n / length(vec3(1.15, .72, .88) * n) +
-                 n * (.052 + .056 * strike);
-        d = localScrapeStroke(d, vec3(dot(v, tangent), dot(v, cross(n, tangent)), dot(v, n)),
-                              .10 + .18 * strike, .28 + .08 * strike, .40, .022);
-    }
+    // Fixed cuts allow the shader compiler to fold their frames and strike strengths.
+    applyScrape(q, 0, d);
+    applyScrape(q, 1, d);
+    applyScrape(q, 2, d);
+    applyScrape(q, 3, d);
+    applyScrape(q, 4, d);
+    applyScrape(q, 5, d);
+    applyScrape(q, 6, d);
+    applyScrape(q, 7, d);
+    applyScrape(q, 8, d);
+    applyScrape(q, 9, d);
+    applyScrape(q, 10, d);
+    applyScrape(q, 11, d);
+    applyScrape(q, 12, d);
+    applyScrape(q, 13, d);
+    applyScrape(q, 14, d);
+    applyScrape(q, 15, d);
+    applyScrape(q, 16, d);
     return vec2(max(d, -p.y - .30), 3.);
 #elif TOOL_STUDY == 23
     float d = edgeFinishCorner(abs(p) - vec3(1.46, .22, .78), .075, .20);

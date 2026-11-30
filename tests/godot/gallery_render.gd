@@ -6,7 +6,7 @@ func _initialize() -> void:
 
 func frame() -> void:
 	await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 
 func capture() -> void:
 	var args := OS.get_cmdline_user_args()
